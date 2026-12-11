@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-11",
+  "organization": "alexoaraujo",
+  "organization_id": "org-billowing-mouse-09498904",
+  "plan_after": "free",
+  "paid_upgrade": false,
+  "project": "lotogames-next",
+  "project_id": "late-sound-66925376",
+  "region": "aws-sa-east-1",
+  "database": "loto_audit",
+  "postgres_server_version": "18.7 (1a43115)",
+  "compute_cu_min": 0.25,
+  "compute_cu_max": 0.25,
+  "suspend_timeout_setting": 0,
+  "suspend_timeout_note": "Provider default; explicit 300-second setting rejected by Free plan; no paid upgrade.",
+  "branches": [
+    {
+      "name": "main",
+      "id": "br-bold-recipe-b62kw5rq",
+      "default": true,
+      "domain_schemas": 0,
+      "state": "ready"
+    },
+    {
+      "name": "etapa-11",
+      "id": "br-shiny-credit-b67vws0h",
+      "parent": "br-bold-recipe-b62kw5rq",
+      "default": false,
+      "state": "ready"
+    }
+  ],
+  "migrations": [
+    {
+      "file": "001_initial.sql",
+      "source_sha256": "87e479abb6cf0759f87d3ff7e3beb26e8e1816818f0d6e9791a40e5993b69aaf",
+      "statements_executed": 38,
+      "status": "applied"
+    },
+    {
+      "file": "002_identity_lab.sql",
+      "source_sha256": "270e1194d0cf42fccb0fe5c227aac6bc4a93cd8e1f161bdb4bfd73305e8244c6",
+      "statements_executed": 2,
+      "status": "applied"
+    },
+    {
+      "file": "003_demo_seed.sql",
+      "source_sha256": "9b93aaf5b986c07f7813b2d7e52889daee0cf4396b5e41de03c6e9711f8f6518",
+      "statements_executed": 10,
+      "status": "applied"
+    },
+    {
+      "file": "004_lab_profile_catalog.sql",
+      "source_sha256": "27a77c7807b00e15330a43c5b0bcd808bd76834faa441e7b245478d918cee35e",
+      "statements_executed": 3,
+      "status": "applied"
+    },
+    {
+      "file": "005_lab_governance_staging.sql",
+      "source_sha256": "0edb48c65d24280dce544edc0d2c606c2aba6bb3d9e14c7f7425faac5588beb5",
+      "statements_executed": 7,
+      "status": "applied"
+    }
+  ],
+  "total_sql_statements": 60,
+  "test": {
+    "source": "db/tests/etapa11_assertions.sql",
+    "source_sha256": "eb9fa379830393cea9456c6c11897e6e892560a44774fe7b013aa16a47c250ed",
+    "assertions_passed": 13,
+    "assertions_failed": 0,
+    "execution": "Original assertion body submitted in a PostgreSQL DO block; outer rollback adapted to nested exception subtransaction using SQLSTATE PZ011, caught only after successful assertions. MCP did not return notices. Successful completion and subsequent residue checks confirmed rollback.",
+    "result": "passed"
+  },
+  "verification": {
+    "schemas": 8,
+    "tables": 31,
+    "tables_per_schema": {
+      "accounting": 3,
+      "affiliates": 3,
+      "audit": 2,
+      "catalog": 4,
+      "games": 8,
+      "identity": 3,
+      "migration": 5,
+      "payments": 3
+    },
+    "views": 1,
+    "functions": 1,
+    "primary_keys": 31,
+    "foreign_keys": 31,
+    "unique_constraints": 22,
+    "check_constraints": 40,
+    "not_null_constraints": 135,
+    "database_size_bytes": 9502720,
+    "function_public_execute_revoked": true,
+    "reconciliation": {
+      "unit": "CREDIT",
+      "entry_count": 2,
+      "balance": "0.0000",
+      "balanced": true
+    },
+    "seed_counts": {
+      "players": 1,
+      "nonsynthetic_players": 0,
+      "profiles": 2,
+      "game_types": 2,
+      "config_versions": 2,
+      "reviews": 0,
+      "sessions": 2,
+      "grants": 1,
+      "rounds": 1,
+      "plays": 1,
+      "recorded_results": 3,
+      "accounts": 2,
+      "journals": 1,
+      "entries": 2,
+      "audit_events": 0,
+      "migration_batches": 0,
+      "staged_rows": 0,
+      "test_version_residue": 0
+    }
+  },
+  "other_projects_preserved": 6,
+  "project_count_after": 7,
+  "limitations": [
+    "No real data imported.",
+    "SQL tests only; HTTP tests, application builds and OIDC provisioning not performed in this turn.",
+    "Statements were submitted through Neon transaction calls, preserving SQL semantics; explicit BEGIN/COMMIT and comments omitted. Source hashes identify local scripts, not a byte-for-byte transmitted payload.",
+    "Database size is measured by pg_database_size, not organization billing usage.",
+    "No credentials stored in this report."
+  ]
+}

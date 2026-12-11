@@ -39,6 +39,9 @@ jobs:
       - name: SQL governance assertions (rollback)
         run: |
           docker exec -i -e PGPASSWORD=lab_ci_disposable '${{ job.services.postgres.id }}' psql -v ON_ERROR_STOP=1 -U loto_lab -d loto_audit < db/tests/etapa11_assertions.sql
+      - name: SQL persistence assertions (rollback)
+        run: |
+          docker exec -i -e PGPASSWORD=lab_ci_disposable '${{ job.services.postgres.id }}' psql -v ON_ERROR_STOP=1 -U loto_lab -d loto_audit < db/tests/etapa12_persistence_assertions.sql
       - name: HTTP and concurrency tests
         env:
           LOTO_LAB_DB: Host=127.0.0.1;Database=loto_audit;Username=loto_lab;Password=lab_ci_disposable

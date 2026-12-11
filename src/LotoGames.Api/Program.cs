@@ -17,6 +17,11 @@ if (!string.IsNullOrWhiteSpace(cs))
 {
     var parsed = new NpgsqlConnectionStringBuilder(cs);
     if (parsed.Database != "loto_audit") throw new InvalidOperationException("Only the disposable loto_audit database is supported");
+    // For the dedicated Neon run, pin the same endpoint verified by psql.
+    var expectedHost = Environment.GetEnvironmentVariable("LOTO_LAB_DB_EXPECTED_HOST");
+    if (!string.IsNullOrWhiteSpace(expectedHost) &&
+        (!string.Equals(parsed.Host, expectedHost, StringComparison.OrdinalIgnoreCase) || parsed.SslMode != SslMode.VerifyFull))
+        throw new InvalidOperationException("Dedicated database endpoint or TLS mode mismatch");
     builder.Services.AddSingleton<NpgsqlDataSource>(_ => NpgsqlDataSource.Create(parsed.ConnectionString));
     builder.Services.AddSingleton<ILabStore,PostgresLabStore>();
 }

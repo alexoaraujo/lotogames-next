@@ -1,41 +1,48 @@
-name: Dedicated Neon SQL homologation
+name: Dedicated Neon installed-branch homologation
 on:
   workflow_dispatch:
     inputs:
       confirmation:
-        description: 'Type dedicated-lotogames-etapa11 (empty dedicated branch only)'
+        description: 'Type verify-lotogames-etapa11 (installed isolated branch)'
         required: true
         type: string
 permissions:
   contents: read
+concurrency:
+  group: lotogames-neon-etapa11-verification
+  cancel-in-progress: false
 jobs:
-  neon_sql:
-    if: inputs.confirmation == 'dedicated-lotogames-etapa11'
+  verify_neon:
+    if: inputs.confirmation == 'verify-lotogames-etapa11'
     runs-on: ubuntu-latest
     environment: neon-lotogames-lab
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: '10.0.x'}
       - name: Install psql
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
-      - name: Apply dedicated Neon migrations and assertions
+      - name: Verify installed schema and rollback assertions (no migrations)
         env:
           PGHOST: ${{ secrets.LOTO_NEON_DIRECT_HOST }}
           PGDATABASE: loto_audit
           PGUSER: ${{ secrets.LOTO_NEON_MIGRATION_ROLE }}
           PGPASSWORD: ${{ secrets.LOTO_NEON_MIGRATION_PASSWORD }}
           LOTO_NEON_LAB_CONFIRM: ${{ inputs.confirmation }}
-        run: tools/neon_homologacao.sh
+        run: tools/neon_verify_existing.sh
       - name: Build and restore lockfile
         run: |
           dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
           dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
-      - name: HTTP integration against Neon
+      - name: Read-only HTTP smoke against the verified Neon branch
         env:
           LOTO_LAB_DB: ${{ secrets.LOTO_NEON_LAB_DB }}
+          LOTO_LAB_DB_EXPECTED_HOST: ep-morning-feather-b6tdnerz.c-2.sa-east-1.aws.neon.tech
         run: |
           set -euo pipefail
           export LOTO_LAB_ADMIN_PASSWORD="$(openssl rand -hex 32)"
@@ -47,7 +54,7 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 45); do curl -fsS http://127.0.0.1:5080/health && break; sleep 1; done
           curl -fsS http://127.0.0.1:5080/health
-          python -m unittest discover -s tests/integration -v
+          python tools/neon_readonly_http.py
       - name: React build and lockfile
         working-directory: apps/web
         run: |

@@ -1,0 +1,16 @@
+Etapa 11 — testes locais, não certificam runtime .NET ou PostgreSQL.
+
+----------------------------------------------------------------------
+Ran 72 tests in 0.069s
+
+OK
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.989817
+
+HTTP preparados: 24; executados: 0. Migrações executadas: 0.

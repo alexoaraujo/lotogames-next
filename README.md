@@ -1,23 +1,20 @@
-# LotoGames Next — Etapa 11
+# LotoGames Next — Etapa 12
 
-Laboratório exclusivamente sintético. Nenhuma aposta, sorteio ativo, pagamento, saque ou ativação comercial. Baseline da Etapa 10: `aa0e3d2f14f63cafa9f1b21b59e7e0077a59d6fa`. Branch local `modernizacao/etapa-11`.
+Laboratório exclusivamente sintético. Nenhuma aposta, sorteio ativo, pagamento, saque ou ativação comercial.
 
-- Neon PostgreSQL 18: conector acessível; nenhum projeto LotoGames encontrado nas duas organizações; aguarda seleção da organização. Nenhuma alteração remota.
-- Preservação: os 96 arquivos do ZIP anterior conferidos byte a byte contra a baseline Git; 95 hashes anteriores conferidos. Migrações 001–004 inalteradas.
-- Migration 005: três tabelas novas para governança demonstrativa, grants de sessão e staging. SQL de assertions com rollback. Sem ativação de jogo.
-- API: adaptador JWT/OIDC opcional (provedor e cliente ainda não provisionados), autorização de sessão por grant, transição de aprovação e dashboard agregado. 21 operações OpenAPI. Perfil sintético preservado; recuperação delegada ao futuro IdP, não implementada.
-- Interface: tabelas de programação, sessão/detalhe, revisão e resumo de auditoria; compilação React completa ainda pendente.
-- OpenTelemetry: exportação OTLP loopback opt-in; não executada.
-- Matriz de 2.058 colunas disponível em [Page privada](https://chatgpt.com/space/page_c47fd5b9c64481919974e760d3f8afba), classificação heurística, não aprovação de migração. Gerador local combina as 135 regras existentes quando os DDL estiverem disponíveis.
-- Staging: três registros sintéticos validados, SQL gerado, não importado em banco. 61 referências Flash de 17 loaders reconciliadas.
-- Builds .NET e React bloqueados por SDK/dependências; migrações e 24 testes HTTP não executados. Não há lockfiles artificiais. Logs em `logs/etapa11/`.
+- Baseline: Etapa 11 (`cec26b3`), com 130 hashes verificados; migrações 001–005 preservadas.
+- Neon PostgreSQL 18.7: projeto dedicado `lotogames-next`, branch `etapa-11`, banco `loto_audit`, plano Free. Cinco migrações aplicadas na sessão anterior, sem reaplicação nesta etapa.
+- Etapa 12: 16 consultas e seis verificações transacionais executadas no Neon, com rollback e verificação de resíduos. Total acumulado de 35 verificações SQL (13 + 22), distinto dos testes HTTP.
+- Branch local `modernizacao/etapa-12`: correção dos workflows para banco já instalado, verificação de estrutura, pin do endpoint/TLS, assertions e smoke HTTP de consulta. A suíte completa de 24 testes HTTP permanece no CI descartável.
+- Testes locais: 81 Python e 17 TypeScript aprovados. Build .NET, React completo, lockfiles e HTTP pendentes por falta de runtime/dependências; workflows não disparados.
+- Auditoria histórica, contratos e matriz de 2.058 colunas preservados. Não há recuperação integral COM/SQL nem equivalência operacional certificada.
 
 ## Documentação
 
-- `docs/etapa11_neon.md`: provisionamento e homologação Neon.
-- `docs/etapa11_identidade.md`: OIDC, autorização, catálogo e telemetria.
-- `docs/etapa11_migracao.md`: mapa de campos, Flash e staging.
-- `docs/etapa11_aceite.md`: 16 atividades e critérios pendentes.
+- `docs/etapa12_neon_integracao.md`: estado real, instruções de runner e critérios de aceite.
+- `docs/etapa11_neon.md`: plano histórico de instalação nova; não usar para reaplicar em `etapa-11`.
+- `docs/etapa11_identidade.md`, `docs/etapa11_migracao.md`, `docs/etapa11_aceite.md`: histórico técnico preservado.
+- `legacy-evidence/neon_etapa11_resultado.json`, `legacy-evidence/neon_etapa12_resultado.json`: relatórios das execuções Neon.
 
 ## Testes locais
 
@@ -28,6 +25,4 @@ tsc apps/web/src/contracts.ts apps/web/src/reports.ts --target ES2022 --module c
 LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs tests/test_reports.cjs
 ```
 
-## Homologação real
-
-Após seleção e provisionamento da branch exclusiva no Neon, seguir o runbook. Não executar sobre banco preexistente. O workflow CI local utiliza PostgreSQL 18 descartável; o workflow Neon é disparado manualmente em environment protegido. Ambos ainda não foram publicados nem executados. Não expor a API de laboratório à internet nem importar informações pessoais.
+Para homologação real, usar runner autorizado, configurar secrets sem publicá-los, executar `ci.yml` no banco descartável e `neon-homologacao.yml` com confirmação `verify-lotogames-etapa11`. Não importar dados pessoais, expor API ou executar migrações sobre o banco instalado.

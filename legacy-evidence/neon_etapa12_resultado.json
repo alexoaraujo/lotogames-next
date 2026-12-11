@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-11",
+  "project": "lotogames-next",
+  "project_id": "late-sound-66925376",
+  "branch": "etapa-11",
+  "branch_id": "br-shiny-credit-b67vws0h",
+  "database": "loto_audit",
+  "postgres": "18.7 (1a43115)",
+  "role_used": "loto_audit_owner",
+  "plan_after": "free",
+  "main_domain_schemas": 0,
+  "new_remote_migrations": 0,
+  "baseline_migrations_verified": 5,
+  "tables": 31,
+  "views": 1,
+  "constraints": {
+    "pk": 31,
+    "fk": 31,
+    "unique": 22,
+    "check": 40
+  },
+  "read_checks": [
+    {
+      "name": "ready",
+      "observed": true
+    },
+    {
+      "name": "catalog",
+      "observed": [
+        "bingo-net",
+        "video-bingo"
+      ]
+    },
+    {
+      "name": "rounds",
+      "observed": [
+        {
+          "legacyState": 11,
+          "state": "archived"
+        }
+      ]
+    },
+    {
+      "name": "players",
+      "observed": 1
+    },
+    {
+      "name": "profile",
+      "observed": {
+        "subject": "auditor",
+        "revision": 1
+      }
+    },
+    {
+      "name": "versions",
+      "observed": 2
+    },
+    {
+      "name": "schedule",
+      "observed": {
+        "gameCode": "bingo-net",
+        "legacyState": 11
+      }
+    },
+    {
+      "name": "sessions_admin",
+      "observed": 2
+    },
+    {
+      "name": "sessions_auditor",
+      "observed": 1
+    },
+    {
+      "name": "session_denied",
+      "observed": 0
+    },
+    {
+      "name": "plays",
+      "observed": [
+        3,
+        17,
+        26
+      ]
+    },
+    {
+      "name": "statements",
+      "observed": [
+        "1.0000",
+        "-1.0000"
+      ]
+    },
+    {
+      "name": "reconciliation",
+      "observed": {
+        "journalCount": 1,
+        "balancedCount": 1,
+        "unbalancedCount": 0
+      }
+    },
+    {
+      "name": "details",
+      "observed": {
+        "balance": "0.0000",
+        "balanced": true,
+        "entryCount": 2
+      }
+    },
+    {
+      "name": "reviews",
+      "observed": 0
+    },
+    {
+      "name": "audit",
+      "observed": {
+        "mode": "synthetic",
+        "reviews": 0,
+        "journals": 1,
+        "imbalanced": 0,
+        "stagedRows": 0
+      }
+    }
+  ],
+  "transaction_checks": [
+    "identity insert",
+    "duplicate registration no-op",
+    "registration lookup",
+    "profile optimistic update",
+    "stale revision rejection",
+    "fractional credit rejection"
+  ],
+  "transaction_rollback": {
+    "residual_players": 0,
+    "auditor_revision": 1,
+    "entries": 2
+  },
+  "sql_checks_this_stage": 22,
+  "sql_checks_accumulated": 35,
+  "local_tests": {
+    "python": 81,
+    "typescript": 17,
+    "total": 98
+  },
+  "http_executed": 0,
+  "http_prepared_full": 24,
+  "neon_smoke_prepared": 9,
+  "limitations": [
+    "Read queries executed directly via Neon connector using literal synthetic values, not through Npgsql or HTTP.",
+    "Six sequential SQL checks are not concurrency tests.",
+    "No persistent database writes or other projects altered.",
+    "Complete builds and lockfiles not produced; SDK and dependencies absent.",
+    "No remote Git publication or OIDC configuration."
+  ]
+}
