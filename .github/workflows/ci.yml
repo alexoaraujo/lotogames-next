@@ -17,7 +17,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main') && github.sha == inputs.approved_sha
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -32,6 +31,11 @@ jobs:
           --health-cmd "pg_isready -U loto_lab -d loto_audit"
           --health-interval 5s --health-timeout 5s --health-retries 15
     steps:
+      - name: Validate public CI admission
+        shell: bash
+        env:
+          ADMISSION_ALLOWED: ${{ inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main') && github.sha == inputs.approved_sha }}
+        run: test "$ADMISSION_ALLOWED" = true
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
       - uses: actions/setup-python@v5

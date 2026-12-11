@@ -12,7 +12,15 @@ class PeosCi(unittest.TestCase):
    inputs=w['on']['workflow_dispatch']['inputs'];self.assertEqual(inputs['approved_sha']['required'],'true')
    j=next(iter(w['jobs'].values()))
    ref_guard = "(github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main')" if n == 'ci.yml' else "github.ref == 'refs/heads/preview' && vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true'"
-   self.assertEqual(j['if'],f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && {ref_guard} && github.sha == inputs.approved_sha")
+   expected=f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && {ref_guard} && github.sha == inputs.approved_sha"
+   if n == 'ci.yml':
+    self.assertNotIn('if',j)
+    gate=j['steps'][0]
+    self.assertEqual(gate['name'],'Validate public CI admission')
+    self.assertEqual(gate['env']['ADMISSION_ALLOWED'],'${{ '+expected+' }}')
+    self.assertEqual(gate['run'],'test "$ADMISSION_ALLOWED" = true')
+   else:
+    self.assertEqual(j['if'],expected)
    self.assertEqual(w['permissions'],{'contents':'read'})
  def test_sdk_is_fixed(self):
   for n in ('ci.yml','neon-homologacao.yml'):

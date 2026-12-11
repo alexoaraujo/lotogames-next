@@ -8,7 +8,7 @@ class Etapa14(unittest.TestCase):
   for n in ('ci.yml','neon-homologacao.yml'):
    self.assertEqual(set(self.workflow(n)['on']),{'workflow_dispatch'})
  def test_disposable_confirmation_and_target(self):
-  w=self.workflow('ci.yml');j=w['jobs']['verify'];self.assertIn('ci-free-budget-verified',j['if']);self.assertIn('alexoaraujo/lotogames-next',j['if']);self.assertIn('refs/heads/development',j['if'])
+  w=self.workflow('ci.yml');j=w['jobs']['verify'];guard=j['steps'][0]['env']['ADMISSION_ALLOWED'];self.assertIn('ci-free-budget-verified',guard);self.assertIn('alexoaraujo/lotogames-next',guard);self.assertIn('refs/heads/development',guard)
  def test_neon_confirmation_and_target(self):
   j=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertIn('verify-lotogames-etapa11',j['if']);self.assertIn('refs/heads/preview',j['if'])
  def test_lockfile_validation_workflows(self):
@@ -35,9 +35,10 @@ class Etapa14(unittest.TestCase):
   s=(R/'tools/neon_verify_reader.sh').read_text();self.assertIn('PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt',s);self.assertIn('PGSSLMODE=verify-full',s)
 
  def test_public_workflows_are_separated(self):
-  for n in ('ci.yml','neon-homologacao.yml'):
-   j=next(iter(self.workflow(n)['jobs'].values()));self.assertIn("github.event.repository.private == false",j['if'])
   ci=self.workflow('ci.yml')['jobs']['verify'];self.assertNotIn('environment',ci)
+  self.assertIn("github.event.repository.private == false",ci['steps'][0]['env']['ADMISSION_ALLOWED'])
+  self.assertNotIn('if',ci)
+  self.assertIn("github.event.repository.private == false",self.workflow('neon-homologacao.yml')['jobs']['verify_neon']['if'])
   self.assertNotIn('secrets.',(R/'.github/workflows/ci.yml').read_text())
   neon=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertEqual(neon['environment'],'Neon-Homologacao')
   self.assertIn("vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true'",neon['if'])
