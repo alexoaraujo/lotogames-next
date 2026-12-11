@@ -2,6 +2,10 @@ name: LotoGames disposable laboratory checks
 on:
   workflow_dispatch:
     inputs:
+      approved_sha:
+        description: Exact reviewed commit SHA for this manual run
+        required: true
+        type: string
       confirmation:
         description: 'Confirm remaining included compute/storage and spending block: ci-free-budget-verified'
         required: true
@@ -13,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && (github.ref == 'refs/heads/modernizacao/etapa-14' || github.ref == 'refs/heads/main')
+    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && github.ref == 'refs/heads/ci/etapa-14-peos' && github.sha == inputs.approved_sha
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -34,8 +38,8 @@ jobs:
         with: {python-version: '3.13'}
       - run: pip install jsonschema PyYAML
       - run: python -m unittest discover -s tests -v
-      - uses: actions/setup-dotnet@v4
-        with: {dotnet-version: '10.0.x'}
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with: {dotnet-version: '10.0.405'}
       - name: Restore NuGet dependencies
         run: |
           if test -f src/LotoGames.Api/packages.lock.json; then

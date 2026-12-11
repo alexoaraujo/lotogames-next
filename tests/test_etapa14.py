@@ -8,9 +8,9 @@ class Etapa14(unittest.TestCase):
   for n in ('ci.yml','neon-homologacao.yml'):
    self.assertEqual(set(self.workflow(n)['on']),{'workflow_dispatch'})
  def test_disposable_confirmation_and_target(self):
-  w=self.workflow('ci.yml');j=w['jobs']['verify'];self.assertIn('ci-free-budget-verified',j['if']);self.assertIn('alexoaraujo/lotogames-next',j['if']);self.assertIn('modernizacao/etapa-14',j['if'])
+  w=self.workflow('ci.yml');j=w['jobs']['verify'];self.assertIn('ci-free-budget-verified',j['if']);self.assertIn('alexoaraujo/lotogames-next',j['if']);self.assertIn('ci/etapa-14-peos',j['if'])
  def test_neon_confirmation_and_target(self):
-  j=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertIn('verify-lotogames-etapa11',j['if']);self.assertIn('modernizacao/etapa-14',j['if'])
+  j=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertIn('verify-lotogames-etapa11',j['if']);self.assertIn('ci/etapa-14-peos',j['if'])
  def test_lockfile_validation_workflows(self):
   for n in ('ci.yml','neon-homologacao.yml'):
    w=(R/'.github/workflows'/n).read_text();self.assertIn('--use-lock-file',w);self.assertIn('--locked-mode',w);self.assertIn('npm install --package-lock-only --ignore-scripts',w);self.assertIn('npm ci --no-audit --no-fund',w)
