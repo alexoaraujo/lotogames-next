@@ -38,6 +38,8 @@ def main():
         env.update(ASPNETCORE_Kestrel__Certificates__Default__Path=str(pfx),
                    ASPNETCORE_Kestrel__Certificates__Default__Password=password,
                    HOME=d)
+        if os.environ.get("LOTO_WEB_CI_DIST") == "built-react":
+            env["LOTO_WEB_DIST"] = str(ROOT / "apps/web/dist")
         cmd = ["dotnet",str(DLL),"--urls","https://127.0.0.1:7043;http://127.0.0.1:7080"]
         # Bad configuration must fail before binding any listener.
         for label,changes in [
@@ -84,7 +86,18 @@ def main():
                     ("wrong host","/auth/session","GET",{"Host":"invalid.example"},True,400),
                     ("plain HTTP session","/auth/session","GET",{},False,400),
                     ("plain HTTP callback","/callback","GET",{},False,400),
+                    ("unauthenticated cookie catalog","/auth/catalog","GET",{},True,401),
                 ]
+                if "LOTO_WEB_DIST" in env:
+                    cases.extend([("React entry","/app/","GET",{},True,200),
+                                  ("React entry wrong host","/app/","GET",{"Host":"invalid.example"},True,400),
+                                  ("React entry HTTP","/app/","GET",{},False,400),
+                                  ("source not exposed","/app/src/main.tsx","GET",{},True,404)])
+                    import re
+                    index=request("/app/")[1].decode()
+                    asset=re.search(r'src="(\./assets/[^"]+\.js)"',index)
+                    if not asset: raise AssertionError("React asset reference missing")
+                    cases.append(("React JS asset","/app/"+asset.group(1)[2:],"GET",{},True,200))
                 for label,path,method,headers,secure,expected in cases:
                     actual,_=request(path,method,headers,secure)
                     if actual!=expected: raise AssertionError(f"{label}: expected {expected}, got {actual}")
@@ -93,7 +106,7 @@ def main():
                 proc.terminate()
                 try: proc.wait(timeout=10)
                 except subprocess.TimeoutExpired: proc.kill();proc.wait()
-    print("PASS 4 startup + 13 negative/boundary HTTP checks; no live provider login",flush=True)
+    print("PASS 4 startup + HTTP boundaries; no live provider login",flush=True)
 
 if __name__=="__main__":
     main()

@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.RateLimiting;
 using LotoGames.Api.Modules.Security;
+using LotoGames.Api.Modules.Catalog;
+using LotoGames.Api.Application;
+using LotoGames.Api.Infrastructure;
 
 if (Environment.GetEnvironmentVariable("LOTO_WEB_CI_CONFIRM") != "disposable-synthetic-only")
     throw new InvalidOperationException("Synthetic confirmation required");
@@ -32,6 +35,8 @@ builder.WebHost.ConfigureKestrel(o => o.Listen(IPAddress.Loopback,7043,l=>l.UseH
 builder.Services.AddLogging(o=>o.ClearProviders());
 if (!OidcLab.Configure(builder.Services) || !Auth0WebLab.Configure(builder.Services,true))
     throw new InvalidOperationException("Web laboratory not enabled");
+builder.Services.AddSingleton<ILabStore>(_ => new FixtureStore(Path.GetFullPath("src/LotoGames.Api/Fixtures/demo.json")));
+builder.Services.AddSingleton<CatalogQuery>();
 builder.Services.AddAuthorization(o=>o.AddPolicy("LabReader",p=>p.RequireRole("admin","auditor")));
 builder.Services.AddRateLimiter(o=>o.AddFixedWindowLimiter("login",x=>{x.PermitLimit=10;x.Window=TimeSpan.FromMinutes(1);x.QueueLimit=0;}));
 await using var app=builder.Build();
@@ -41,6 +46,7 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 Auth0WebLab.Map(app);
+Auth0WebLab.MapCatalog(app);
 app.MapGet("/test/api",()=>Results.Ok()).RequireAuthorization("LabReader");
 // This route exists ONLY in this standalone test executable, never in the API.
 var admission=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
@@ -87,17 +93,24 @@ try
         var cookies=cookie+"; "+CookieValue(session,"__Host-LotoCSRF");
         using var api=await Send("/test/api",cookie:cookies);
         Check(api.StatusCode==HttpStatusCode.Unauthorized,role+" valid cookie cannot authorize Bearer API");
+        using var catalog=await Send("/auth/catalog",cookie:cookies);
+        Check(catalog.StatusCode==HttpStatusCode.OK && (await catalog.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>()).ValueKind==System.Text.Json.JsonValueKind.Array,role+" cookie catalog read");
         using var cross=await Send("/auth/logout",HttpMethod.Post,cookies,"https://invalid.example",token);
         Check(cross.StatusCode==HttpStatusCode.Forbidden,role+" foreign origin rejected");
         using var missing=await Send("/auth/logout",HttpMethod.Post,cookies,"https://localhost:7043");
         Check(missing.StatusCode==HttpStatusCode.Forbidden,role+" missing CSRF rejected");
         using var wrong=await Send("/auth/logout",HttpMethod.Post,cookies,"https://localhost:7043","forged");
         Check(wrong.StatusCode==HttpStatusCode.Forbidden,role+" invalid CSRF rejected");
-        using var logout=await Send("/auth/logout",HttpMethod.Post,cookies,"https://localhost:7043",token);
+        using var form=new HttpRequestMessage(HttpMethod.Post,"/auth/logout") { Content=new FormUrlEncodedContent(new Dictionary<string,string>{{"__RequestVerificationToken",token}}) };
+        form.Headers.Add("Cookie",cookies);
+        form.Headers.Add("Origin","https://localhost:7043");
+        using var logout=await client.SendAsync(form);
         Check(logout.StatusCode==HttpStatusCode.Redirect && logout.Headers.Location?.Host=="lotogames.us.auth0.com" &&
             logout.Headers.Location.AbsolutePath=="/v2/logout",role+" fixed provider logout redirect");
         using var replay=await Send("/auth/session",cookie:cookie);
         Check(replay.StatusCode==HttpStatusCode.Unauthorized,role+" copied session cookie revoked");
+        using var denied=await Send("/auth/catalog",cookie:cookie);
+        Check(denied.StatusCode==HttpStatusCode.Unauthorized,role+" revoked cookie cannot read catalog");
     }
 }
 finally { await app.StopAsync(); }

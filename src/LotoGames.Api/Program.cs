@@ -48,7 +48,7 @@ app.Use(async (context,next) => {
     context.Response.Headers.CacheControl="no-store";
     await next(context);
 });
-if (webOidc) Auth0WebLab.UseOriginGuard(app);
+if (webOidc) { Auth0WebLab.UseOriginGuard(app); Auth0WebLab.UseFrontend(app); }
 app.UseRouting();
 app.Use(next=>context=>LabTelemetry.Observe(context,next));
 app.UseRateLimiter();
@@ -59,7 +59,7 @@ app.UseAuthorization();
 app.Use(async (context, next) => {
     if (neonReadOnly && !HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method) &&
         !(HttpMethods.IsPost(context.Request.Method) &&
-          (context.Request.Path == "/api/v1/auth/login" || context.Request.Path == "/api/v1/auth/logout")))
+          (context.Request.Path == "/api/v1/auth/login" || context.Request.Path == "/api/v1/auth/logout" || (webOidc && context.Request.Path == "/auth/logout"))))
     {
         context.Response.StatusCode = StatusCodes.Status403Forbidden;
         return;
@@ -110,7 +110,7 @@ app.MapPost("/api/v1/catalog/versions/{id}/transition",async Task<IResult> (Guid
     return result is { } value && value.GetProperty("changed").GetBoolean()?Results.Ok(value):Results.Problem(statusCode:409,title:"Transição ou revisão inválida");
 }).RequireAuthorization("LabReader");
 app.MapGet("/api/v1/audit/summary",async (LabQueries q,CancellationToken ct)=>q.Available?Output(await q.AuditSummary(ct)):Unavailable()).RequireAuthorization("LabReader");
-if (webOidc) Auth0WebLab.Map(app);
+if (webOidc) { Auth0WebLab.Map(app); Auth0WebLab.MapCatalog(app); }
 app.Run();
 public sealed record CatalogTransition(string? Action,int Revision);
 

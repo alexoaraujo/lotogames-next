@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
+using LotoGames.Api.Modules.Catalog;
+using Microsoft.Extensions.FileProviders;
 
 namespace LotoGames.Api.Modules.Security;
 
@@ -117,7 +119,7 @@ public static class Auth0WebLab
     public static void UseOriginGuard(WebApplication app)
     {
         app.Use(async (c, next) => {
-            if (c.Request.Path.StartsWithSegments("/auth") || c.Request.Path == "/callback" || c.Request.Path == "/")
+            if (c.Request.Path.StartsWithSegments("/app") || c.Request.Path.StartsWithSegments("/auth") || c.Request.Path == "/callback" || c.Request.Path == "/")
             {
                 if (!c.Request.IsHttps || c.Request.Host.Value != "localhost:7043")
                 { c.Response.StatusCode = 400; return; }
@@ -126,15 +128,42 @@ public static class Auth0WebLab
         });
     }
 
+    // Serve only the built React index and assets, never the source tree or environment files.
+    public static void UseFrontend(WebApplication app)
+    {
+        var dist = Environment.GetEnvironmentVariable("LOTO_WEB_DIST");
+        if (string.IsNullOrEmpty(dist)) return;
+        if (!Path.IsPathFullyQualified(dist) || !File.Exists(Path.Combine(dist,"index.html")) ||
+            !Directory.Exists(Path.Combine(dist,"assets")))
+            throw new InvalidOperationException("Invalid React build directory");
+        app.UseStaticFiles(new StaticFileOptions {
+            FileProvider = new PhysicalFileProvider(Path.Combine(dist,"assets")),
+            RequestPath = "/app/assets",
+            OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-store"
+        });
+        app.MapGet("/app/", () => Results.File(Path.Combine(dist,"index.html"),"text/html; charset=utf-8"));
+    }
+    public static void MapCatalog(WebApplication app)
+    {
+        app.MapGet("/auth/catalog", async (HttpContext c, CatalogQuery q, CancellationToken ct) => {
+            var result = await c.AuthenticateAsync(Cookie);
+            if (!result.Succeeded || result.Principal is null) return Results.Unauthorized();
+            if (!result.Principal.IsInRole("admin") && !result.Principal.IsInRole("auditor"))
+                return Results.StatusCode(403);
+            return Results.Json(await q.Execute(ct));
+        });
+    }
+
     public static void Map(WebApplication app)
     {
+        var destination = string.IsNullOrEmpty(Environment.GetEnvironmentVariable("LOTO_WEB_DIST")) ? "/auth/session" : "/app/";
         app.MapGet("/", () => Results.Content(
-            "<!doctype html><html lang='pt-BR'><title>LotoGames Lab</title><h1>LotoGames Development</h1><a href='/auth/login'>Entrar</a> | <a href='/auth/recover'>Recuperar acesso</a><p>Na tela Auth0, selecione Esqueceu a senha.</p></html>",
+            "<!doctype html><html lang='pt-BR'><title>LotoGames Lab</title><h1>LotoGames Development</h1><a href='/auth/login'>Entrar</a> | <a href='/app/'>Interface React (quando configurada)</a> | <a href='/auth/recover'>Recuperar acesso</a><p>Na tela Auth0, selecione Esqueceu a senha.</p></html>",
             "text/html; charset=utf-8"));
-        app.MapGet("/auth/login", () => Results.Challenge(new AuthenticationProperties { RedirectUri = "/auth/session" }, new[] { Oidc }))
+        app.MapGet("/auth/login", () => Results.Challenge(new AuthenticationProperties { RedirectUri = destination }, new[] { Oidc }))
             .RequireRateLimiting("login");
         app.MapGet("/auth/recover", () => {
-            var p = new AuthenticationProperties { RedirectUri = "/auth/session" };
+            var p = new AuthenticationProperties { RedirectUri = destination };
             p.Items["recover"] = "true";
             return Results.Challenge(p, new[] { Oidc });
         }).RequireRateLimiting("login");
