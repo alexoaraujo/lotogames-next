@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && (github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-locked-build') && github.sha == inputs.approved_sha
+    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main') && github.sha == inputs.approved_sha
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:

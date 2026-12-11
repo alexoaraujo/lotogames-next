@@ -5,14 +5,14 @@ from pathlib import Path
 import yaml
 R=Path(__file__).resolve().parents[1]
 class PeosCi(unittest.TestCase):
- def test_exact_ref_sha_budget_private_and_manual(self):
+ def test_exact_ref_sha_budget_public_and_manual(self):
   for n,confirmation in [('ci.yml','ci-free-budget-verified'),('neon-homologacao.yml','verify-lotogames-etapa11')]:
    w=yaml.load((R/'.github/workflows'/n).read_text(),Loader=yaml.BaseLoader)
    self.assertEqual(set(w['on']),{'workflow_dispatch'})
    inputs=w['on']['workflow_dispatch']['inputs'];self.assertEqual(inputs['approved_sha']['required'],'true')
    j=next(iter(w['jobs'].values()))
-   ref_guard = "(github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-locked-build')" if n == 'ci.yml' else "github.ref == 'refs/heads/ci/etapa-14-peos'"
-   self.assertEqual(j['if'],f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && {ref_guard} && github.sha == inputs.approved_sha")
+   ref_guard = "(github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main')" if n == 'ci.yml' else "github.ref == 'refs/heads/preview' && vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true'"
+   self.assertEqual(j['if'],f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && {ref_guard} && github.sha == inputs.approved_sha")
    self.assertEqual(w['permissions'],{'contents':'read'})
  def test_sdk_is_fixed(self):
   for n in ('ci.yml','neon-homologacao.yml'):
