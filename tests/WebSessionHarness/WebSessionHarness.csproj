@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <ApiOutput>$(MSBuildThisFileDirectory)../../src/LotoGames.Api/bin/Debug/net10.0</ApiOutput>
+  </PropertyGroup>
+  <!-- Consume exactly the already locked, built API assemblies. No new NuGet packages. -->
+  <ItemGroup>
+    <Reference Include="$(ApiOutput)/*.dll"><Private>true</Private></Reference>
+  </ItemGroup>
+</Project>

@@ -95,6 +95,11 @@ jobs:
         env:
           LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
         run: python tools/oidc_web_negative.py
+      - name: Authenticated web session and logout (isolated test host)
+        env:
+          LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
+        run: |
+          dotnet run --project tests/WebSessionHarness/WebSessionHarness.csproj
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Use committed npm lockfile

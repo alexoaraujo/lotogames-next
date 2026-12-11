@@ -100,6 +100,9 @@ public static class Auth0WebLab
                     return c.Response.WriteAsync("Falha de autenticacao OIDC.");
                 };
             });
+        services.AddSingleton<WebLabTicketStore>();
+        services.AddOptions<CookieAuthenticationOptions>(Cookie)
+            .Configure<WebLabTicketStore>((o, store) => o.SessionStore = store);
         services.AddAntiforgery(o => {
             o.HeaderName = "X-Loto-CSRF";
             o.Cookie.Name = "__Host-LotoCSRF";
