@@ -114,6 +114,8 @@ jobs:
           LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
           LOTO_WEB_CI_DIST: built-react
         run: python tools/oidc_web_negative.py
+      - name: PWA manifest and network-only worker contracts
+        run: node --test tests/test_pwa.cjs
       - name: Pure TypeScript contracts
         run: |
           ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts apps/web/src/reports.ts apps/web/src/webSession.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts

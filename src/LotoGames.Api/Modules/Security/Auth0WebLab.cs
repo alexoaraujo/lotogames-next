@@ -142,6 +142,17 @@ public static class Auth0WebLab
             OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-store"
         });
         app.MapGet("/app/", () => Results.File(Path.Combine(dist,"index.html"),"text/html; charset=utf-8"));
+        foreach (var (name, contentType) in new[] {
+            ("manifest.webmanifest","application/manifest+json"),
+            ("sw.js","text/javascript; charset=utf-8"),
+            ("icon-192.png","image/png"),
+            ("icon-512.png","image/png")
+        })
+        {
+            var file = Path.Combine(dist,name);
+            if (!File.Exists(file)) throw new InvalidOperationException("Missing PWA build asset: " + name);
+            app.MapGet("/app/" + name, () => Results.File(file,contentType));
+        }
     }
     public static void MapCatalog(WebApplication app)
     {

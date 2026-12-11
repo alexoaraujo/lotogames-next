@@ -92,7 +92,12 @@ def main():
                     cases.extend([("React entry","/app/","GET",{},True,200),
                                   ("React entry wrong host","/app/","GET",{"Host":"invalid.example"},True,400),
                                   ("React entry HTTP","/app/","GET",{},False,400),
-                                  ("source not exposed","/app/src/main.tsx","GET",{},True,404)])
+                                  ("source not exposed","/app/src/main.tsx","GET",{},True,404),
+                                  ("PWA manifest","/app/manifest.webmanifest","GET",{},True,200),
+                                  ("PWA service worker","/app/sw.js","GET",{},True,200),
+                                  ("PWA icon 192","/app/icon-192.png","GET",{},True,200),
+                                  ("PWA icon 512","/app/icon-512.png","GET",{},True,200),
+                                  ("PWA worker wrong host","/app/sw.js","GET",{"Host":"invalid.example"},True,400)])
                     import re
                     index=request("/app/")[1].decode()
                     asset=re.search(r'src="(\./assets/[^"]+\.js)"',index)
