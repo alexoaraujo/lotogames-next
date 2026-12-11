@@ -1,1 +1,53 @@
-{"catalog":[{"id":"video-bingo","name":"VideoBingo","mode":"synthetic"},{"id":"bingo-net","name":"BingoNet","mode":"synthetic"}],"rounds":[{"id":"round-demo-1","state":"archived","legacyState":11}],"sessions":[{"id":"session-demo-1","state":"closed","playerAlias":"Jogador Sintético"}],"plays":[{"id":"play-demo-1","sessionId":"session-demo-1","mode":"historical-fixture","recordedResult":[3,17,26]}],"reconciliation":{"mode":"synthetic","journalCount":1,"balancedCount":1,"unbalancedCount":0}}
+{
+  "catalog": [
+    {
+      "id": "video-bingo",
+      "name": "VideoBingo",
+      "mode": "synthetic"
+    },
+    {
+      "id": "bingo-net",
+      "name": "BingoNet",
+      "mode": "synthetic"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "round-demo-1",
+      "state": "archived",
+      "legacyState": 11
+    }
+  ],
+  "sessions": [
+    {
+      "id": "session-demo-1",
+      "state": "closed",
+      "playerAlias": "Jogador Sintético"
+    }
+  ],
+  "plays": [
+    {
+      "id": "play-demo-1",
+      "sessionId": "session-demo-1",
+      "mode": "historical-fixture",
+      "recordedResult": [
+        3,
+        17,
+        26
+      ]
+    }
+  ],
+  "reconciliation": {
+    "mode": "synthetic",
+    "journalCount": 1,
+    "balancedCount": 1,
+    "unbalancedCount": 0
+  },
+  "players": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "publicAlias": "DEMO-Jogador",
+      "synthetic": true
+    }
+  ]
+}

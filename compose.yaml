@@ -8,6 +8,6 @@ services:
     ports: ["127.0.0.1:55432:5432"]
     volumes:
       - loto_lab_data:/var/lib/postgresql
-      - ./db/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+      - ./db/migrations:/docker-entrypoint-initdb.d:ro
 volumes:
   loto_lab_data:

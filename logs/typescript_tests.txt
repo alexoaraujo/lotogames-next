@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: valid catalog
+ok 1 - valid catalog
+  ---
+  duration_ms: 1.338342
+  type: 'test'
+  ...
+# Subtest: reject catalog mode
+ok 2 - reject catalog mode
+  ---
+  duration_ms: 0.355186
+  type: 'test'
+  ...
+# Subtest: reject non-array
+ok 3 - reject non-array
+  ---
+  duration_ms: 0.107469
+  type: 'test'
+  ...
+# Subtest: valid synthetic player
+ok 4 - valid synthetic player
+  ---
+  duration_ms: 0.150964
+  type: 'test'
+  ...
+# Subtest: reject real player
+ok 5 - reject real player
+  ---
+  duration_ms: 0.16233
+  type: 'test'
+  ...
+# Subtest: alias validation
+ok 6 - alias validation
+  ---
+  duration_ms: 0.239054
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 64.43165

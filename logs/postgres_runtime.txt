@@ -1,0 +1,4 @@
+bash: line 13: psql: command not found
+exit=127
+bash: line 13: docker: command not found
+exit=127

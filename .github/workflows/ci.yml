@@ -1,8 +1,19 @@
-name: Prototype checks
+name: Etapa 09 laboratory checks
 on: [push, pull_request]
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: loto_audit
+          POSTGRES_USER: loto_lab
+          POSTGRES_PASSWORD: lab_ci_disposable
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U loto_lab -d loto_audit"
+          --health-interval 5s --health-timeout 5s --health-retries 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -12,7 +23,25 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: '10.0.x'}
       - run: dotnet build src/LotoGames.Api/LotoGames.Api.csproj
+      - name: Fresh migrations
+        run: |
+          for f in db/migrations/*.sql; do
+            docker exec -i -e PGPASSWORD=lab_ci_disposable '${{ job.services.postgres.id }}' psql -v ON_ERROR_STOP=1 -U loto_lab -d loto_audit < "$f"
+          done
+      - name: HTTP and concurrency tests
+        env:
+          LOTO_LAB_DB: Host=127.0.0.1;Database=loto_audit;Username=loto_lab;Password=lab_ci_disposable
+        run: |
+          dotnet run --no-build --project src/LotoGames.Api --urls http://127.0.0.1:5080 > api-ci.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat api-ci.log' EXIT
+          for attempt in $(seq 1 40); do curl -fsS http://127.0.0.1:5080/health && break; sleep 1; done
+          python -m unittest discover -s tests/integration -v
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - run: npm install && npm run build
         working-directory: apps/web
+      - name: Pure TypeScript contracts
+        run: |
+          ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
+          LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs

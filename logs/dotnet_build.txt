@@ -1,0 +1,2 @@
+bash: line 13: dotnet: command not found
+exit=127

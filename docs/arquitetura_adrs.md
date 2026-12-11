@@ -43,3 +43,6 @@ Dependências: UI -> API -> Application -> Domain; Infrastructure implementa int
 
 ## Revisão Etapa 08 (consistência documental, não aprovação)
 ADRs 001–012 permanecem propostos. 001–007 e 011 são coerentes com o scaffold de leitura e o DDL inicial. 008: contas separadas por unidade, diário observado e view de divergências; postagem de partidas dobradas, proteção de imutabilidade e enforcement de fechamento ainda não implementados. 009: apenas tabela outbox, sem publicador. 010: somente contrato estático, sem adaptador COM/bancário. 012: compose e workflow preparados, execução CI e observabilidade ainda pendentes. API usa fixture JSON, não banco. Não há teste de carga, avaliação de equipe, benchmark ou homologação. Dependências frontend ainda sem lockfile e resolução de versões. O scaffold não é arquitetura produtiva aprovada.
+
+## Revisão Etapa 09
+ADR 003/006: camada de acesso direto Npgsql, isolada por ILabStore; escolha de laboratório, não ORM definitivo. ADR 007: UUIDs e chave de registro de demonstração única. ADR 005: sete caminhos, oito operações (GET de consultas + POST sintético), atualização OpenAPI. ADR 008/009: sem lançamento financeiro ou outbox operacional. ADR 012: CI com banco descartável e testes HTTP preparada; execução CI ainda não comprovada. Os 12 ADRs continuam propostos. Ver critérios em `etapa09_aceite.md`.

@@ -1,29 +1,43 @@
-# LotoGames — Etapa 08 / laboratório de modernização
+# LotoGames Next — Etapa 09
+Protótipo local exclusivamente sintético. Não executar contra bancos históricos nem expor na internet. Não inclui jogos operacionais, apostas, pagamentos, autenticação real ou lógica financeira.
 
-Baseline histórica: `d994f92119cf7caa7dd91dc8c374771aeb25dbd2`. Esta entrega é independente, não altera o GitHub nem os bancos. Somente fixtures sintéticas, API de leitura e modelo de importação observada. Não é um jogo operacional nem plataforma financeira.
+## Conteúdo
+- `legacy-evidence/`: inventário ASP, 79 SWFs, 98 métodos IL, 66 entradas semânticas, contratos SOAP/COM e evidências anteriores.
+- `src/LotoGames.Api`: ASP.NET Core .NET 10, Npgsql, persistência configurável e identidade/catálogo sintéticos.
+- `apps/web`: React/TypeScript; módulo de contrato puro testado.
+- `db/migrations`: 001 (baseline), 002 (chave de registro), 003 (fixtures). Instalação nova descartável apenas.
+- `contracts/openapi.json`: 7 caminhos e 8 operações.
+- `tests`: unitários/estáticos, regressão de contratos V8, testes TypeScript e integração HTTP.
+- `docs/etapa09_aceite.md`: checklist, limitações e gates.
+- `logs/`: saídas reais das tentativas de build e testes locais.
 
-## Entregas
-- `legacy-evidence/inventario_asp.csv`: 238 caminhos, 212 examinados diretamente (acumulado) e 26 equivalentes por hash; 205 conteúdos distintos na árvore Git. Os 89 novos registros incluem hashes; os primeiros 67 caminhos históricos foram reconstruídos das evidências anteriores e não têm hashes individuais registrados neste arquivo.
-- `legacy-evidence/flash_loaders_v5.json`: 11 novos loaders com hash Git validado e tags interpretadas; total acumulado 23/79, 56 pendentes. `tools/inspect_swf.py` pode ser usado sobre clone local para completar os restantes. Nenhum SWF executado.
-- `docs/contratos_com_bd.md`: contratos COM observados e novas diferenças nas variantes .NET; implementações COM ausentes continuam bloqueadas.
-- `legacy-evidence/dicionario_semantico.csv`: 46 entradas; `contratos_soap.csv`: 31 operações; `soap_openapi_mapping.csv`: correspondência preliminar.
-- `db/migrations/001_initial.sql`: modelo PostgreSQL 18, 8 esquemas, 26 tabelas, view de reconciliação. Não executado. Somente instalação vazia de laboratório.
-- `src/LotoGames.Api`: scaffold ASP.NET Core .NET 10 de seis consultas a fixture JSON; não conecta ao banco. `apps/web`: React/TypeScript, catálogo sintético. Nenhum endpoint de escrita/financeiro.
-- `contracts/openapi.json`: OpenAPI 3.1.0 de seis GETs, validado contra exemplos JSON Schema e rotas do código; não passou por validador integral da especificação OpenAPI.
-- `docs/plano_migracao.md`: fases de migração, critérios de aceite e conversões. `docs/arquitetura_adrs.md`, `requisitos.md` e `aceite.md`: revisão documental.
-- `tests/test_lab.py`, `test_results.txt`, `validacao.json`: resultados reais de 23 testes Python locais. Não são testes SQL Server/PostgreSQL ou .NET, nem regressão histórica.
+## Executar com ferramentas instaladas
+Em um ambiente de desenvolvimento com .NET 10 SDK, Node 22, Docker Compose e acesso aos repositórios de pacotes:
 
-## Executar localmente (pré-requisitos não instalados neste ambiente)
-Em ambiente de desenvolvimento com Python 3.13, .NET SDK 10, Node 22 e Docker:
+```bash
+# Use uma senha local de laboratório e um projeto Compose novo.
+read -rs LOTO_LAB_DB_PASSWORD; export LOTO_LAB_DB_PASSWORD; echo
+docker compose -p loto-etapa09 up -d postgres
+# Os arquivos 001–003 são aplicados pelo container APENAS em volume novo.
+docker compose -p loto-etapa09 logs postgres
+export LOTO_LAB_DB="Host=127.0.0.1;Port=55432;Database=loto_audit;Username=loto_lab;Password=$LOTO_LAB_DB_PASSWORD"
+dotnet build src/LotoGames.Api/LotoGames.Api.csproj
+dotnet run --no-build --project src/LotoGames.Api --urls http://127.0.0.1:5080
+```
+Em outro terminal, execute `python -m unittest discover -s tests/integration -v`. Para frontend: `cd apps/web && npm install && npm run build && npm run dev`. Para modo fixture somente leitura, inicie a API com `LOTO_LAB_DB` ausente. O serviço deve responder no loopback, e o health indica `synthetic` ou `postgres-lab`.
 
-```sh
+## Validação local
+```bash
 python -m pip install jsonschema
 python -m unittest discover -s tests -v
-dotnet run --project src/LotoGames.Api --urls http://127.0.0.1:5080
-# em outro terminal:
-cd apps/web && npm install && npm run dev
+tsc apps/web/src/contracts.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
+LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs
 ```
+O workflow CI usa PostgreSQL descartável e roda build .NET, migrações, sete testes HTTP, build React e testes TS. Não foi executado nesta sessão. Os testes de regressão locais não demonstram equivalência real com o legado.
 
-O frontend utiliza o proxy local Vite. O banco é opcional para a API de fixtures; para experimentar o DDL, defina uma senha local forte em `LOTO_LAB_DB_PASSWORD` e execute `docker compose up -d postgres` em laboratório isolado. A migration é aplicada apenas na primeira inicialização de volume vazio. Não usar volume existente nem dados reais. O ambiente desta entrega não possuía Docker, PostgreSQL, SQL Server ou .NET SDK, nem acesso npm para instalar dependências. CI preparada, não executada. Fixar lockfiles e versões antes de homologar.
-
-A auditoria Flash offline pode ser executada com `python tools/inspect_swf.py /caminho/clone/lotogames > flash_inventario.json`. A análise percorre tags e ações diretas AVM1 e sprites; não é um descompilador completo. O código registra erros por arquivo. Revisar dependências relativas dos ASP duplicados antes de migrar rotas.
+## Verificar árvore original localmente
+```bash
+python tools/verify_legacy_tree.py /caminho/loto/lotogames
+python tools/inspect_swf.py /caminho/loto/lotogames > swf_local.json
+```
+O repositório local deste pacote deriva do ZIP V8, não de checkout do GitHub original; o bundle Git separado inclui a branch `modernizacao/etapa-09`. Não houve push nem alterações no sistema original.

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LotoGames Audit API",
-    "version": "0.1.0",
-    "description": "Protótipo local e sintético; não é API de jogos com dinheiro real."
+    "version": "0.2.0",
+    "description": "Laboratório local, fixtures ou PostgreSQL sintético. Sem autenticação ou operações financeiras reais."
   },
   "servers": [
     {
@@ -42,6 +42,31 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Persistência não inicializada ou indisponível",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
           }
         }
       }
@@ -92,6 +117,9 @@
                 ]
               }
             }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
           }
         }
       }
@@ -117,7 +145,10 @@
                         "type": "string"
                       },
                       "legacyState": {
-                        "type": "integer"
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
                       }
                     },
                     "required": [
@@ -137,6 +168,9 @@
                 ]
               }
             }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
           }
         }
       }
@@ -182,6 +216,9 @@
                 ]
               }
             }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
           }
         }
       }
@@ -239,6 +276,9 @@
                 ]
               }
             }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
           }
         }
       }
@@ -284,6 +324,227 @@
                 }
               }
             }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
+          }
+        }
+      }
+    },
+    "/api/v1/players": {
+      "get": {
+        "operationId": "getPlayers",
+        "responses": {
+          "200": {
+            "description": "Identidades sintéticas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "publicAlias": {
+                        "type": "string"
+                      },
+                      "synthetic": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "publicAlias",
+                      "synthetic"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "example": [
+                  {
+                    "id": "30000000-0000-4000-8000-000000000001",
+                    "publicAlias": "DEMO-Jogador",
+                    "synthetic": true
+                  }
+                ]
+              }
+            }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
+          }
+        }
+      },
+      "post": {
+        "operationId": "registerDemoPlayer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "registrationKey": {
+                    "type": "string",
+                    "format": "uuid",
+                    "not": {
+                      "const": "00000000-0000-0000-0000-000000000000"
+                    }
+                  },
+                  "publicAlias": {
+                    "type": "string",
+                    "pattern": "^DEMO-[A-Za-z0-9_-]{1,40}$"
+                  }
+                },
+                "required": [
+                  "registrationKey",
+                  "publicAlias"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "publicAlias": {
+                      "type": "string",
+                      "pattern": "^DEMO-[A-Za-z0-9_-]{1,40}$"
+                    },
+                    "synthetic": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "publicAlias",
+                    "synthetic"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "id": "30000000-0000-4000-8000-000000000001",
+                  "publicAlias": "DEMO-Jogador",
+                  "synthetic": true
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Repetição idempotente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "publicAlias": {
+                      "type": "string",
+                      "pattern": "^DEMO-[A-Za-z0-9_-]{1,40}$"
+                    },
+                    "synthetic": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "publicAlias",
+                    "synthetic"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "id": "30000000-0000-4000-8000-000000000001",
+                  "publicAlias": "DEMO-Jogador",
+                  "synthetic": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Entrada inválida",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Chave reutilizada com conteúdo diferente",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Persistência indisponível",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "title",
+                    "status"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acesso fora do laboratório local"
           }
         }
       }

@@ -34,7 +34,7 @@ class Lab(unittest.TestCase):
  def test_single_entry(self):self.assertFalse(check_journal([{'unit':'BRL','amount':0}]))
  def test_four_decimals(self):self.assertFalse(check_journal([{'unit':'BRL','amount':'0.00001'},{'unit':'BRL','amount':'-0.00001'}]))
  def test_openapi_matches_routes(self):
-  doc=json.loads((R/'contracts/openapi.json').read_text()); code=(R/'src/LotoGames.Api/Program.cs').read_text();self.assertEqual(set(doc['paths']),set(re.findall(r'MapGet\("([^"]+)"',code)));self.assertTrue(all(set(v)=={'get'} for v in doc['paths'].values()))
+  doc=json.loads((R/'contracts/openapi.json').read_text()); code=(R/'src/LotoGames.Api/Program.cs').read_text();self.assertEqual(set(doc['paths']),set(re.findall(r'MapGet\("([^"]+)"',code)));self.assertEqual(set(re.findall(r'MapPost\("([^"]+)"',code)),{p for p,v in doc['paths'].items() if 'post' in v})
  def test_contract_fixtures(self):
   doc=json.loads((R/'contracts/openapi.json').read_text()); fixture=json.loads((R/'src/LotoGames.Api/Fixtures/demo.json').read_text())
   for p,v in doc['paths'].items():

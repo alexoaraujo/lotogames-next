@@ -1,3 +1,19 @@
+test_alias_count_and_hash (test_etapa09.Etapa09.test_alias_count_and_hash) ... ok
+test_alias_counts (test_etapa09.Etapa09.test_alias_counts) ... ok
+test_api_no_financial_commands (test_etapa09.Etapa09.test_api_no_financial_commands) ... ok
+test_git_tree_fingerprints (test_etapa09.Etapa09.test_git_tree_fingerprints) ... ok
+test_methods (test_etapa09.Etapa09.test_methods) ... ok
+test_parameterized_insert (test_etapa09.Etapa09.test_parameterized_insert) ... ok
+test_previous_fixture_regression (test_etapa09.Etapa09.test_previous_fixture_regression) ... ok
+test_previous_read_contracts_regression (test_etapa09.Etapa09.test_previous_read_contracts_regression) ... ok
+test_previous_semantic_entries_preserved (test_etapa09.Etapa09.test_previous_semantic_entries_preserved) ... ok
+test_proc_names (test_etapa09.Etapa09.test_proc_names) ... ok
+test_registration_constraint (test_etapa09.Etapa09.test_registration_constraint) ... ok
+test_registration_schema (test_etapa09.Etapa09.test_registration_schema) ... ok
+test_secure_path_missing (test_etapa09.Etapa09.test_secure_path_missing) ... ok
+test_seed_only_synthetic (test_etapa09.Etapa09.test_seed_only_synthetic) ... ok
+test_semantics (test_etapa09.Etapa09.test_semantics) ... ok
+test_swf_manifest (test_etapa09.Etapa09.test_swf_manifest) ... ok
 test_alias_targets (test_lab.Lab.test_alias_targets) ... ok
 test_bad_swf (test_lab.Lab.test_bad_swf) ... ok
 test_balanced (test_lab.Lab.test_balanced) ... ok
@@ -23,6 +39,6 @@ test_table_separated (test_lab.Lab.test_table_separated) ... ok
 test_unbalanced (test_lab.Lab.test_unbalanced) ... ok
 
 ----------------------------------------------------------------------
-Ran 23 tests in 0.010s
+Ran 39 tests in 0.018s
 
 OK
