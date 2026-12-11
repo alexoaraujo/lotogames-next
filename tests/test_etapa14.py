@@ -12,7 +12,7 @@ class Etapa14(unittest.TestCase):
  def test_disposable_confirmation_and_target(self):
   w=self.workflow('ci.yml');j=w['jobs']['verify'];guard=j['steps'][0]['env']['ADMISSION_ALLOWED'];self.assertIn('ci-free-budget-verified',guard);self.assertIn('alexoaraujo/lotogames-next',guard);self.assertIn('refs/heads/development',guard)
  def test_neon_confirmation_and_target(self):
-  j=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertIn('verify-lotogames-etapa11',j['if']);self.assertIn('refs/heads/preview',j['if'])
+  j=self.workflow('neon-homologacao.yml')['jobs']['admission']['steps'][0]['env']['ADMISSION_ALLOWED'];self.assertIn('verify-lotogames-etapa11',j);self.assertIn('refs/heads/preview',j)
  def test_lockfile_validation_workflows(self):
   for n in ('ci.yml','neon-homologacao.yml'):
    w=(R/'.github/workflows'/n).read_text();self.assertIn('--locked-mode',w);self.assertIn('npm ci --no-audit --no-fund',w)
@@ -20,7 +20,7 @@ class Etapa14(unittest.TestCase):
    self.assertIn('test -s src/LotoGames.Api/packages.lock.json',w);self.assertIn('test -s package-lock.json',w)
  def test_low_storage_artifacts(self):
   for n in ('ci.yml','neon-homologacao.yml'):
-   w=self.workflow(n);j=next(iter(w['jobs'].values()));upload=next(s for s in j['steps'] if s.get('uses','').startswith('actions/upload-artifact'))
+   w=self.workflow(n);j=w['jobs']['verify' if n == 'ci.yml' else 'verify_neon'];upload=next(s for s in j['steps'] if s.get('uses','').startswith('actions/upload-artifact'))
    self.assertEqual(upload['if'],'always()');self.assertEqual(set(upload['with']['path'].split()),{'src/LotoGames.Api/packages.lock.json','apps/web/package-lock.json'})
  def test_oidc_only_disposable(self):
   w=(R/'.github/workflows/ci.yml').read_text();self.assertIn('python tools/oidc_disposable.py --run-api',w);self.assertNotIn('oidc_disposable.py',(R/'.github/workflows/neon-homologacao.yml').read_text())
@@ -40,7 +40,7 @@ class Etapa14(unittest.TestCase):
   ci=self.workflow('ci.yml')['jobs']['verify'];self.assertNotIn('environment',ci)
   self.assertIn("github.event.repository.private == false",ci['steps'][0]['env']['ADMISSION_ALLOWED'])
   self.assertNotIn('if',ci)
-  self.assertIn("github.event.repository.private == false",self.workflow('neon-homologacao.yml')['jobs']['verify_neon']['if'])
+  self.assertIn("github.event.repository.private == false",self.workflow('neon-homologacao.yml')['jobs']['admission']['steps'][0]['env']['ADMISSION_ALLOWED'])
   self.assertNotIn('secrets.',(R/'.github/workflows/ci.yml').read_text())
   neon=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertEqual(neon['environment'],'Neon-Homologacao')
-  self.assertIn("vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true'",neon['if'])
+  self.assertIn("vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true'",self.workflow('neon-homologacao.yml')['jobs']['admission']['steps'][0]['env']['ADMISSION_ALLOWED'])
