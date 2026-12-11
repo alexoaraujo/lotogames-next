@@ -4,9 +4,11 @@ import yaml
 R=Path(__file__).resolve().parents[1]
 class Etapa14(unittest.TestCase):
  def workflow(self,name):return yaml.load((R/'.github/workflows'/name).read_text(),Loader=yaml.BaseLoader)
- def test_manual_only_workflows(self):
-  for n in ('ci.yml','neon-homologacao.yml'):
-   self.assertEqual(set(self.workflow(n)['on']),{'workflow_dispatch'})
+ def test_workflow_event_separation(self):
+  self.assertEqual(set(self.workflow('ci.yml')['on']),{'workflow_dispatch','pull_request','push'})
+  self.assertEqual(set(self.workflow('neon-homologacao.yml')['on']),{'workflow_dispatch'})
+  self.assertEqual(self.workflow('ci.yml')['on']['pull_request']['branches'],['development','preview','main'])
+  self.assertEqual(self.workflow('ci.yml')['on']['push']['branches'],['development'])
  def test_disposable_confirmation_and_target(self):
   w=self.workflow('ci.yml');j=w['jobs']['verify'];guard=j['steps'][0]['env']['ADMISSION_ALLOWED'];self.assertIn('ci-free-budget-verified',guard);self.assertIn('alexoaraujo/lotogames-next',guard);self.assertIn('refs/heads/development',guard)
  def test_neon_confirmation_and_target(self):

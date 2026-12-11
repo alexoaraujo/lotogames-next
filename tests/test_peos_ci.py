@@ -8,7 +8,7 @@ class PeosCi(unittest.TestCase):
  def test_exact_ref_sha_budget_public_and_manual(self):
   for n,confirmation in [('ci.yml','ci-free-budget-verified'),('neon-homologacao.yml','verify-lotogames-etapa11')]:
    w=yaml.load((R/'.github/workflows'/n).read_text(),Loader=yaml.BaseLoader)
-   self.assertEqual(set(w['on']),{'workflow_dispatch'})
+   self.assertEqual(set(w['on']),{'workflow_dispatch','pull_request','push'} if n == 'ci.yml' else {'workflow_dispatch'})
    inputs=w['on']['workflow_dispatch']['inputs'];self.assertEqual(inputs['approved_sha']['required'],'true')
    j=next(iter(w['jobs'].values()))
    ref_guard = "(github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main')" if n == 'ci.yml' else "github.ref == 'refs/heads/preview' && vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true'"
@@ -17,6 +17,9 @@ class PeosCi(unittest.TestCase):
     self.assertNotIn('if',j)
     gate=j['steps'][0]
     self.assertEqual(gate['name'],'Validate public CI admission')
+    manual=expected.replace("github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && ","")
+    common="github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false"
+    expected=common+" && ((github.event_name == 'workflow_dispatch' && "+manual+") || (github.event_name == 'pull_request' && (github.base_ref == 'development' || github.base_ref == 'preview' || github.base_ref == 'main')) || (github.event_name == 'push' && github.ref == 'refs/heads/development'))"
     self.assertEqual(gate['env']['ADMISSION_ALLOWED'],'${{ '+expected+' }}')
     self.assertEqual(gate['run'],'test "$ADMISSION_ALLOWED" = true')
    else:

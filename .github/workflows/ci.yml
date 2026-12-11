@@ -1,5 +1,10 @@
 name: LotoGames disposable laboratory checks
 on:
+  pull_request:
+    branches: [development, preview, main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [development]
   workflow_dispatch:
     inputs:
       approved_sha:
@@ -13,7 +18,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: lotogames-disposable-ci
+  group: lotogames-disposable-ci-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -34,7 +39,7 @@ jobs:
       - name: Validate public CI admission
         shell: bash
         env:
-          ADMISSION_ALLOWED: ${{ inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main') && github.sha == inputs.approved_sha }}
+          ADMISSION_ALLOWED: ${{ github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && ((github.event_name == 'workflow_dispatch' && inputs.confirmation == 'ci-free-budget-verified' && (github.ref == 'refs/heads/fix/peos-locked-build' || github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview' || github.ref == 'refs/heads/main') && github.sha == inputs.approved_sha) || (github.event_name == 'pull_request' && (github.base_ref == 'development' || github.base_ref == 'preview' || github.base_ref == 'main')) || (github.event_name == 'push' && github.ref == 'refs/heads/development')) }}
         run: test "$ADMISSION_ALLOWED" = true
       - uses: actions/checkout@v4
         with: {persist-credentials: false}
