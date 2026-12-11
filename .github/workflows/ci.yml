@@ -91,6 +91,10 @@ jobs:
         env:
           LOTO_OIDC_CI_CONFIRM: disposable-synthetic-only
         run: python tools/oidc_disposable.py --run-api
+      - name: Web OIDC negative HTTP checks (no provider credentials)
+        env:
+          LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
+        run: python tools/oidc_web_negative.py
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Use committed npm lockfile
