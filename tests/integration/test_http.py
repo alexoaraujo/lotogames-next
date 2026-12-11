@@ -2,13 +2,10 @@
 Run explicitly: python -m unittest discover -s tests/integration -v
 """
 import concurrent.futures,json,unittest,uuid,urllib.request,urllib.error
-BASE='http://127.0.0.1:5080'
-def call(path,body=None):
- req=urllib.request.Request(BASE+path,data=json.dumps(body).encode() if body is not None else None,headers={'Content-Type':'application/json'})
- try:
-  with urllib.request.urlopen(req,timeout=20) as r:return r.status,json.load(r)
- except urllib.error.HTTPError as e:return e.code,json.load(e)
+from http_client import call, login
 class HttpIntegration(unittest.TestCase):
+ @classmethod
+ def setUpClass(cls):login("admin")
  def test_01_health(self):self.assertEqual(call('/health'),(200,{'status':'ok','mode':'postgres-lab'}))
  def test_02_catalog(self):
   code,items=call('/api/v1/catalog');self.assertEqual(code,200);self.assertEqual({r['id'] for r in items},{'video-bingo','bingo-net'})

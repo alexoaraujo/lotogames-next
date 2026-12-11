@@ -24,7 +24,7 @@ class Etapa09(unittest.TestCase):
  def test_parameterized_insert(self):self.assertIn('VALUES ($1,true,$2) ON CONFLICT (registration_key) DO NOTHING',(R/'src/LotoGames.Api/Infrastructure/PostgresLabStore.cs').read_text())
  def test_seed_only_synthetic(self):self.assertIn("'DEMO-Jogador',true",(R/'db/migrations/003_demo_seed.sql').read_text())
  def test_api_no_financial_commands(self):
-  d=json.loads((R/'contracts/openapi.json').read_text());self.assertEqual({p for p,v in d['paths'].items() if 'post' in v},{'/api/v1/players'})
+  d=json.loads((R/'contracts/openapi.json').read_text());self.assertEqual({p for p,v in d['paths'].items() if 'post' in v},{'/api/v1/players','/api/v1/auth/login','/api/v1/auth/logout','/api/v1/catalog/versions'})
  def test_swf_manifest(self):
   a=rows('swf_inventory_v9.csv');self.assertEqual(len(a),79);self.assertEqual(len({x['git_blob_sha'] for x in a}),78);self.assertEqual(sum(x['status']=='direct_etapa09' for x in a),55);self.assertEqual(sum(x['status']=='equivalent_hash' for x in a),1)
  def test_git_tree_fingerprints(self):

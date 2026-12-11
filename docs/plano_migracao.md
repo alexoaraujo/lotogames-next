@@ -29,3 +29,6 @@ Escopo: laboratório e dados sintéticos. Nunca apontar a aplicação para banco
 Mapeamento inicial: JOGADOR→identity.player (alias sintético apenas); Maquina→catalog.game_type/config_version; SessaoJogo→games.session; Log_FinalizaSessao→games.session_event; Rodadas→games.round; Rodada_Jogadores→games.participation; Jogo→games.play; JogoCartela→games.recorded_card; JogoSorteio→games.recorded_result; JogoPremiacao→games.recorded_prize; ContaCorrente/ContaPremiacao e tabelas de saldo→accounting (registros observados, não lançamento automático); TransFinan/BoletoWeb→payments; Associado→affiliates. Campos restantes não mapeados seguem no catálogo de staging após sanitização. Modelo não substitui dicionário físico de 282 tabelas.
 
 Não há extração de dados reais nem carga realizada. `tools/reconcile.py` contém funções puras para identidade, perfil de duplicatas e checagem de diário. Não é ETL produtivo. Modelo físico requer execução PostgreSQL, permissões, políticas de retenção e constraints transacionais adicionais antes da operação.
+
+## Etapa 10
+Ver `etapa10_migracao.md`, `legacy-evidence/mapa_tabelas_v10.csv` (282 objetos) e `legacy-evidence/mapa_campos_v10.csv` (135 regras de campo explícitas). O mapa é candidato, e todos os objetos estão bloqueados para importação automática. As demais colunas ainda precisam de decisão semântica e transformação aprovadas.

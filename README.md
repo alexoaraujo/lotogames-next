@@ -1,43 +1,30 @@
-# LotoGames Next — Etapa 09
-Protótipo local exclusivamente sintético. Não executar contra bancos históricos nem expor na internet. Não inclui jogos operacionais, apostas, pagamentos, autenticação real ou lógica financeira.
+# LotoGames Next — Etapa 10
 
-## Conteúdo
-- `legacy-evidence/`: inventário ASP, 79 SWFs, 98 métodos IL, 66 entradas semânticas, contratos SOAP/COM e evidências anteriores.
-- `src/LotoGames.Api`: ASP.NET Core .NET 10, Npgsql, persistência configurável e identidade/catálogo sintéticos.
-- `apps/web`: React/TypeScript; módulo de contrato puro testado.
-- `db/migrations`: 001 (baseline), 002 (chave de registro), 003 (fixtures). Instalação nova descartável apenas.
-- `contracts/openapi.json`: 7 caminhos e 8 operações.
-- `tests`: unitários/estáticos, regressão de contratos V8, testes TypeScript e integração HTTP.
-- `docs/etapa09_aceite.md`: checklist, limitações e gates.
-- `logs/`: saídas reais das tentativas de build e testes locais.
+**Laboratório local; exclusivamente dados sintéticos. Nenhuma operação monetária, sorteio real, aposta, saque ou publicação automática.**
 
-## Executar com ferramentas instaladas
-Em um ambiente de desenvolvimento com .NET 10 SDK, Node 22, Docker Compose e acesso aos repositórios de pacotes:
+Histórico: commit base da Etapa 09 `24240062e8dc69df4eb65b2bcb4f65e7eb71d4e5`; branch `modernizacao/etapa-10`. A auditoria anterior permanece em `legacy-evidence/`, nos documentos e no histórico Git. Não houve push para o legado.
 
-```bash
-# Use uma senha local de laboratório e um projeto Compose novo.
-read -rs LOTO_LAB_DB_PASSWORD; export LOTO_LAB_DB_PASSWORD; echo
-docker compose -p loto-etapa09 up -d postgres
-# Os arquivos 001–003 são aplicados pelo container APENAS em volume novo.
-docker compose -p loto-etapa09 logs postgres
-export LOTO_LAB_DB="Host=127.0.0.1;Port=55432;Database=loto_audit;Username=loto_lab;Password=$LOTO_LAB_DB_PASSWORD"
-dotnet build src/LotoGames.Api/LotoGames.Api.csproj
-dotnet run --no-build --project src/LotoGames.Api --urls http://127.0.0.1:5080
-```
-Em outro terminal, execute `python -m unittest discover -s tests/integration -v`. Para frontend: `cd apps/web && npm install && npm run build && npm run dev`. Para modo fixture somente leitura, inicie a API com `LOTO_LAB_DB` ausente. O serviço deve responder no loopback, e o health indica `synthetic` ou `postgres-lab`.
+## Entregas da Etapa 10
+- Autenticação transitória de equipe com PasswordHasher, tokens opacos de 15 minutos, revogação, limitação de login e políticas admin/auditor. Sem credenciais padrão, sem usuário real. OIDC/MFA e autorização de jogadores não implementados.
+- Perfil próprio com revisão otimista e registro de evento; catálogo com versões em rascunho, autoria e registro de evento. Consultas de programação, sessão, extratos e reconciliação somente leitura.
+- Migração 004 acrescenta duas tabelas, mantendo 001–003. OpenAPI 3.1: 15 caminhos, 18 operações.
+- Evidência AVM1 de quatro revisões: 1.067 definições, 29 aninhadas, 68 funções de interesse documentadas. Não é descompilação integral.
+- 94 entradas semânticas, 282 objetos catalogados no mapa de migração, 135 mapeamentos/exclusões de campos. Sem importação aprovada.
+- 20 testes HTTP preparados, inclusive sete anteriores; integração real bloqueada pelos runtimes ausentes. Testes Python e módulo TypeScript executáveis localmente.
+
+## Documentação
+- `docs/etapa10_aceite.md`: 32 requisitos e 12 ADRs revisados.
+- `docs/etapa10_homologacao.md`: instalação, CI, testes e publicação independente.
+- `docs/etapa10_migracao.md`: regras candidatas, mapa e evidência AVM1.
+- `docs/recuperacao_pendencias.md`: fontes COM/SQL não recuperadas.
+- `logs/etapa10/`: logs reais; falhas de ambiente e de teste mantidas.
 
 ## Validação local
 ```bash
-python -m pip install jsonschema
 python -m unittest discover -s tests -v
+mkdir -p /tmp/loto-ts
 tsc apps/web/src/contracts.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
 LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs
 ```
-O workflow CI usa PostgreSQL descartável e roda build .NET, migrações, sete testes HTTP, build React e testes TS. Não foi executado nesta sessão. Os testes de regressão locais não demonstram equivalência real com o legado.
 
-## Verificar árvore original localmente
-```bash
-python tools/verify_legacy_tree.py /caminho/loto/lotogames
-python tools/inspect_swf.py /caminho/loto/lotogames > swf_local.json
-```
-O repositório local deste pacote deriva do ZIP V8, não de checkout do GitHub original; o bundle Git separado inclui a branch `modernizacao/etapa-09`. Não houve push nem alterações no sistema original.
+A compilação completa ASP.NET Core/React e as migrações PostgreSQL **não foram certificadas**. SDK/servidor ausentes, DNS npm indisponível; não há lockfile inventado. A homologação exige execução em ambiente autorizado com dependências disponíveis; o CI preparado não foi disparado.

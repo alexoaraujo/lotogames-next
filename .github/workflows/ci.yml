@@ -1,5 +1,11 @@
-name: Etapa 09 laboratory checks
-on: [push, pull_request]
+name: Etapa 10 laboratory checks
+on:
+  push:
+    branches: ['modernizacao/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -22,9 +28,11 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: '10.0.x'}
-      - run: dotnet build src/LotoGames.Api/LotoGames.Api.csproj
-      - name: Fresh migrations
+      - run: dotnet restore src/LotoGames.Api/LotoGames.Api.csproj
+      - run: dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
+      - name: Fresh migrations 001–004
         run: |
+          set -euo pipefail
           for f in db/migrations/*.sql; do
             docker exec -i -e PGPASSWORD=lab_ci_disposable '${{ job.services.postgres.id }}' psql -v ON_ERROR_STOP=1 -U loto_lab -d loto_audit < "$f"
           done
@@ -32,16 +40,33 @@ jobs:
         env:
           LOTO_LAB_DB: Host=127.0.0.1;Database=loto_audit;Username=loto_lab;Password=lab_ci_disposable
         run: |
+          set -euo pipefail
+          export LOTO_LAB_ADMIN_PASSWORD="$(openssl rand -hex 32)"
+          export LOTO_LAB_AUDITOR_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$LOTO_LAB_ADMIN_PASSWORD"
+          echo "::add-mask::$LOTO_LAB_AUDITOR_PASSWORD"
           dotnet run --no-build --project src/LotoGames.Api --urls http://127.0.0.1:5080 > api-ci.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat api-ci.log' EXIT
           for attempt in $(seq 1 40); do curl -fsS http://127.0.0.1:5080/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:5080/health
           python -m unittest discover -s tests/integration -v
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - run: npm install && npm run build
+      - name: Resolve dependencies or use reviewed lockfile
+        run: |
+          if test -f package-lock.json; then npm ci; else npm install; fi
+          npm run build
         working-directory: apps/web
       - name: Pure TypeScript contracts
         run: |
           ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
           LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: laboratory-build-evidence
+          path: |
+            api-ci.log
+            apps/web/package-lock.json
+            apps/web/dist/
+          if-no-files-found: error

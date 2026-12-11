@@ -1,3 +1,8 @@
+using System.Security.Claims;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.RateLimiting;
+using LotoGames.Api.Modules.Security;
 using System.Net;
 using LotoGames.Api.Application;
 using LotoGames.Api.Infrastructure;
@@ -16,28 +21,59 @@ if (!string.IsNullOrWhiteSpace(cs))
 }
 else builder.Services.AddSingleton<ILabStore>(_ => new FixtureStore(Path.Combine(builder.Environment.ContentRootPath,"Fixtures","demo.json")));
 builder.Services.AddSingleton<CatalogQuery>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<LabAuth>();
+builder.Services.AddAuthentication("LabBearer").AddScheme<AuthenticationSchemeOptions,LabAuthenticationHandler>("LabBearer",null);
+builder.Services.AddAuthorization(o=>{o.AddPolicy("LabAdmin",p=>p.RequireRole("admin"));o.AddPolicy("LabReader",p=>p.RequireRole("admin","auditor"));});
+builder.Services.AddRateLimiter(o=>{o.RejectionStatusCode=429;o.AddFixedWindowLimiter("login",x=>{x.PermitLimit=10;x.Window=TimeSpan.FromMinutes(1);x.QueueLimit=0;});});
+builder.Services.AddSingleton<LabQueries>(sp=>new LabQueries(sp.GetService<NpgsqlDataSource>()));
 var app = builder.Build();
-// No external access in the laboratory. This is NOT production authentication.
+_ = app.Services.GetRequiredService<LabAuth>();
+// Loopback restriction remains in force; bearer authentication is laboratory-only.
 app.Use(async (context,next) => {
     var ip = context.Connection.RemoteIpAddress;
     if (ip is null || !IPAddress.IsLoopback(ip.IsIPv4MappedToIPv6 ? ip.MapToIPv4() : ip)) { context.Response.StatusCode=403; return; }
+    context.Response.Headers.CacheControl="no-store";
     await next(context);
 });
+app.UseRouting();
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapGet("/health", async (ILabStore s,CancellationToken ct) => {
     try { return await s.Ready(ct) ? Results.Json(new { status="ok",mode=s.Mode }) : Results.Problem(statusCode:503,title:"Laboratório não inicializado"); }
     catch (NpgsqlException) { return Results.Problem(statusCode:503,title:"Banco indisponível"); }
 });
-app.MapGet("/api/v1/catalog", async (CatalogQuery q,CancellationToken ct) => Results.Json(await q.Execute(ct)));
-app.MapGet("/api/v1/rounds", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("rounds",ct)));
-app.MapGet("/api/v1/sessions", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("sessions",ct)));
-app.MapGet("/api/v1/plays", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("plays",ct)));
-app.MapGet("/api/v1/reconciliation", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("reconciliation",ct)));
-app.MapGet("/api/v1/players", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("players",ct)));
+app.MapGet("/api/v1/catalog", async (CatalogQuery q,CancellationToken ct) => Results.Json(await q.Execute(ct))).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/rounds", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("rounds",ct))).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/sessions", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("sessions",ct))).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/plays", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("plays",ct))).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/reconciliation", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("reconciliation",ct))).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/players", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("players",ct))).RequireAuthorization("LabReader");
 app.MapPost("/api/v1/players", async Task<IResult> (Registration input,ILabStore s,CancellationToken ct) => {
     if (!IdentityRules.IsValid(input)) return Results.Problem(statusCode:400,title:"Use uma chave UUID e um apelido DEMO- válido");
     if(s.Mode!="postgres-lab") return Results.Problem(statusCode:503,title:"Fixture somente leitura");
     var r=await s.Register(input,ct);
     if(r.Conflict) return Results.Problem(statusCode:409,title:"Chave de registro reutilizada com conteúdo diferente");
     return r.Created ? Results.Json(r.Player,statusCode:201) : Results.Ok(r.Player);
-});
+}).RequireAuthorization("LabAdmin");
+static string Subject(ClaimsPrincipal user)=>user.FindFirstValue(ClaimTypes.NameIdentifier)!;
+static IResult Output(System.Text.Json.JsonElement? value,int missing=404)=>value is null?Results.Problem(statusCode:missing):Results.Json(value.Value);
+static IResult Unavailable()=>Results.Problem(statusCode:503,title:"Banco de laboratório indisponível");
+app.MapPost("/api/v1/auth/login", IResult (LoginRequest input,LabAuth auth)=>auth.Login(input) is { } result ? Results.Ok(result) : Results.Problem(statusCode:401,title:"Credenciais inválidas ou sessão indisponível")).RequireRateLimiting("login");
+app.MapPost("/api/v1/auth/logout", (HttpContext context,LabAuth auth)=>{auth.Revoke(LabAuth.Token(context));return Results.NoContent();}).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/profile", async (ClaimsPrincipal user,LabQueries q,CancellationToken ct)=>q.Available?Output(await q.Profile(Subject(user),ct)):Unavailable()).RequireAuthorization("LabReader");
+app.MapPut("/api/v1/profile", async Task<IResult> (ProfileChange input,ClaimsPrincipal user,LabQueries q,CancellationToken ct)=>{
+    if(input.Revision<1||!IdentityRules.IsValid(new Registration(Guid.NewGuid(),input.DisplayAlias)))return Results.Problem(statusCode:400);
+    return q.Available?Output(await q.UpdateProfile(Subject(user),input,ct),409):Unavailable();
+}).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/catalog/versions",async (LabQueries q,CancellationToken ct)=>q.Available?Output(await q.Versions(ct)):Unavailable()).RequireAuthorization("LabReader");
+app.MapPost("/api/v1/catalog/versions",async Task<IResult> (CatalogDraft input,ClaimsPrincipal user,LabQueries q,CancellationToken ct)=>{
+    if(input.Version<1||input.GameCode is null||input.GameCode.Length>80||string.IsNullOrWhiteSpace(input.Note)||input.Note.Length>200)return Results.Problem(statusCode:400);
+    if(!q.Available)return Unavailable();var value=await q.CreateDraft(Subject(user),input,ct);return value is null?Results.Problem(statusCode:409,title:"Versão existente ou jogo desconhecido"):Results.Json(value.Value,statusCode:201);
+}).RequireAuthorization("LabAdmin");
+app.MapGet("/api/v1/schedule",async (LabQueries q,CancellationToken ct)=>q.Available?Output(await q.Schedule(ct)):Unavailable()).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/sessions/{id}",async (Guid id,LabQueries q,CancellationToken ct)=>q.Available?Output(await q.Session(id,ct)):Unavailable()).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/statements",async (LabQueries q,CancellationToken ct)=>q.Available?Output(await q.Statement(ct)):Unavailable()).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/reconciliation/details",async (LabQueries q,CancellationToken ct)=>q.Available?Output(await q.ReconciliationDetails(ct)):Unavailable()).RequireAuthorization("LabReader");
 app.Run();

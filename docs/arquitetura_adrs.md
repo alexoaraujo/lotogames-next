@@ -46,3 +46,6 @@ ADRs 001–012 permanecem propostos. 001–007 e 011 são coerentes com o scaffo
 
 ## Revisão Etapa 09
 ADR 003/006: camada de acesso direto Npgsql, isolada por ILabStore; escolha de laboratório, não ORM definitivo. ADR 007: UUIDs e chave de registro de demonstração única. ADR 005: sete caminhos, oito operações (GET de consultas + POST sintético), atualização OpenAPI. ADR 008/009: sem lançamento financeiro ou outbox operacional. ADR 012: CI com banco descartável e testes HTTP preparada; execução CI ainda não comprovada. Os 12 ADRs continuam propostos. Ver critérios em `etapa09_aceite.md`.
+
+## Revisão Etapa 10
+Os 12 ADRs permanecem propostas. Ver matriz em `etapa10_aceite.md`. A autenticação opaca local é uma implementação transitória de laboratório, não a escolha definitiva de identidade de produção; OIDC/MFA e autorização por titular permanecem critérios de gate. LabQueries é uma camada inicial de consultas, não a decomposição final. O pipeline não realiza deploy automático.

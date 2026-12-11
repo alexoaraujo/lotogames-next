@@ -10,3 +10,13 @@ export function parsePlayers(v:unknown):Player[]{
  return v.map(x=>({id:x.id,publicAlias:x.publicAlias,synthetic:true}));
 }
 export function validDemoAlias(v:string):boolean{return /^DEMO-[A-Za-z0-9_-]{1,40}$/.test(v)&&!/[\r\n]/.test(v)}
+export type LabToken={accessToken:string;tokenType:'Bearer';expiresIn:number;role:'admin'|'auditor'};
+export type LabProfile={subject:'admin'|'auditor';displayAlias:string;revision:number};
+export function parseToken(v:unknown):LabToken{
+ if(!isObject(v)||typeof v.accessToken!=='string'||!(/^[A-Fa-f0-9]{64}$/.test(v.accessToken))||v.tokenType!=='Bearer'||v.expiresIn!==900||(v.role!=='admin'&&v.role!=='auditor'))throw Error('Contrato de sessão inválido');
+ return {accessToken:v.accessToken,tokenType:v.tokenType,expiresIn:v.expiresIn,role:v.role};
+}
+export function parseProfile(v:unknown):LabProfile{
+ if(!isObject(v)||(v.subject!=='admin'&&v.subject!=='auditor')||typeof v.displayAlias!=='string'||!validDemoAlias(v.displayAlias)||typeof v.revision!=='number'||!Number.isSafeInteger(v.revision)||v.revision<1)throw Error('Contrato de perfil inválido');
+ return {subject:v.subject,displayAlias:v.displayAlias,revision:v.revision};
+}

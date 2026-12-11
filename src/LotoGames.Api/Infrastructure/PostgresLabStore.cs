@@ -17,7 +17,7 @@ public sealed class PostgresLabStore(NpgsqlDataSource source) : ILabStore
     public async Task<bool> Ready(CancellationToken ct)
     {
         // Verify the migration rather than just TCP connectivity.
-        await using var cmd = source.CreateCommand("SELECT current_database()='loto_audit' AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='identity' AND table_name='player' AND column_name='registration_key') AND to_regclass('catalog.game_type') IS NOT NULL");
+        await using var cmd = source.CreateCommand("SELECT current_database()='loto_audit' AND EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='identity' AND table_name='player' AND column_name='registration_key') AND to_regclass('catalog.game_type') IS NOT NULL AND to_regclass('identity.lab_profile') IS NOT NULL AND to_regclass('catalog.lab_version_note') IS NOT NULL");
         return await cmd.ExecuteScalarAsync(ct) is true;
     }
     public async Task<JsonElement> Read(string view, CancellationToken ct)

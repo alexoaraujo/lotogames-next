@@ -1,0 +1,41 @@
+{
+  "legacy_commit": "d994f92119cf7caa7dd91dc8c374771aeb25dbd2",
+  "etapa09_commit": "24240062e8dc69df4eb65b2bcb4f65e7eb71d4e5",
+  "prior_artifacts": [
+    {
+      "file": "LotoGames_reconstrucao_SQL.zip",
+      "sha256": "f288c7bd229fe37ada8f6757a7dbb495debac2750a82c40c2b93427cbb790ba7",
+      "bytes": 12336
+    },
+    {
+      "file": "LotoGames_reconstrucao_SQL_v2.zip",
+      "sha256": "1f0d91fb1278ffe8abe789fc55d7ab45449770ecb088565a71652bf772d8623f",
+      "bytes": 27332
+    },
+    {
+      "file": "LotoGames_reconstrucao_SQL_v3.zip",
+      "sha256": "b3c0d5e7e9e8ebed7057cb168fa6cf6d07ca98166c7867aa3eec2e82e3ee5691",
+      "bytes": 9310
+    },
+    {
+      "file": "LotoGames_auditoria_executiva_v4.zip",
+      "sha256": "649f6d6df56813e86bc9f6e56cd61bb0723c479cf99562cadf6f5505dbcd91d5",
+      "bytes": 18567
+    },
+    {
+      "file": "LotoGames_etapa08_modernizacao.zip",
+      "sha256": "1b13d9c236aa2ea42ce8c71a57247e22ff664fc4132672b28a9755faa8cdb3bd",
+      "bytes": 48120
+    },
+    {
+      "file": "LotoGames_etapa09_modernizacao.zip",
+      "sha256": "50a0325cd249059e5d71fe70f4e92643ef971cd623a34101e21697086e1a8170",
+      "bytes": 87752
+    },
+    {
+      "file": "LotoGames_etapa09.git.bundle",
+      "sha256": "581c07f38cded343ab7dfca95c1f3fb8c3abc7ffaacf7c67604fed627ad2d52d",
+      "bytes": 74048
+    }
+  ]
+}

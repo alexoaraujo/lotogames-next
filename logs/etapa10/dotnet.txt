@@ -1,0 +1,6 @@
+=== .NET SDK ===
+bash: line 13: dotnet: command not found
+=== restore ===
+bash: line 13: dotnet: command not found
+=== build ===
+bash: line 13: dotnet: command not found

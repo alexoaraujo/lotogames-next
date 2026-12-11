@@ -1,0 +1,283 @@
+﻿origem;esquema;tabela;destino_proposto;status;criterio;importacao
+Projeto_Auditoria;dbo;VIP;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;view_UltimaRodada;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_QuemJoga;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_LogAcaoVBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_LogAcaoBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_LogAcao;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_ComissaoVBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_ComissaoBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;view_Comissao;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_Auditoria;dbo;VersaoDB;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Versao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;versaldo1;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;VerSaldo;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;VerPremioGanho;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;VerPremio;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;USUARIOS;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;TransFinan;payments.payment_record;candidato;"histórico somente; verificar status, unidade e liberação";BLOQUEADO
+Projeto_Auditoria;dbo;Trace_20040313;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TOPBola;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;TmpUsuGrupo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TmpUsu;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TmpGrupo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TmpDireitosUSU;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TmpDireitos;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TmpDireitoGrupo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;TipoRodada;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;StatusRodada;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Serie12000_OLD;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Seguranca;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;SaqueConv;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;SaqueCart;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;saq;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;SaldoLiquido;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;SaldoAtual;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Saldo;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Rodadas_Pausadas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Rodadas_Canceladas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Rodadas;games.round;candidato;"status legado preservado; sem enumeração total";BLOQUEADO
+Projeto_Auditoria;dbo;Rodada_Jogadores;games.participation;candidato;agregar somente após verificar duplicidade e granularidade;BLOQUEADO
+Projeto_Auditoria;dbo;Rodada_Jogadas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Rodada_EmailGanhador;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Rodada_Config;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;RetornoTecBan;migration.legacy_row;staging_revisao;contrato de retorno bancário pendente;BLOQUEADO
+Projeto_Auditoria;dbo;Retorno;migration.legacy_row;staging_revisao;contrato de retorno bancário pendente;BLOQUEADO
+Projeto_Auditoria;dbo;PromocaoJogadores;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Promocao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Programacao;games.round;candidato;"registro de programação; distinguir rodada e agenda";BLOQUEADO
+Projeto_Auditoria;dbo;prog;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;prevendaaux;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;PreVenda_Config;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;PreVenda;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;PreReserva;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;PremiosGanhos;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Placas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Pesq_Horarios;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Pesq_FormaPagto;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;PARAMEMPRESA;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Param;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Pagto;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;OpcoesComoAchou;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Ocorrencias;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Novidades;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Mensagens;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;LogSaldoPremiacao;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LOGPremio;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogPremiacaoAlterada;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogPremiacao;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;Logos;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LOGIN;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogErro;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogContaPremiacaoAlterada;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogContaPremiacao;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogCad;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogBanner;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogAcumulado;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;LogAcompanhaJogo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;Linhas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;JogadorPorRodada;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;jogadoraux;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Jogador_EmailAlterado;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;JOGADOR;identity.player;candidato;"identidade sintética; excluir credenciais, dados pessoais e bancários; não mesclar por apelido";BLOQUEADO
+Projeto_Auditoria;dbo;jog;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;IndiceBolas12000;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;IndiceBolas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;IndicacaoParam;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;IndicacaoItem;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Indicacao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;GanhadoresRodada;migration.legacy_row;staging_revisao;premiação histórica não reconciliada;BLOQUEADO
+Projeto_Auditoria;dbo;franquia0;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;estorno;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Estatisticas_Login;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Estatisticas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;DivergComissao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;DireitosUSU;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;DireitosGrupo;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;DescTipoRodada;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;DescSituacaoProgramacao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;DescPremio;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CortesiaTeste;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CortesiaCart;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Cortesia;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;ContaSaque;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Contasaldo;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;ContaPremiacaoSaque;payments.withdrawal_record;candidato;"histórico; excluir dados bancários";BLOQUEADO
+Projeto_Auditoria;dbo;ContaPremiacaoSaldo;migration.legacy_row;staging_revisao;reconciliação de saldo anterior/atual;BLOQUEADO
+Projeto_Auditoria;dbo;ContaPremiacao;accounting.journal / accounting.entry;candidato;"preservar valores; sem lançamento automático";BLOQUEADO
+Projeto_Auditoria;dbo;ContaCorrenteSaldo;migration.legacy_row;staging_revisao;reconciliação de saldo anterior/atual;BLOQUEADO
+Projeto_Auditoria;dbo;ContaCorrente;accounting.journal / accounting.entry;candidato;somente após conciliação, não inferir contrapartida;BLOQUEADO
+Projeto_Auditoria;dbo;Conta;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Chat_Usuarios;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Chat_Salas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;chat_msg_res;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Chat_Msg;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Chat_Bloqueio;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Chat_Acao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CartelasVendidas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CartelasAUX;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Cartelas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CamposOrderBy;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Caixa;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadRelatoriosFavorito;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadRelatoriosCliente;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadRelatorios;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadOcor;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadJogada;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadGrupos;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadFranquia;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadDireitos;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;CadConta;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Bonificacao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;BoletoWeb;migration.legacy_row;staging_revisao;"somente metadados revisados; sem PII ou dados bancários";BLOQUEADO
+Projeto_Auditoria;dbo;BolasRodada;migration.legacy_row;staging_revisao;"resultado de rodada; modelo específico pendente";BLOQUEADO
+Projeto_Auditoria;dbo;AuxTransferencia;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;auxtopbola;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AUXTF;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxTecBan;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;auxqt;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxPremio;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;auxpre;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxHSBC;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AUXGL;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxDT;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;auxData;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxConta;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxBX;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;AuxBradesco;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;Aux;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;Associado_LogPagtoComissao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Associado_LogAcao;affiliates.event;candidato;"ação observada; excluir IP e complemento não revisado";BLOQUEADO
+Projeto_Auditoria;dbo;Associado_ComissaoPagto;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Associado_Comissao;affiliates.commission_record;candidato;float legado: preservar texto e quarentena de precisão;BLOQUEADO
+Projeto_Auditoria;dbo;Associado_CadAcesso;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Associado_CadAcao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;Associado;affiliates.affiliate;candidato;identidade sintética e referência externa;BLOQUEADO
+Projeto_Auditoria;dbo;AcessoFranquias;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;AcertaDt;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_Auditoria;dbo;_VBN;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_vargasneto;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_trBGO_2002;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_trace20040313;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_TR_20020830;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_TabCod;migration.legacy_row;staging_revisao;contador legado não usado no novo projeto;BLOQUEADO
+Projeto_Auditoria;dbo;_T;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_PreReservaAtol;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_premios;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_Pre;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_global;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_gegefp;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_GamaCruz;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_FranquiaZero;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_CadVBN;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_butter;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_BonusDif;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_Bonus2;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_Bonus;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_AuxPremio;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_Auditoria;dbo;_Aux_FranquiaZero;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;VIP;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;view_SessaoJogo;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;view_LogAcaoVBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;view_LogAcaoBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;view_LogAcao;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;view_ComissaoVBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;view_ComissaoBGO;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;view_Comissao;legacy_snapshot / recon;snapshot;"DDL CREATE TABLE; preservar e comparar definição candidata, não importar como fato operacional";BLOQUEADO
+Projeto_VideoBingo;dbo;VersaoDB;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Versao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;USUARIOS;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;TransFinan;payments.payment_record;candidato;"histórico somente; verificar status, unidade e liberação";BLOQUEADO
+Projeto_VideoBingo;dbo;TmpUsuGrupo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;TmpUsu;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;TMPPROBPREMIO20040122;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;TmpGrupo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;TmpDireitosUSU;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;TmpDireitos;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;TmpDireitoGrupo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;SessaoJogo;games.session;candidato;"identificadores compostos por origem; estados desconhecidos preservados";BLOQUEADO
+Projeto_VideoBingo;dbo;Saldo;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_TransFinan;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_SessaoJogo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_JogoSorteio;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_Jogo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_JOGADOR;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_ContaPremiacaoSaque;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_ContaPremiacaoSaldo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_ContaPremiacao;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_ContaCorrenteSaldo;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_ContaCorrente;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;recup_Associado_Comissao;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;PARAMEMPRESA;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Param;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Pagto;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;OpcoesComoAchou;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Ocorrencias;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;MaquinaTeste;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;MaquinaSituacao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;MaquinaPremiacao;catalog.config_version;candidato;"configuração histórica; vigência e regras não certificadas";BLOQUEADO
+Projeto_VideoBingo;dbo;MaquinaPadrao;catalog.config_version;candidato;referência de padrão, não executar premiação;BLOQUEADO
+Projeto_VideoBingo;dbo;MaquinaBolaExtra;catalog.config_version;candidato;configuração observada, não executar;BLOQUEADO
+Projeto_VideoBingo;dbo;Maquina;catalog.game_type;candidato;mapeamento máquina para tipo exige chave/versionamento;BLOQUEADO
+Projeto_VideoBingo;dbo;Logos;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;Log_Redireciona;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;Log_LimpezaBD;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;LOG_Inconsistencia;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;Log_FinalizaSessao;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;Linhas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoSorteio_DadosDuplicados;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoSorteio;games.recorded_result;candidato;"ordem e conversão de char; rejeitar inválidos";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoPremiacaoAux;migration.legacy_row;staging_revisao;"auxiliar; sem dupla contabilização";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoPremiacao;games.recorded_prize;candidato;"unit UNKNOWN até validação; não recalcular";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoCartelaOLD;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoCartela;games.recorded_card;candidato;"lista de números observados; verificar chaves compostas";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoBolaExtra;migration.legacy_row;staging_revisao;"relacionamentos observados; regras pendentes";BLOQUEADO
+Projeto_VideoBingo;dbo;JogoAcumulado;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Jogo;games.play;candidato;"registro observado; unidade e valores históricos dependem de reconciliação";BLOQUEADO
+Projeto_VideoBingo;dbo;JogadorBonus;migration.legacy_row;staging_revisao;unidades promocionais e processamento não certificados;BLOQUEADO
+Projeto_VideoBingo;dbo;JOGADOR;identity.player;candidato;"identidade sintética; excluir credenciais, dados pessoais e bancários; não mesclar por apelido";BLOQUEADO
+Projeto_VideoBingo;dbo;JOG1802;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;IndiceBolas12000;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;IndiceBolas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;IndicacaoParam;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;IndicacaoItem;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Indicacao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Estatisticas_Login;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Estatisticas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;DireitosUSU;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;DireitosGrupo;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;ContaPremiacaoSaque;payments.withdrawal_record;candidato;"histórico; excluir dados bancários";BLOQUEADO
+Projeto_VideoBingo;dbo;ContaPremiacaoSaldo;migration.legacy_row;staging_revisao;reconciliação de saldo anterior/atual;BLOQUEADO
+Projeto_VideoBingo;dbo;ContaPremiacao;accounting.journal / accounting.entry;candidato;"preservar valores; sem lançamento automático";BLOQUEADO
+Projeto_VideoBingo;dbo;ContaCorrenteSaldo;migration.legacy_row;staging_revisao;reconciliação de saldo anterior/atual;BLOQUEADO
+Projeto_VideoBingo;dbo;ContaCorrente2;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;ContaCorrente;accounting.journal / accounting.entry;candidato;somente após conciliação, não inferir contrapartida;BLOQUEADO
+Projeto_VideoBingo;dbo;ChamadaInsereJogo;migration.legacy_row;staging_revisao;"evidência de replay; não reconstruir lançamento";BLOQUEADO
+Projeto_VideoBingo;dbo;CartelasAux;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Cartelas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadTipoMovimento;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadRelatoriosFavorito;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadRelatoriosCliente;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadRelatorios;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadOcor;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadGrupos;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadFranquia;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadDireitos;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;CadConta;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Bonificacao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;BoletoWeb;migration.legacy_row;staging_revisao;"somente metadados revisados; sem PII ou dados bancários";BLOQUEADO
+Projeto_VideoBingo;dbo;Bolas;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;AuxTransferencia;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;AuxTransf;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;AUXTF;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;Associado_LogAcao;affiliates.event;candidato;"ação observada; excluir IP e complemento não revisado";BLOQUEADO
+Projeto_VideoBingo;dbo;Associado_Comissao;affiliates.commission_record;candidato;float legado: preservar texto e quarentena de precisão;BLOQUEADO
+Projeto_VideoBingo;dbo;Associado_CadAcesso;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Associado_CadAcao;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;Associado;affiliates.affiliate;candidato;identidade sintética e referência externa;BLOQUEADO
+Projeto_VideoBingo;dbo;AcessoFranquias;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;acertosaldo381jog;migration.legacy_row;nao_mapeado;"sem semântica comprovada; não importar automaticamente";BLOQUEADO
+Projeto_VideoBingo;dbo;_TabCod;migration.legacy_row;staging_revisao;contador legado não usado no novo projeto;BLOQUEADO
+Projeto_VideoBingo;dbo;_Receita;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;_MovCompras;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO
+Projeto_VideoBingo;dbo;_AcumlMaquina;migration.legacy_row;quarentena;"nome sugere recuperação/auxiliar/log; confirmar conteúdo e retenção antes de staging";BLOQUEADO

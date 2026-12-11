@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LotoGames Audit API",
-    "version": "0.2.0",
-    "description": "Laboratório local, fixtures ou PostgreSQL sintético. Sem autenticação ou operações financeiras reais."
+    "version": "0.3.0",
+    "description": "Laboratório local autenticado, dados exclusivamente sintéticos. Sem operação monetária."
   },
   "servers": [
     {
@@ -68,7 +68,8 @@
           "403": {
             "description": "Acesso fora do laboratório local"
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/v1/catalog": {
@@ -120,8 +121,15 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
           }
-        }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
       }
     },
     "/api/v1/rounds": {
@@ -171,8 +179,15 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
           }
-        }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
       }
     },
     "/api/v1/sessions": {
@@ -219,8 +234,15 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
           }
-        }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
       }
     },
     "/api/v1/plays": {
@@ -279,8 +301,15 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
           }
-        }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
       }
     },
     "/api/v1/reconciliation": {
@@ -327,8 +356,15 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
           }
-        }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
       }
     },
     "/api/v1/players": {
@@ -375,8 +411,15 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
           }
-        }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
       },
       "post": {
         "operationId": "registerDemoPlayer",
@@ -545,9 +588,727 @@
           },
           "403": {
             "description": "Acesso fora do laboratório local"
+          },
+          "401": {
+            "description": "Token ausente ou inválido"
+          }
+        },
+        "x-roles": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "accessToken": {
+                      "type": "string",
+                      "pattern": "^[A-Fa-f0-9]{64}$"
+                    },
+                    "tokenType": {
+                      "const": "Bearer"
+                    },
+                    "expiresIn": {
+                      "const": 900
+                    },
+                    "role": {
+                      "enum": [
+                        "admin",
+                        "auditor"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "accessToken",
+                    "tokenType",
+                    "expiresIn",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Entrada inválida"
+          },
+          "401": {
+            "description": "Credenciais inválidas"
+          },
+          "429": {
+            "description": "Limite de solicitações"
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "enum": [
+                      "admin",
+                      "auditor"
+                    ]
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  }
+                },
+                "required": [
+                  "username",
+                  "password"
+                ],
+                "additionalProperties": false
+              }
+            }
           }
         }
       }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "204": {
+            "description": "Sem conteúdo"
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
+      }
+    },
+    "/api/v1/profile": {
+      "get": {
+        "operationId": "getProfile",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subject": {
+                      "enum": [
+                        "admin",
+                        "auditor"
+                      ]
+                    },
+                    "displayAlias": {
+                      "type": "string",
+                      "pattern": "^DEMO-[A-Za-z0-9_-]{1,40}$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "subject",
+                    "displayAlias",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
+      },
+      "put": {
+        "operationId": "updateProfile",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "subject": {
+                      "enum": [
+                        "admin",
+                        "auditor"
+                      ]
+                    },
+                    "displayAlias": {
+                      "type": "string",
+                      "pattern": "^DEMO-[A-Za-z0-9_-]{1,40}$"
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "subject",
+                    "displayAlias",
+                    "revision"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "400": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "displayAlias": {
+                    "type": "string",
+                    "pattern": "^DEMO-[A-Za-z0-9_-]{1,40}$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "displayAlias",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/versions": {
+      "get": {
+        "operationId": "listCatalogVersions",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "gameCode": {
+                        "type": "string"
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "status": {
+                        "enum": [
+                          "draft",
+                          "archived"
+                        ]
+                      },
+                      "effectiveFrom": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "note": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "gameCode",
+                      "version",
+                      "status",
+                      "effectiveFrom",
+                      "note"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
+      },
+      "post": {
+        "operationId": "createCatalogDraft",
+        "responses": {
+          "201": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "gameCode": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "const": "draft"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "gameCode",
+                    "version",
+                    "status",
+                    "note"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "400": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gameCode": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "gameCode",
+                  "version",
+                  "note"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/schedule": {
+      "get": {
+        "operationId": "getSchedule",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "gameCode": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "scheduledAt": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "legacyState": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "gameCode",
+                      "state",
+                      "scheduledAt",
+                      "legacyState"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
+      }
+    },
+    "/api/v1/sessions/{id}": {
+      "get": {
+        "operationId": "getSessionDetail",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "openedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "closedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "sequence": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "at": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        },
+                        "required": [
+                          "sequence",
+                          "kind",
+                          "at"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "state",
+                    "openedAt",
+                    "closedAt",
+                    "events"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "404": {
+            "description": "Não encontrado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/statements": {
+      "get": {
+        "operationId": "getStatements",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "journalId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "accountCode": {
+                        "type": "string"
+                      },
+                      "unit": {
+                        "enum": [
+                          "BRL",
+                          "CREDIT",
+                          "PROMO_CREDIT"
+                        ]
+                      },
+                      "amount": {
+                        "type": "string"
+                      },
+                      "observedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                      }
+                    },
+                    "required": [
+                      "journalId",
+                      "accountCode",
+                      "unit",
+                      "amount",
+                      "observedAt"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
+      }
+    },
+    "/api/v1/reconciliation/details": {
+      "get": {
+        "operationId": "getReconciliationDetails",
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "unit": {
+                        "type": "string"
+                      },
+                      "entryCount": {
+                        "type": "integer"
+                      },
+                      "balance": {
+                        "type": "string"
+                      },
+                      "balanced": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "unit",
+                      "entryCount",
+                      "balance",
+                      "balanced"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        },
+        "x-roles": [
+          "admin",
+          "auditor"
+        ]
+      }
     }
-  }
+  },
+  "components": {
+    "securitySchemes": {
+      "labBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token opaco de laboratório; expira em 900 segundos."
+      }
+    }
+  },
+  "security": [
+    {
+      "labBearer": []
+    }
+  ]
 }

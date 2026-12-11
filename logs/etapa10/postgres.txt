@@ -1,0 +1,7 @@
+=== psql ===
+bash: line 14: psql: command not found
+=== Docker ===
+bash: line 14: docker: command not found
+=== API health ===
+curl: (7) Failed to connect to 127.0.0.1 port 5080 after 0 ms: Could not connect to server
+Migrações e testes HTTP não executados: runtime ausente; endpoint indisponível.

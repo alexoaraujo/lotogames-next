@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: valid catalog
+ok 1 - valid catalog
+  ---
+  duration_ms: 1.352111
+  type: 'test'
+  ...
+# Subtest: reject catalog mode
+ok 2 - reject catalog mode
+  ---
+  duration_ms: 0.457567
+  type: 'test'
+  ...
+# Subtest: reject non-array
+ok 3 - reject non-array
+  ---
+  duration_ms: 0.11513
+  type: 'test'
+  ...
+# Subtest: valid synthetic player
+ok 4 - valid synthetic player
+  ---
+  duration_ms: 0.149441
+  type: 'test'
+  ...
+# Subtest: reject real player
+ok 5 - reject real player
+  ---
+  duration_ms: 0.16864
+  type: 'test'
+  ...
+# Subtest: alias validation
+ok 6 - alias validation
+  ---
+  duration_ms: 1.456367
+  type: 'test'
+  ...
+# Subtest: valid login response
+ok 7 - valid login response
+  ---
+  duration_ms: 0.237051
+  type: 'test'
+  ...
+# Subtest: reject invalid access token
+ok 8 - reject invalid access token
+  ---
+  duration_ms: 0.132666
+  type: 'test'
+  ...
+# Subtest: reject unknown role
+ok 9 - reject unknown role
+  ---
+  duration_ms: 0.382406
+  type: 'test'
+  ...
+# Subtest: parse own profile
+ok 10 - parse own profile
+  ---
+  duration_ms: 0.337079
+  type: 'test'
+  ...
+# Subtest: reject invalid revision
+ok 11 - reject invalid revision
+  ---
+  duration_ms: 0.159676
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.619737

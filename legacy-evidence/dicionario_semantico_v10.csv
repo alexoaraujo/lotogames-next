@@ -1,0 +1,95 @@
+﻿objeto;campo;significado;status;evidencia
+Rodadas;StatusRodada;Código de estado de rodada;parcial;rotJogo.inc:24-32
+Rodadas;StatusRodada=10;Linha (texto na interface);confirmado na UI;rotJogo.inc:29
+Rodadas;StatusRodada=11;Bingo (texto na interface);confirmado na UI;rotJogo.inc:30
+Rodadas;StatusRodada=255;Encerramento indicado em comentário;parcial;jogarbgo/default_princ.asp:37-38
+Rodadas;StatusRodada>=200;Mensagem sem rodada em andamento no contexto de pré-venda desabilitada;confirmado na UI;SemRodada_princ.asp:10-19
+Rodadas;StatusRodada=0;Roteamento para pré-reserva;confirmado na UI;JogarCartela_princ.asp:42-45
+Programacao;Fl_HabilitarPreVenda;Habilitação de pré-venda -1 e 0 tratados no ASP;confirmado na UI;SemRodada_princ.asp:10 e default_princ.asp:50
+SessaoJogo;Cd_SessaoJogo;Identificador da sessão;confirmado;jogar/vbingo.asp:46-48
+SessaoJogo;CreditoInicial;Carga inicial em créditos;confirmado;jogar/maquinaJogar.asp:47-58
+SessaoJogo;CreditoFinal;Saldo final registrado;confirmado;meusresultados/default_princ.asp:51
+SessaoJogo;OperacaoFinal=0;Conversão em créditos;confirmado na UI;maquinaFinalizar.asp:30-32
+SessaoJogo;OperacaoFinal=1;Saldo de premiação;confirmado na UI;maquinaFinalizar.asp:30-34
+SessaoJogo;Situacao=0;Bônus pendente e custo extra zerados na atualização;confirmado em SQL embutido;CrazyBingo.dll e SuperBingo.dll
+SessaoJogo;Situacao=1;Bônus pendente e custo extra registrados na atualização;confirmado em SQL embutido;CrazyBingo.dll e SuperBingo.dll
+SessaoJogo;BonusPendentes;Bônus registrado como pendente;parcial;maquinaCarregar.asp:22
+SessaoJogo;CustoBolaExtra;Custo registrado da operação adicional;parcial;CrazyBingo.dll
+SessaoJogo;Validacao;Parâmetro de validação de sessão varchar(50);confirmado contrato;sp_ValidarSessao
+Jogo;Cd_Jogo;Identificador de jogada;confirmado;clsJogada.cd_Jogo
+Jogo;TipoJogo;Código de tipo da jogada;parcial;sp_InsereJogo
+Jogo;Vl_Aposta;Valor de aposta em unidade inteira;parcial;sp_InsereJogo
+Jogo;PremioCredito;Crédito de prêmio registrado;parcial;clsJogada.PremioCredito
+Jogo;PremioDebito;Débito de prêmio registrado;parcial;clsJogada.PremioDebito
+Jogo;SaldoPremio;Saldo registrado da jogada;parcial;BD.UltimaJogada
+Jogo;Dt_Confirmacao;Data de confirmação da jogada;parcial;DDL e ConfirmarJogada
+JogoSorteio;Ordem;Posição do registro no sorteio;confirmado;BD.BolasJaSorteadas
+JogoSorteio;BolaSorteada;Número registrado como texto char(2);confirmado;DDL e BD.BolasJaSorteadas
+JogoPremiacao;Padrao;Código do padrão de premiação;parcial;DDL e BD.ChecarPremiacao
+JogoPremiacao;Premio;Valor de prêmio retornado inteiro;parcial;BD.ChecarPremiacao
+MaquinaBolaExtra;Custo;Custo configurado;parcial;DDL e CustoBolaExtra
+ContaCorrenteSaldo;SaldoAnterior;Saldo anterior em créditos;confirmado;extratovbgo/principal.asp:50
+ContaCorrenteSaldo;SaldoAtual;Saldo atual em créditos;confirmado;extratovbgo/principal.asp:110
+ContaPremiacaoSaldo;SaldoAtual;Saldo monetário posterior;parcial;DDL
+TransFinan;Qt_Cartelas;Quantidade de cartelas adquiridas;confirmado no ASP;comprabgo/compra3_princ.asp:38-42
+TransFinan;Qt_Credito;Quantidade de créditos;parcial;DDL
+ChamadaInsereJogo;Vl_ApostaCartela;Saída do contrato registrada em coluna homônima;parcial;DDL e sp_InsereJogo
+_TabCod;ULTIMO;Possível contador histórico;hipótese;DDL
+Associado;Cd_Associado;Identificador de afiliado recebido pelo componente;confirmado no ASP;divulgacao.asp:8
+Associado_LogAcao;Complemento;Metadado de evento de divulgação;parcial;divulgacao.asp:9
+Associado_LogAcao;IP;Metadado de origem, sujeito à política de privacidade;parcial;divulgacao.asp:10
+Bingo.Associado;IncluirAcao;Registro de ação de divulgação;confirmado no ASP;divulgacao.asp:11
+Associado_CadAcesso;recuperacao;Dependência de recuperação de acesso de afiliado;confirmado no ASP;senhadivulgacao/senha_lembreteemail.asp
+Maquina;Vl_AcumuladoMin;Valor mínimo de acumulado exibido;confirmado no ASP;includes/chamadas_home.asp:46
+Maquina;Vl_Acumulado;Valor de acumulado consultado;confirmado no ASP;includes/chamadas_home.asp:45-48
+Bonificacao;restricao_promocional;Termos históricos vedam resgate de bônus promocionais;confirmado nos termos, execução não comprovada;regras2.asp:99-101
+Rodadas;StatusRodada 10/11;Textos Linha e Bingo também presentes na variante;confirmado na UI;rotinas/rotJogo.asp
+Jogador;Nome/Email;Contato recupera cadastro;confirmado no ASP;contato/default.asp:6-9,110,116
+SessaoJogo;Cd_Maquina;Identificador da máquina associada à sessão;confirmado contrato;"sp_InicializarSessao; ASP vbingo.asp:42"
+SessaoJogo;Cd_Jogador;Identificador do jogador na sessão;confirmado contrato;"sp_InicializarSessao; vbingo.asp:43"
+Jogo;Qt_Cartela;Quantidade de cartelas registrada;parcial;DDL e BD.CartelaSeed
+CartelasAux;Cd_SessaoJogo/Cd_Cartela;Relação de seleção temporária de cartela na sessão;confirmado SQL embutido;BD.SelecionarCartela/ExcluirCartela
+JogoCartela;Cd_Cartela;Cartela registrada em jogada;confirmado SQL embutido;BD.CartelasEmJogo
+JogoCartela;Sorteado;"Representação histórica usada na comparação de padrões; codificação não recuperada";parcial;bin/new/VideoBingo.dll
+JogoPremiacaoAux;Cd_Jogo;Registro auxiliar por jogada;confirmado SQL embutido;BD.InsereJogoPremiacao
+JogoBolaExtra;cd_JogoBase/cd_JogoExtra;Vínculo de jogada base e adicional;confirmado SQL embutido;BD.InsereJogoBolaExtra
+Jogo;TipoJogo=1;"Tipo consultado para selecionar jogada base; enumeração incompleta";parcial;BD.InsereJogoBolaExtra
+JogoSorteio;Cd_Jogo;Vínculo de sorteio com jogada;confirmado SQL embutido;BD.BolasJaSorteadas
+MaquinaPadrao;Padrao;"Padrão numérico da configuração; sem interpretação completa";parcial;DDL e variantes VideoBingo
+MaquinaPadrao;Premio;Valor inteiro da configuração de padrão;parcial;DDL e variantes VideoBingo
+MaquinaBolaExtra;qt_ApostaMinima/qt_ApostaMaxima;Limites inteiros armazenados na configuração;parcial;DDL
+ChamadaInsereJogo;Dt_Chamada/Dt_Saida;Datas de entrada e saída registradas;parcial;DDL
+ChamadaInsereJogo;SaldoAtual;Campo correspondente ao parâmetro OUTPUT;confirmado contrato;sp_InsereJogo e DDL
+Saldo;saldoatual;"Saldo inteiro armazenado por jogador; origem não demonstrada";parcial;DDL
+ContaCorrente;TipoMovimento;"Código de movimento; domínio de valores não recuperado";parcial;extratovbgo/principal.asp
+Associado_CadAcao;Tp_Acao;"Código de tipo de ação; significado depende de registros de catálogo";parcial;DDL
+MaquinaSituacao;Cd_Situacao;"Código de situação por máquina; enumeração pendente";parcial;DDL
+SessaoJogo;Dt_Termino;Data de encerramento registrada;confirmado na UI;meusresultados/default_princ.asp:51
+Programacao;ID_Programacao;"Identificador da programação; unicidade física não comprovada";parcial;dbBingo.sql DDL Programacao
+Programacao;Data;Data/hora armazenada da programação, sem fuso no tipo SQL;parcial;dbBingo.sql smalldatetime
+Programacao;Situacao;"Código de situação; enumeração pendente";parcial;dbBingo.sql tinyint
+Programacao;Fl_HabilitarVendaAntecipada;"Flag armazenada de venda antecipada; domínio exato pendente";parcial;dbBingo.sql smallint
+Rodadas;ID_Programacao;"Referência nominal à programação; FK não exportada";parcial;dbBingo.sql int
+Rodadas;Dt_IniSorteio;Data de início de sorteio registrada;parcial;dbBingo.sql datetime
+Rodadas;Fl_Estornada;"Indicador armazenado de estorno; sem regra de alteração recuperada";parcial;dbBingo.sql smallint
+Rodada_Jogadores;Qt_Cartela;Quantidade usada em agrupamento de participantes;confirmado SQL ASP;jogarbgo/Jogo_QuemJoga.asp:8-21
+SessaoJogo;Validacao;"Valor de validação legado; não é credencial moderna";"contrato confirmado; mecanismo pendente";"sp_ValidarSessao; dvVideoBingo.sql varchar"
+Jogo;Dt_Confirmacao;"Data de confirmação armazenada; efeito exato pendente";parcial;"dvVideoBingo.sql datetime; sp_ConfirmarJogada"
+Jogo;ID_Premiacao;"Referência nominal à configuração de premiação; FK não exportada";parcial;dvVideoBingo.sql Jogo/MaquinaPremiacao
+Jogo;Cd_Sorteio;"Identificador armazenado de sorteio; cardinalidade pendente";parcial;dvVideoBingo.sql int
+JogoSorteio;BolaSorteada;"Representação textual histórica; conversão deve validar domínio";parcial;dvVideoBingo.sql char
+JogoPremiacao;Premiacao;"Campo inteiro distinto de Premio e Aposta; unidade pendente";parcial;dvVideoBingo.sql int
+MaquinaPremiacao;Dt_Inicio/Dt_Termino;"Intervalo de vigência armazenado; sobreposição pendente";parcial;dvVideoBingo.sql datetime
+TransFinan;Cd_Retorno;"Identificador textual de retorno; contrato bancário pendente";parcial;ambos SQL varchar
+TransFinan;Dt_Liberacao/Dt_Confirmacao/Dt_Credito;Datas distintas de liberação, confirmação e crédito;parcial;ambos SQL datetime/smalldatetime
+TransFinan;Qt_Cartelas/Qt_Credito;"Nomes diferentes por origem; unidade não pode ser mesclada";confirmado DDL;dbBingo.sql e dvVideoBingo.sql
+ContaPremiacaoSaque;Vl_Pago;"Valor pago armazenado; não equivale automaticamente ao solicitado";parcial;ambos SQL money
+ContaPremiacao;Vl_Imposto/Vl_Solicitado;"Valores monetários distintos; cálculo original pendente";parcial;ambos SQL money
+Associado_Comissao;Vl_Comissao;"Valor float legado; preservar precisão original e reconciliar";"confirmado DDL; regra pendente";ambos SQL float
+Associado_LogAcao;Tp_Acao;"Código registrado de ação; enumeração pendente";parcial;"ambos SQL int; Bingo.Associado.IncluirAcao"
+JOGADOR;SENHA/SENHAOLD/LEMBRETE;Credenciais históricas excluídas do modelo moderno;decisão de migração;"ambos SQL varchar; ADR 007"
+JOGADOR;CREDITOS/PREMIOS;"Saldos money legados; não converter diretamente em créditos ou lançamentos";parcial;ambos SQL money
+JogadorBonus;Fl_Processado/Dt_Processamento;"Indicador e data de processamento registrados; regra pendente";parcial;dvVideoBingo.sql smallint/datetime
+AVM1;RecuperaSessao;"Função de interface presente nas revisões M02, M03 e M03-test; comprimentos distintos";confirmado bytecode;avm1_domain_functions_v10.tsv
+AVM1;FinalizaJogada;"Função de interface presente em quatro revisões; sem equivalência certificada";confirmado bytecode;avm1_domain_functions_v10.tsv
+AVM1;AnimacaoPremio2;Assinatura com cartela e padrão premiado em M02/M03;confirmado bytecode;avm1_domain_functions_v10.tsv

@@ -1,0 +1,136 @@
+﻿origem;tabela;coluna;destino_proposto;regra;status
+Projeto_Auditoria;JOGADOR;CD_JOGADOR;migration.id_map.legacy_id;UUID determinístico por origem/tabela/chave;candidato
+Projeto_Auditoria;JOGADOR;APELIDO;identity.player.public_alias;substituir por apelido sintético, nunca copiar diretamente;candidato
+Projeto_Auditoria;JOGADOR;Dt_Cadastro;identity.player.created_at;"fuso deve ser confirmado; não presumir UTC";candidato
+Projeto_Auditoria;JOGADOR;NOME;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;SENHA;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;SENHAOLD;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;LEMBRETE;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;EMAIL;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;CPF;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;RG;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;RG_Orgao;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;DT_NASC;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;ENDERECO;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;COMPLEMENTO;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;BAIRRO;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;CIDADE;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;ESTADO;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;CEP;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;DDD;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;TELEFONE;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;IP;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;BANCO;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;AGENCIA;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;CONTA;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;CORRENTISTA;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;COMENTARIO;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;ObsComoAchou;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;JOGADOR;QuemIndicou;nenhum;não copiar no laboratório;excluir
+Projeto_Auditoria;TransFinan;Cd_Transacao;payments.payment_record.source_key;chave com origem;candidato
+Projeto_Auditoria;TransFinan;Cd_Jogador;payments.payment_record.player_id;resolver por id_map;candidato
+Projeto_Auditoria;TransFinan;Valor;payments.payment_record.amount;"decimal exato; reconciliação e sinal antes de carga";candidato
+Projeto_Auditoria;TransFinan;Dt_Transacao;payments.payment_record.recorded_at;fuso não confirmado;candidato
+Projeto_Auditoria;TransFinan;Situacao;payments.payment_record.legacy_status;preservar código textual;candidato
+Projeto_Auditoria;TransFinan;Qt_Cartelas;migration.legacy_row;"preservar unidade; não criar saldo";candidato
+Projeto_Auditoria;ContaCorrente;Cd_Movimento;accounting.journal.source_key;"somente após conciliação; origem e tabela no identificador";candidato
+Projeto_Auditoria;ContaCorrente;Valor;migration.legacy_row;"preservar money; contrapartida e unidade não demonstradas";quarentena
+Projeto_Auditoria;ContaPremiacao;Cd_Premiacao;accounting.journal.source_key;"somente após conciliação; origem e tabela no identificador";candidato
+Projeto_Auditoria;ContaPremiacao;Valor;migration.legacy_row;"preservar money; contrapartida e unidade não demonstradas";quarentena
+Projeto_Auditoria;ContaCorrenteSaldo;SaldoAnterior;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_Auditoria;ContaCorrenteSaldo;SaldoAtual;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_Auditoria;ContaPremiacaoSaldo;SaldoAnterior;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_Auditoria;ContaPremiacaoSaldo;SaldoAtual;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_Auditoria;Associado_Comissao;Vl_Comissao;affiliates.commission_record.raw_amount_text;"float: preservar representação; não arredondar automaticamente";quarentena
+Projeto_Auditoria;ContaPremiacaoSaque;Banco;nenhum;dados bancários excluídos;excluir
+Projeto_Auditoria;ContaPremiacaoSaque;Agencia;nenhum;dados bancários excluídos;excluir
+Projeto_Auditoria;ContaPremiacaoSaque;Conta;nenhum;dados bancários excluídos;excluir
+Projeto_Auditoria;ContaPremiacaoSaque;Correntista;nenhum;dados bancários excluídos;excluir
+Projeto_Auditoria;ContaPremiacaoSaque;Pagto_Conta;nenhum;dados bancários excluídos;excluir
+Projeto_VideoBingo;JOGADOR;CD_JOGADOR;migration.id_map.legacy_id;UUID determinístico por origem/tabela/chave;candidato
+Projeto_VideoBingo;JOGADOR;APELIDO;identity.player.public_alias;substituir por apelido sintético, nunca copiar diretamente;candidato
+Projeto_VideoBingo;JOGADOR;Dt_Cadastro;identity.player.created_at;"fuso deve ser confirmado; não presumir UTC";candidato
+Projeto_VideoBingo;JOGADOR;NOME;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;SENHA;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;SENHAOLD;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;LEMBRETE;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;EMAIL;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;CPF;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;RG;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;RG_Orgao;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;DT_NASC;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;ENDERECO;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;COMPLEMENTO;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;BAIRRO;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;CIDADE;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;ESTADO;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;CEP;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;DDD;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;TELEFONE;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;IP;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;BANCO;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;AGENCIA;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;CONTA;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;CORRENTISTA;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;COMENTARIO;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;ObsComoAchou;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;JOGADOR;QuemIndicou;nenhum;não copiar no laboratório;excluir
+Projeto_VideoBingo;TransFinan;Cd_Transacao;payments.payment_record.source_key;chave com origem;candidato
+Projeto_VideoBingo;TransFinan;Cd_Jogador;payments.payment_record.player_id;resolver por id_map;candidato
+Projeto_VideoBingo;TransFinan;Valor;payments.payment_record.amount;"decimal exato; reconciliação e sinal antes de carga";candidato
+Projeto_VideoBingo;TransFinan;Dt_Transacao;payments.payment_record.recorded_at;fuso não confirmado;candidato
+Projeto_VideoBingo;TransFinan;Situacao;payments.payment_record.legacy_status;preservar código textual;candidato
+Projeto_VideoBingo;TransFinan;Qt_Credito;migration.legacy_row;"preservar unidade; não criar saldo";candidato
+Projeto_VideoBingo;ContaCorrente;Cd_Movimento;accounting.journal.source_key;"somente após conciliação; origem e tabela no identificador";candidato
+Projeto_VideoBingo;ContaCorrente;Valor;migration.legacy_row;"preservar money; contrapartida e unidade não demonstradas";quarentena
+Projeto_VideoBingo;ContaPremiacao;Cd_Premiacao;accounting.journal.source_key;"somente após conciliação; origem e tabela no identificador";candidato
+Projeto_VideoBingo;ContaPremiacao;Valor;migration.legacy_row;"preservar money; contrapartida e unidade não demonstradas";quarentena
+Projeto_VideoBingo;ContaCorrenteSaldo;SaldoAnterior;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_VideoBingo;ContaCorrenteSaldo;SaldoAtual;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_VideoBingo;ContaPremiacaoSaldo;SaldoAnterior;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_VideoBingo;ContaPremiacaoSaldo;SaldoAtual;migration.legacy_row;"preservar antes/depois; nunca ajustar automaticamente";quarentena
+Projeto_VideoBingo;Associado_Comissao;Vl_Comissao;affiliates.commission_record.raw_amount_text;"float: preservar representação; não arredondar automaticamente";quarentena
+Projeto_VideoBingo;ContaPremiacaoSaque;Banco;nenhum;dados bancários excluídos;excluir
+Projeto_VideoBingo;ContaPremiacaoSaque;Agencia;nenhum;dados bancários excluídos;excluir
+Projeto_VideoBingo;ContaPremiacaoSaque;Conta;nenhum;dados bancários excluídos;excluir
+Projeto_VideoBingo;ContaPremiacaoSaque;Correntista;nenhum;dados bancários excluídos;excluir
+Projeto_VideoBingo;ContaPremiacaoSaque;Pagto_Conta;nenhum;dados bancários excluídos;excluir
+Projeto_Auditoria;Rodadas;ID_Rodada;migration.id_map.legacy_id;resolver UUID;candidato
+Projeto_Auditoria;Rodadas;StatusRodada;games.round.legacy_state;código bruto;candidato
+Projeto_Auditoria;Rodadas;Dt_IniRodada;migration.legacy_row;não confundir início efetivo e agendado;candidato
+Projeto_Auditoria;Rodadas;ID_Programacao;migration.legacy_row;"referência a programação; FK ausente";candidato
+Projeto_Auditoria;Programacao;ID_Programacao;migration.id_map.legacy_id;chave por origem;candidato
+Projeto_Auditoria;Programacao;Data;games.round.scheduled_at;fuso e granularidade pendentes;candidato
+Projeto_Auditoria;Programacao;Situacao;migration.legacy_row;não converter em estado de rodada sem evidência;candidato
+Projeto_VideoBingo;SessaoJogo;Cd_SessaoJogo;migration.id_map.legacy_id;resolver UUID;candidato
+Projeto_VideoBingo;SessaoJogo;Cd_Jogador;games.session.player_id;resolver jogador da mesma origem;candidato
+Projeto_VideoBingo;SessaoJogo;Cd_Maquina;games.session.config_id;requer versão de configuração comprovada;candidato
+Projeto_VideoBingo;SessaoJogo;Dt_Inicio;games.session.opened_at;fuso pendente;candidato
+Projeto_VideoBingo;SessaoJogo;Dt_Termino;games.session.closed_at;fuso pendente;candidato
+Projeto_VideoBingo;SessaoJogo;Situacao;migration.legacy_row;código bruto, enumeração pendente;candidato
+Projeto_VideoBingo;SessaoJogo;Validacao;nenhum;não reutilizar token legado;excluir
+Projeto_VideoBingo;SessaoJogo;CreditoInicial;migration.legacy_row;preservar valor sem lançamento;candidato
+Projeto_VideoBingo;SessaoJogo;CreditoFinal;migration.legacy_row;preservar valor sem lançamento;candidato
+Projeto_VideoBingo;Jogo;Cd_Jogo;migration.id_map.legacy_id;resolver UUID;candidato
+Projeto_VideoBingo;Jogo;Cd_SessaoJogo;games.play.session_id;resolver sessão;candidato
+Projeto_VideoBingo;Jogo;Dt_Jogo;games.play.occurred_at;fuso pendente;candidato
+Projeto_VideoBingo;Jogo;TipoJogo;games.play.legacy_type;preservar código;candidato
+Projeto_VideoBingo;Jogo;Vl_Aposta;games.play.recorded_credit_amount;"confirmar unidade e sinal; não executar aposta";candidato
+Projeto_VideoBingo;JogoSorteio;Cd_Jogo;games.recorded_result.play_id;resolver jogada;candidato
+Projeto_VideoBingo;JogoSorteio;Ordem;games.recorded_result.sequence_no;validar inteiro positivo e único;candidato
+Projeto_VideoBingo;JogoSorteio;BolaSorteada;games.recorded_result.ball;"converter char após verificar valores; rejeitar inválido";candidato
+Projeto_VideoBingo;JogoCartela;Bola01;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola02;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola03;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola04;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola05;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola06;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola07;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola08;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola09;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola10;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola11;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola12;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola13;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola14;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato
+Projeto_VideoBingo;JogoCartela;Bola15;games.recorded_card.numbers;"preservar ordem e validar valores; não preencher ausentes";candidato

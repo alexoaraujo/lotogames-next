@@ -48,3 +48,6 @@ G0: somente dados sintéticos. G1: regras e contratos completos ou decisões de 
 
 ## Revisão Etapa 09
 RF-001 parcialmente implementado: registro sintético idempotente, sem login real. RF-004 parcialmente implementado: catálogo persistido somente leitura. RF-006, RF-010 e RF-012: consultas a registros sintéticos (não operações). RF-017/RF-019/RF-020: ferramentas e evidências de auditoria. RNF-004: constraint e transação implementadas para cadastro; concorrência HTTP preparada, não executada. RNF-005: DDL preparado, não aplicado. RNF-011/RNF-012: regressões locais de contratos e fixtures executadas, integração e equivalência real pendentes. Demais requisitos mantidos sem aceite funcional. Critérios detalhados em `etapa09_aceite.md`.
+
+## Revisão Etapa 10
+Ver `etapa10_aceite.md`: revisão individual de RF-001–020 e RNF-001–012. Login de equipe, perfil próprio com revisão, catálogo de rascunhos e consultas de laboratório foram codificados; integração real e autenticação/autorização de jogadores seguem pendentes. O aceite não é automático.

@@ -1,0 +1,69 @@
+revision	offset_expanded	function	parameters	body_bytes	depth
+M01	97767	BolaClass		22	0
+M01	99859	CartelaClass		22	0
+M01	116158	VideoBingoServices		165	0
+M01	142526	ProximaBola		734	0
+M01	143279	InicializaSessao	pMudaSerie	88	0
+M01	143402	SortearTodasBolas		243	0
+M01	143670	InicializaJogada		570	0
+M01	144264	EfetivaJogada		90	0
+M01	144375	FinalizaJogada		240	0
+M01	144637	FinalizaJogada_Continuacao		214	0
+M01	144885	ProcessaBonus		195	0
+M01	145408	AnimacaoPremio	pCartela	296	0
+M01	146373	BolaMovimento	pBola	1000	0
+M01	150591	CartelasValidas		421	0
+M02	97941	CartelaClass		22	0
+M02	103379	BolaClass		22	0
+M02	119953	VideoBingoServices		165	0
+M02	147903	ProximaBola		774	0
+M02	148696	InicializaSessao	pMudaSerie	112	0
+M02	148843	InicializaRecuperaSessao		104	0
+M02	148979	RecuperaSessao		42	0
+M02	149043	InicializaJogada		691	0
+M02	149758	EfetivaJogada		180	0
+M02	149959	FinalizaJogada		405	0
+M02	150386	FinalizaJogada_Continuacao		264	0
+M02	150684	ProcessaBonus		195	0
+M02	151167	AnimacaoPremio	pCartela	327	0
+M02	151525	AnimacaoPremio2	pCartela,pPadraoPremiado	66	0
+M02	152138	CartelasValidas		413	0
+M02	152574	BolaMovimento	pBola,pFl_Extra	1068	0
+M02	155804	ProximaBolaExtra		742	0
+M02	160972	SortearTodasBolas		243	0
+M03	100927	VideoBingoServices		165	0
+M03	128287	ProximaBola		770	0
+M03	129076	InicializaSessao	pMudaSerie	112	0
+M03	129223	InicializaRecuperaSessao		104	0
+M03	129359	RecuperaSessao		130	0
+M03	129511	InicializaJogada		650	0
+M03	130185	EfetivaJogada		180	0
+M03	130386	FinalizaJogada		334	0
+M03	130742	FinalizaJogada_Continuacao		264	0
+M03	131040	ProcessaBonus		195	0
+M03	131523	AnimacaoPremio	pCartela	327	0
+M03	131881	AnimacaoPremio2	pCartela,pPadraoPremiado	66	0
+M03	132494	CartelasValidas		421	0
+M03	132938	BolaMovimento	pBola,pFl_Extra	1746	0
+M03	136730	ProximaBolaExtra		753	0
+M03	142020	SortearTodasBolas		243	0
+M03	185310	CartelaClass		22	0
+M03	190281	BolaClass		22	0
+M03-test	101193	VideoBingoServices		165	0
+M03-test	129123	ProximaBola		785	0
+M03-test	129927	InicializaSessao	pMudaSerie	112	0
+M03-test	130074	InicializaRecuperaSessao		104	0
+M03-test	130210	RecuperaSessao		42	0
+M03-test	130274	InicializaJogada		650	0
+M03-test	130948	EfetivaJogada		180	0
+M03-test	131149	FinalizaJogada		167	0
+M03-test	131338	FinalizaJogada_Continuacao		264	0
+M03-test	131636	ProcessaBonus		195	0
+M03-test	132119	AnimacaoPremio	pCartela	327	0
+M03-test	132477	AnimacaoPremio2	pCartela,pPadraoPremiado	66	0
+M03-test	133090	CartelasValidas		413	0
+M03-test	133526	BolaMovimento	pBola,pFl_Extra	1746	0
+M03-test	137318	ProximaBolaExtra		753	0
+M03-test	142608	SortearTodasBolas		243	0
+M03-test	185132	CartelaClass		22	0
+M03-test	190103	BolaClass		22	0

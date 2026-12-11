@@ -1,0 +1,5 @@
+path	git_sha	action_blocks	actions	constant_pools	functions	named	nested	errors
+maquina01/maq01_200402191520.swf	d045447b996dd0d34378db9b5edb59003f3c3076	9	11573	6	238	61	8	0
+maquina02/Maquina2_Jogada_200402191742.swf	c4e858764a3b544012caaf661b9a9dc96a6ea2b6	17	14159	9	281	73	7	0
+maquina03/Maquina3_Jogada_200402091755.swf	4492871bd494392fa7f8ee4761f27c25e2392017	14	13692	7	270	73	7	0
+maquina03/Maquina3_Jogada_Teste.swf	0e8286a8ebe73fb9c0e5b43722c74c13526c59d5	14	13868	7	278	73	7	0
