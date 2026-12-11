@@ -1,3 +1,4 @@
+import json
 import unittest
 from pathlib import Path
 import yaml
@@ -16,3 +17,11 @@ class PeosCi(unittest.TestCase):
    w=yaml.load((R/'.github/workflows'/n).read_text(),Loader=yaml.BaseLoader)
    steps=next(iter(w['jobs'].values()))['steps'];s=next(s for s in steps if s.get('uses','').startswith('actions/setup-dotnet@'))
    self.assertEqual(s['uses'],'actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73');self.assertEqual(s['with']['dotnet-version'],'10.0.405')
+
+ def test_sdk_selection_fail_closed(self):
+  self.assertEqual(json.loads((R/'global.json').read_text()),{'sdk':{'version':'10.0.405','rollForward':'disable','allowPrerelease':False}})
+  for n in ('ci.yml','neon-homologacao.yml'):
+   w=yaml.load((R/'.github/workflows'/n).read_text(),Loader=yaml.BaseLoader)
+   steps=next(iter(w['jobs'].values()))['steps']
+   i=next(i for i,s in enumerate(steps) if s.get('uses','').startswith('actions/setup-dotnet@'))
+   self.assertIn('test "$(dotnet --version)" = "10.0.405"',steps[i+1]['run'])
