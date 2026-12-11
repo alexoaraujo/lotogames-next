@@ -16,8 +16,17 @@ concurrency:
   group: lotogames-neon-etapa11-verification
   cancel-in-progress: false
 jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Validate Neon admission without secrets
+        env:
+          ADMISSION_ALLOWED: ${{ inputs.confirmation == 'verify-lotogames-etapa11' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.ref == 'refs/heads/preview' && vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true' && github.sha == inputs.approved_sha }}
+        run: test "$ADMISSION_ALLOWED" = true
   verify_neon:
-    if: inputs.confirmation == 'verify-lotogames-etapa11' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.ref == 'refs/heads/preview' && vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true' && github.sha == inputs.approved_sha
+    needs: admission
     environment: Neon-Homologacao
     runs-on: ubuntu-latest
     timeout-minutes: 20
