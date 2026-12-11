@@ -13,7 +13,11 @@ class Etapa14(unittest.TestCase):
   j=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertIn('verify-lotogames-etapa11',j['if']);self.assertIn('ci/etapa-14-peos',j['if'])
  def test_lockfile_validation_workflows(self):
   for n in ('ci.yml','neon-homologacao.yml'):
-   w=(R/'.github/workflows'/n).read_text();self.assertIn('--use-lock-file',w);self.assertIn('--locked-mode',w);self.assertIn('npm install --package-lock-only --ignore-scripts',w);self.assertIn('npm ci --no-audit --no-fund',w)
+   w=(R/'.github/workflows'/n).read_text();self.assertIn('--locked-mode',w);self.assertIn('npm ci --no-audit --no-fund',w)
+   if n == 'ci.yml':
+    self.assertNotIn('--use-lock-file',w);self.assertNotIn('npm install --package-lock-only',w)
+   else:
+    self.assertIn('--use-lock-file',w);self.assertIn('npm install --package-lock-only --ignore-scripts',w)
  def test_low_storage_artifacts(self):
   for n in ('ci.yml','neon-homologacao.yml'):
    w=self.workflow(n);j=next(iter(w['jobs'].values()));upload=next(s for s in j['steps'] if s.get('uses','').startswith('actions/upload-artifact'))

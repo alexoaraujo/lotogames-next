@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && (github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-nuget-security') && github.sha == inputs.approved_sha
+    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && (github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-locked-build') && github.sha == inputs.approved_sha
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -48,12 +48,8 @@ jobs:
           dotnet --info
       - name: Restore NuGet dependencies
         run: |
-          if test -f src/LotoGames.Api/packages.lock.json; then
-            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
-          else
-            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
-            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
-          fi
+          test -s src/LotoGames.Api/packages.lock.json
+          dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
       - run: dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
       - name: Fresh migrations 001–005
         run: |
@@ -88,9 +84,9 @@ jobs:
         run: python tools/oidc_disposable.py --run-api
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
-      - name: Resolve dependencies or use reviewed lockfile
+      - name: Use committed npm lockfile
         run: |
-          if ! test -f package-lock.json; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          test -s package-lock.json
           npm ci --no-audit --no-fund
           npm audit --audit-level=high
           npm run build

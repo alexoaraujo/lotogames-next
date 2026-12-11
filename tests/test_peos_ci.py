@@ -11,7 +11,7 @@ class PeosCi(unittest.TestCase):
    self.assertEqual(set(w['on']),{'workflow_dispatch'})
    inputs=w['on']['workflow_dispatch']['inputs'];self.assertEqual(inputs['approved_sha']['required'],'true')
    j=next(iter(w['jobs'].values()))
-   ref_guard = "(github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-nuget-security')" if n == 'ci.yml' else "github.ref == 'refs/heads/ci/etapa-14-peos'"
+   ref_guard = "(github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-locked-build')" if n == 'ci.yml' else "github.ref == 'refs/heads/ci/etapa-14-peos'"
    self.assertEqual(j['if'],f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && {ref_guard} && github.sha == inputs.approved_sha")
    self.assertEqual(w['permissions'],{'contents':'read'})
  def test_sdk_is_fixed(self):
@@ -38,6 +38,17 @@ class PeosCi(unittest.TestCase):
   job=ci['jobs']['verify']
   self.assertNotIn('environment',job)
   self.assertNotIn('secrets.',(R/'.github/workflows/ci.yml').read_text())
-  step=next(s for s in job['steps'] if s.get('name')=='Resolve dependencies or use reviewed lockfile')
+  step=next(s for s in job['steps'] if s.get('name')=='Use committed npm lockfile')
   self.assertIn('npm audit --audit-level=high',step['run'])
   self.assertLess(step['run'].index('npm audit --audit-level=high'),step['run'].index('npm run build'))
+
+ def test_ci_requires_committed_lockfiles(self):
+  w=yaml.load((R/'.github/workflows/ci.yml').read_text(),Loader=yaml.BaseLoader)
+  steps=w['jobs']['verify']['steps']
+  restore=next(s for s in steps if s.get('name')=='Restore NuGet dependencies')['run']
+  npm=next(s for s in steps if s.get('name')=='Use committed npm lockfile')['run']
+  self.assertIn('test -s src/LotoGames.Api/packages.lock.json',restore)
+  self.assertIn('--locked-mode',restore)
+  self.assertNotIn('--use-lock-file',restore)
+  self.assertIn('test -s package-lock.json',npm)
+  self.assertNotIn('npm install',npm)
