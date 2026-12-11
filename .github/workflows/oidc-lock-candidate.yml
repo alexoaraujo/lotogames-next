@@ -1,0 +1,37 @@
+name: Auth0 dependency candidate (no secrets)
+on:
+  pull_request:
+    branches: [development]
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'src/LotoGames.Api/LotoGames.Api.csproj'
+      - 'src/LotoGames.Api/Modules/Security/Auth0WebLab.cs'
+      - '.github/workflows/oidc-lock-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  resolve_candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Admit isolated public candidate
+        env:
+          ALLOWED: ${{ github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feature/etapa15-auth0-oidc' }}
+        run: test "$ALLOWED" = true
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with: {dotnet-version: '10.0.405'}
+      - name: Resolve and compile candidate only
+        run: |
+          set -euo pipefail
+          test "$(dotnet --version)" = "10.0.405"
+          dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file --force-evaluate -p:RestoreLockedMode=false
+          dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
+          sha256sum src/LotoGames.Api/packages.lock.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auth0-lock-candidate
+          path: src/LotoGames.Api/packages.lock.json
+          retention-days: 7
+          if-no-files-found: error

@@ -34,6 +34,7 @@ builder.Services.AddSingleton<CatalogQuery>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<LabAuth>();
 var externalOidc = OidcLab.Configure(builder.Services);
+var webOidc = Auth0WebLab.Configure(builder.Services, externalOidc);
 LabTelemetry.Configure(builder.Services);
 builder.Services.AddAuthorization(o=>{o.AddPolicy("LabAdmin",p=>p.RequireRole("admin"));o.AddPolicy("LabReader",p=>p.RequireRole("admin","auditor"));});
 builder.Services.AddRateLimiter(o=>{o.RejectionStatusCode=429;o.AddFixedWindowLimiter("login",x=>{x.PermitLimit=10;x.Window=TimeSpan.FromMinutes(1);x.QueueLimit=0;});});
@@ -47,6 +48,7 @@ app.Use(async (context,next) => {
     context.Response.Headers.CacheControl="no-store";
     await next(context);
 });
+if (webOidc) Auth0WebLab.UseOriginGuard(app);
 app.UseRouting();
 app.Use(next=>context=>LabTelemetry.Observe(context,next));
 app.UseRateLimiter();
@@ -108,6 +110,7 @@ app.MapPost("/api/v1/catalog/versions/{id}/transition",async Task<IResult> (Guid
     return result is { } value && value.GetProperty("changed").GetBoolean()?Results.Ok(value):Results.Problem(statusCode:409,title:"Transição ou revisão inválida");
 }).RequireAuthorization("LabReader");
 app.MapGet("/api/v1/audit/summary",async (LabQueries q,CancellationToken ct)=>q.Available?Output(await q.AuditSummary(ct)):Unavailable()).RequireAuthorization("LabReader");
+if (webOidc) Auth0WebLab.Map(app);
 app.Run();
 public sealed record CatalogTransition(string? Action,int Revision);
 
