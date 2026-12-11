@@ -1,0 +1,6 @@
+Revalidação local: 2026-12-11
+Python 3.13.5; Node 22.16.0; TypeScript disponível.
+SDK dotnet: ausente (command -v dotnet).
+Git: ls-remote falhou: Could not resolve host: github.com.
+npm install --package-lock-only --ignore-scripts --offline --no-audit --no-fund: ENOTCACHED (@types/react).
+Nenhum lockfile foi gerado. Build completo .NET/React, PostgreSQL descartável e HTTP não executados nesta revalidação.

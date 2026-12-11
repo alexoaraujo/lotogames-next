@@ -1,0 +1,16 @@
+{
+  "date":"2026-12-11",
+  "repository":"alexoaraujo/lotogames-next",
+  "visibility":"public",
+  "size":0,
+  "default_branch":"main",
+  "branches":[],
+  "actions_runs":0,
+  "push_attempted":false,
+  "publication_blocked_reason":"private repository required",
+  "git_ls_remote_error":"Could not resolve host: github.com",
+  "repository_visibility_changed":false,
+  "secrets_set":false,
+  "billing_balance_verified":false,
+  "paid_services_requested":false
+}

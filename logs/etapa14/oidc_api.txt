@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/tmp/loto14/tools/oidc_disposable.py", line 127, in <module>
+    parser.parse_args(); run_api()
+                         ~~~~~~~^^
+  File "/tmp/loto14/tools/oidc_disposable.py", line 95, in run_api
+    proc=subprocess.Popen(['dotnet','run','--no-build','--project','src/LotoGames.Api','--urls','http://127.0.0.1:5080'],cwd=ROOT,env=env,stdout=api_log,stderr=subprocess.STDOUT,start_new_session=True)
+  File "/usr/lib/python3.13/subprocess.py", line 1039, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1972, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'dotnet'

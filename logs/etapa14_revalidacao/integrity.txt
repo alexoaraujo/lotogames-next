@@ -1,0 +1,2 @@
+Etapa 13: 163 arquivos, 162 hashes SHA-256, igualdade byte a byte com commit 6d6d39650e1c5725fc0c36650661b19948bebd45.
+Etapa 14 inicial: 182 arquivos, 181 hashes SHA-256, igualdade byte a byte com commit badf67e7052a10b701213111124b783343016500.

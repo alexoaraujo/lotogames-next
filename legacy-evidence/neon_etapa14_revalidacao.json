@@ -1,0 +1,29 @@
+{
+  "stage": 14,
+  "revision": "revalidacao",
+  "date": "2026-12-11",
+  "project_id": "late-sound-66925376",
+  "branch_id": "br-shiny-credit-b67vws0h",
+  "database": "loto_audit",
+  "role": "loto_lab_reader",
+  "postgresql": "18.7 (1a43115)",
+  "plan": "free",
+  "query_execution": "direct connector; read-only transaction, not HTTP",
+  "checks": [
+    {"name":"health","rows":[{"ok":true}]},
+    {"name":"catalog","rows":[{"count":"2"}]},
+    {"name":"history","rows":[{"plays":"1","balls":"3"}]},
+    {"name":"schedule","rows":[{"rounds":"1"}]},
+    {"name":"session_scope","rows":[{"all_sessions":"2","auditor_sessions":"1"}]},
+    {"name":"statements","rows":[{"unit":"CREDIT","entries":"2","total":"0.0000"}]},
+    {"name":"reconciliation","rows":[{"journals":"1","balanced":"1"}]},
+    {"name":"summary","rows":[{"events":"0","staged":"0","reviews":"0"}]},
+    {"name":"privileges","rows":[{"readable":"25","writable":"0"}]}
+  ],
+  "checks_completed":9,
+  "expected_observations_matched":true,
+  "database_changes":false,
+  "credential_changes":false,
+  "http_tests_executed":0,
+  "previous_401_recovered":true
+}

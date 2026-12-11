@@ -1,13 +1,19 @@
 name: LotoGames disposable laboratory checks
 on:
-  push:
-    branches: ['modernizacao/**']
-  pull_request:
   workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Confirm remaining included compute/storage and spending block: ci-free-budget-verified'
+        required: true
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: lotogames-disposable-ci
+  cancel-in-progress: false
 jobs:
   verify:
+    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && (github.ref == 'refs/heads/modernizacao/etapa-14' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -23,9 +29,10 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 15
     steps:
       - uses: actions/checkout@v4
+        with: {persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
-      - run: pip install jsonschema
+      - run: pip install jsonschema PyYAML
       - run: python -m unittest discover -s tests -v
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: '10.0.x'}
@@ -35,6 +42,7 @@ jobs:
             dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
           else
             dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
+            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
           fi
       - run: dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
       - name: Fresh migrations 001–005
@@ -58,17 +66,22 @@ jobs:
           export LOTO_LAB_AUDITOR_PASSWORD="$(openssl rand -hex 32)"
           echo "::add-mask::$LOTO_LAB_ADMIN_PASSWORD"
           echo "::add-mask::$LOTO_LAB_AUDITOR_PASSWORD"
-          dotnet run --no-build --project src/LotoGames.Api --urls http://127.0.0.1:5080 > api-ci.log 2>&1 &
+          (cd src/LotoGames.Api && exec dotnet bin/Debug/net10.0/LotoGames.Api.dll --urls http://127.0.0.1:5080) > api-ci.log 2>&1 &
           pid=$!
-          trap 'kill "$pid" 2>/dev/null || true; cat api-ci.log' EXIT
+          trap 'kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 40); do curl -fsS http://127.0.0.1:5080/health && break; sleep 1; done
           curl -fsS http://127.0.0.1:5080/health
           python -m unittest discover -s tests/integration -v
+      - name: Disposable HTTPS issuer and OIDC acceptance (7 + 6 negative checks)
+        env:
+          LOTO_OIDC_CI_CONFIRM: disposable-synthetic-only
+        run: python tools/oidc_disposable.py --run-api
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Resolve dependencies or use reviewed lockfile
         run: |
-          if test -f package-lock.json; then npm ci; else npm install; fi
+          if ! test -f package-lock.json; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          npm ci --no-audit --no-fund
           npm run build
         working-directory: apps/web
       - name: Pure TypeScript contracts
@@ -76,12 +89,11 @@ jobs:
           ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts apps/web/src/reports.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
           LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs tests/test_reports.cjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: laboratory-build-evidence
           path: |
-            api-ci.log
             src/LotoGames.Api/packages.lock.json
             apps/web/package-lock.json
-            apps/web/dist/
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn

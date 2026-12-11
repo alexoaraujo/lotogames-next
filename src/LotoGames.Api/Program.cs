@@ -70,8 +70,8 @@ app.MapGet("/health", async (ILabStore s,CancellationToken ct) => {
 });
 app.MapGet("/api/v1/catalog", async (CatalogQuery q,CancellationToken ct) => Results.Json(await q.Execute(ct))).RequireAuthorization("LabReader");
 app.MapGet("/api/v1/rounds", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("rounds",ct))).RequireAuthorization("LabReader");
-app.MapGet("/api/v1/sessions", async (ILabStore s,LabQueries q,ClaimsPrincipal user,CancellationToken ct) => q.Available ? Output(await q.ScopedSessions(Subject(user),ct)) : Results.Json(await s.Read("sessions",ct))).RequireAuthorization("LabReader");
-app.MapGet("/api/v1/plays", async (ILabStore s,LabQueries q,ClaimsPrincipal user,CancellationToken ct) => q.Available ? Output(await q.ScopedPlays(Subject(user),ct)) : Results.Json(await s.Read("plays",ct))).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/sessions", async (ILabStore s,LabQueries q,ClaimsPrincipal user,CancellationToken ct) => q.Available ? Output(await q.ScopedSessions(Subject(user),ct)) : Subject(user)=="admin" ? Results.Json(await s.Read("sessions",ct)) : Results.Forbid()).RequireAuthorization("LabReader");
+app.MapGet("/api/v1/plays", async (ILabStore s,LabQueries q,ClaimsPrincipal user,CancellationToken ct) => q.Available ? Output(await q.ScopedPlays(Subject(user),ct)) : Subject(user)=="admin" ? Results.Json(await s.Read("plays",ct)) : Results.Forbid()).RequireAuthorization("LabReader");
 app.MapGet("/api/v1/reconciliation", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("reconciliation",ct))).RequireAuthorization("LabReader");
 app.MapGet("/api/v1/players", async (ILabStore s,CancellationToken ct) => Results.Json(await s.Read("players",ct))).RequireAuthorization("LabReader");
 app.MapPost("/api/v1/players", async Task<IResult> (Registration input,ILabStore s,CancellationToken ct) => {

@@ -1,0 +1,26 @@
+{
+  "stage": 14,
+  "project_id": "late-sound-66925376",
+  "branch_id": "br-shiny-credit-b67vws0h",
+  "database": "loto_audit",
+  "plan_at_initial_check": "free",
+  "initial_read_only_query": {
+    "completed": true,
+    "role": "loto_lab_reader",
+    "postgresql": "18.7 (1a43115)",
+    "sessions": 2,
+    "unbalanced_journals": 0,
+    "staged_rows": 0
+  },
+  "subsequent_sql_batch": {
+    "planned_queries": 9,
+    "completed_queries_confirmed": 0,
+    "status": "blocked",
+    "error": "HTTP 401: supplied credentials do not pass authentication",
+    "request_id": "876ac80e-eee6-4e48-9411-bf39f8e1f475"
+  },
+  "http_smoke_executed": 0,
+  "database_changes": false,
+  "credentials_reset": false,
+  "note": "Conector autenticou inicialmente; depois recusou a nova chamada. Nenhuma troca para o proprietário, redefinição de senha ou nova tentativa após a falha de autenticação. Reconectar Neon antes da próxima validação."
+}

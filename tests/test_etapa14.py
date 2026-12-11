@@ -1,0 +1,37 @@
+import json,subprocess,unittest
+from pathlib import Path
+import yaml
+R=Path(__file__).resolve().parents[1]
+class Etapa14(unittest.TestCase):
+ def workflow(self,name):return yaml.load((R/'.github/workflows'/name).read_text(),Loader=yaml.BaseLoader)
+ def test_manual_only_workflows(self):
+  for n in ('ci.yml','neon-homologacao.yml'):
+   self.assertEqual(set(self.workflow(n)['on']),{'workflow_dispatch'})
+ def test_disposable_confirmation_and_target(self):
+  w=self.workflow('ci.yml');j=w['jobs']['verify'];self.assertIn('ci-free-budget-verified',j['if']);self.assertIn('alexoaraujo/lotogames-next',j['if']);self.assertIn('modernizacao/etapa-14',j['if'])
+ def test_neon_confirmation_and_target(self):
+  j=self.workflow('neon-homologacao.yml')['jobs']['verify_neon'];self.assertIn('verify-lotogames-etapa11',j['if']);self.assertIn('modernizacao/etapa-14',j['if'])
+ def test_lockfile_validation_workflows(self):
+  for n in ('ci.yml','neon-homologacao.yml'):
+   w=(R/'.github/workflows'/n).read_text();self.assertIn('--use-lock-file',w);self.assertIn('--locked-mode',w);self.assertIn('npm install --package-lock-only --ignore-scripts',w);self.assertIn('npm ci --no-audit --no-fund',w)
+ def test_low_storage_artifacts(self):
+  for n in ('ci.yml','neon-homologacao.yml'):
+   w=self.workflow(n);j=next(iter(w['jobs'].values()));upload=next(s for s in j['steps'] if s.get('uses','').startswith('actions/upload-artifact'))
+   self.assertEqual(upload['if'],'always()');self.assertEqual(set(upload['with']['path'].split()),{'src/LotoGames.Api/packages.lock.json','apps/web/package-lock.json'})
+ def test_oidc_only_disposable(self):
+  w=(R/'.github/workflows/ci.yml').read_text();self.assertIn('python tools/oidc_disposable.py --run-api',w);self.assertNotIn('oidc_disposable.py',(R/'.github/workflows/neon-homologacao.yml').read_text())
+ def test_publish_guard(self):
+  s=(R/'tools/publish_private_etapa14.sh').read_text();self.assertIn('actions/permissions',s);self.assertIn('== false',s);self.assertIn('git push --atomic',s);self.assertNotIn('--force',s);self.assertIn('Divergent remote ref',s);self.assertIn('remote_refs=$(git ls-remote',s)
+ def test_secret_scope(self):
+  s=(R/'tools/configure_neon_reader_secrets.sh').read_text();self.assertIn('Username=loto_lab_reader',s);self.assertIn('SSL Mode=VerifyFull',s);self.assertIn('read -rs',s);self.assertNotIn('loto_audit_owner',s);self.assertEqual(s.count('| gh secret set '),2)
+ def test_shell_syntax(self):
+  for n in ('publish_private_etapa14.sh','configure_neon_reader_secrets.sh','neon_verify_reader.sh'):
+   self.assertEqual(subprocess.run(['bash','-n',str(R/'tools'/n)],capture_output=True).returncode,0)
+ def test_fixture_scope_fail_closed(self):
+  s=(R/'src/LotoGames.Api/Program.cs').read_text();self.assertEqual(s.count('Subject(user)=="admin" ? Results.Json(await s.Read('),2)
+ def test_libpq_ca(self):
+  s=(R/'tools/neon_verify_reader.sh').read_text();self.assertIn('PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt',s);self.assertIn('PGSSLMODE=verify-full',s)
+
+ def test_workflows_require_private_repository(self):
+  for n in ('ci.yml','neon-homologacao.yml'):
+   j=next(iter(self.workflow(n)['jobs'].values()));self.assertIn("github.event.repository.private == true",j['if'])

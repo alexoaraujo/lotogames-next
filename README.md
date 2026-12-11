@@ -30,3 +30,11 @@ Para homologação real, usar runner autorizado, configurar secrets sem publicá
 ## Etapa 13
 
 Repositório privado dedicado confirmado, ainda vazio; publicação bloqueada por DNS. Papel Neon `loto_lab_reader` criado e validado. Consulte `docs/etapa13_homologacao.md` antes de importar o bundle ou configurar secrets. O workflow remoto usa somente leitura, e o código recusa fallback de fixtures no modo Neon. 106 testes locais aprovados; builds completos e HTTP pendentes.
+
+## Etapa 14 — publicação e aceite
+
+Consulte [o relatório executivo](docs/etapa14_homologacao.md). CI manual com confirmação de franquia, publicação atômica do histórico com Actions desabilitado, configuração de secrets do leitor via `gh` e fixture HTTPS/JWKS efêmera para aceite OIDC. A nova suíte local foi executada; builds completos, lockfiles e HTTP permanecem bloqueados pelo ambiente. Não publique branches antigas com Actions ativo. Leia o relatório antes de publicar.
+
+### Revalidação da Etapa 14 (11/12/2026)
+
+Consulte [o adendo de revalidação](docs/etapa14_revalidacao.md). GitHub retornou repositório **público** e vazio; publicação bloqueada até restabelecer privacidade. Neon leitor voltou a responder: nove consultas SQL aprovadas. Workflows exigem visibilidade privada. 126 testes locais aprovados; zero HTTP reais. Preserve os relatórios anteriores como histórico, priorizando este adendo para estado atual.

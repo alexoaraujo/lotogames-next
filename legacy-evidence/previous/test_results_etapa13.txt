@@ -1,0 +1,10 @@
+Etapa 13 — 2026-12-11
+Python unittest: 89/89 OK
+TypeScript module compilation: OK
+Node test: 17/17 OK
+Total local: 106/106
+Neon: 18 successful SQL inspection/read statements as loto_lab_reader; 26 visible objects, 25 tables, zero table write privileges.
+Full ASP.NET Core restore/build: not completed (dotnet missing, exit 127).
+React build: attempted, blocked (dependencies missing, exit 2); npm offline lockfile failed.
+Git publication: DNS blocked, exit 128.
+HTTP CI: 0/24 executed. Neon HTTP: 0/9 executed. OIDC smoke: 0/7 executed.
