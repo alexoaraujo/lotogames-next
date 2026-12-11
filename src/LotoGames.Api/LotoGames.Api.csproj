@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><NuGetAudit>true</NuGetAudit><NuGetAuditMode>all</NuGetAuditMode><WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904</WarningsAsErrors></PropertyGroup>
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><NuGetAudit>true</NuGetAudit><NuGetAuditMode>all</NuGetAuditMode><WarningsAsErrors>$(WarningsAsErrors);NU1900;NU1903;NU1904;NU1905</WarningsAsErrors></PropertyGroup>
   <ItemGroup><Content Update="Fixtures/demo.json" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
   <ItemGroup><PackageReference Include="Npgsql" Version="10.0.3" /></ItemGroup>
   <ItemGroup>

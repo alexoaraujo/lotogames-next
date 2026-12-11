@@ -1,4 +1,5 @@
 import json
+import xml.etree.ElementTree as ET
 import unittest
 from pathlib import Path
 import yaml
@@ -10,7 +11,8 @@ class PeosCi(unittest.TestCase):
    self.assertEqual(set(w['on']),{'workflow_dispatch'})
    inputs=w['on']['workflow_dispatch']['inputs'];self.assertEqual(inputs['approved_sha']['required'],'true')
    j=next(iter(w['jobs'].values()))
-   self.assertEqual(j['if'],f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && github.ref == 'refs/heads/ci/etapa-14-peos' && github.sha == inputs.approved_sha")
+   ref_guard = "(github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-nuget-security')" if n == 'ci.yml' else "github.ref == 'refs/heads/ci/etapa-14-peos'"
+   self.assertEqual(j['if'],f"inputs.confirmation == '{confirmation}' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && {ref_guard} && github.sha == inputs.approved_sha")
    self.assertEqual(w['permissions'],{'contents':'read'})
  def test_sdk_is_fixed(self):
   for n in ('ci.yml','neon-homologacao.yml'):
@@ -25,3 +27,17 @@ class PeosCi(unittest.TestCase):
    steps=next(iter(w['jobs'].values()))['steps']
    i=next(i for i,s in enumerate(steps) if s.get('uses','').startswith('actions/setup-dotnet@'))
    self.assertIn('test "$(dotnet --version)" = "10.0.405"',steps[i+1]['run'])
+
+ def test_security_audit_fail_closed(self):
+  project=ET.parse(R/'src/LotoGames.Api/LotoGames.Api.csproj').getroot()
+  self.assertEqual(project.findtext('PropertyGroup/NuGetAudit'),'true')
+  self.assertEqual(project.findtext('PropertyGroup/NuGetAuditMode'),'all')
+  self.assertTrue({'NU1900','NU1903','NU1904','NU1905'} <= set(project.findtext('PropertyGroup/WarningsAsErrors').split(';')))
+  self.assertEqual(next(p.attrib['Version'] for p in project.findall('.//PackageReference') if p.attrib['Include']=='Microsoft.Bcl.Cryptography'),'10.0.16')
+  ci=yaml.load((R/'.github/workflows/ci.yml').read_text(),Loader=yaml.BaseLoader)
+  job=ci['jobs']['verify']
+  self.assertNotIn('environment',job)
+  self.assertNotIn('secrets.',(R/'.github/workflows/ci.yml').read_text())
+  step=next(s for s in job['steps'] if s.get('name')=='Resolve dependencies or use reviewed lockfile')
+  self.assertIn('npm audit --audit-level=high',step['run'])
+  self.assertLess(step['run'].index('npm audit --audit-level=high'),step['run'].index('npm run build'))

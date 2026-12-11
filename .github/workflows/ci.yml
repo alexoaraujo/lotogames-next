@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && github.ref == 'refs/heads/ci/etapa-14-peos' && github.sha == inputs.approved_sha
+    if: inputs.confirmation == 'ci-free-budget-verified' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && (github.ref == 'refs/heads/ci/etapa-14-peos' || github.ref == 'refs/heads/fix/peos-nuget-security') && github.sha == inputs.approved_sha
     runs-on: ubuntu-latest
     timeout-minutes: 20
     services:
@@ -92,6 +92,7 @@ jobs:
         run: |
           if ! test -f package-lock.json; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
           npm ci --no-audit --no-fund
+          npm audit --audit-level=high
           npm run build
         working-directory: apps/web
       - name: Pure TypeScript contracts
