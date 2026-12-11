@@ -13,15 +13,19 @@ using Npgsql;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow);
 var cs = Environment.GetEnvironmentVariable("LOTO_LAB_DB");
+var expectedHost = Environment.GetEnvironmentVariable("LOTO_LAB_DB_EXPECTED_HOST");
+var neonReadOnly = false;
+if (!string.IsNullOrWhiteSpace(expectedHost) && string.IsNullOrWhiteSpace(cs))
+    throw new InvalidOperationException("Neon connection required; fixture fallback disabled");
 if (!string.IsNullOrWhiteSpace(cs))
 {
     var parsed = new NpgsqlConnectionStringBuilder(cs);
     if (parsed.Database != "loto_audit") throw new InvalidOperationException("Only the disposable loto_audit database is supported");
     // For the dedicated Neon run, pin the same endpoint verified by psql.
-    var expectedHost = Environment.GetEnvironmentVariable("LOTO_LAB_DB_EXPECTED_HOST");
     if (!string.IsNullOrWhiteSpace(expectedHost) &&
-        (!string.Equals(parsed.Host, expectedHost, StringComparison.OrdinalIgnoreCase) || parsed.SslMode != SslMode.VerifyFull))
-        throw new InvalidOperationException("Dedicated database endpoint or TLS mode mismatch");
+        (!string.Equals(parsed.Host, expectedHost, StringComparison.OrdinalIgnoreCase) || parsed.SslMode != SslMode.VerifyFull || parsed.Username != "loto_lab_reader"))
+        throw new InvalidOperationException("Dedicated database endpoint, TLS mode or reader role mismatch");
+    neonReadOnly = string.Equals(parsed.Username, "loto_lab_reader", StringComparison.Ordinal);
     builder.Services.AddSingleton<NpgsqlDataSource>(_ => NpgsqlDataSource.Create(parsed.ConnectionString));
     builder.Services.AddSingleton<ILabStore,PostgresLabStore>();
 }
@@ -48,6 +52,18 @@ app.Use(next=>context=>LabTelemetry.Observe(context,next));
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
+// A read-only connection must not offer persistent write routes. Login/logout
+// remain available for the synthetic HTTP smoke; those tokens live in memory.
+app.Use(async (context, next) => {
+    if (neonReadOnly && !HttpMethods.IsGet(context.Request.Method) && !HttpMethods.IsHead(context.Request.Method) &&
+        !(HttpMethods.IsPost(context.Request.Method) &&
+          (context.Request.Path == "/api/v1/auth/login" || context.Request.Path == "/api/v1/auth/logout")))
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return;
+    }
+    await next(context);
+});
 app.MapGet("/health", async (ILabStore s,CancellationToken ct) => {
     try { return await s.Ready(ct) ? Results.Json(new { status="ok",mode=s.Mode }) : Results.Problem(statusCode:503,title:"Laboratório não inicializado"); }
     catch (NpgsqlException) { return Results.Problem(statusCode:503,title:"Banco indisponível"); }

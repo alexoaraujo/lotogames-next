@@ -1,0 +1,105 @@
+{
+  "stage": 13,
+  "date": "2026-12-11",
+  "github": {
+    "repository": "alexoaraujo/lotogames-next",
+    "visibility": "private",
+    "id": "1492551614",
+    "admin": true,
+    "push": true,
+    "remote_branches": [],
+    "publication": "blocked: container DNS lookup github.com failed; GitHub connector has no git bundle push, environment or secrets operations",
+    "workflow_runs": 0,
+    "billing_quota_verified": false
+  },
+  "neon": {
+    "project_id": "late-sound-66925376",
+    "branch_id": "br-shiny-credit-b67vws0h",
+    "database": "loto_audit",
+    "plan": "free",
+    "role": "loto_lab_reader",
+    "role_created": true,
+    "schemas": [
+      "identity",
+      "catalog",
+      "games",
+      "accounting",
+      "audit",
+      "migration"
+    ],
+    "objects_visible": 26,
+    "readable_tables": 25,
+    "tables_with_write_privileges": 0,
+    "rolsuper": false,
+    "rolcreatedb": false,
+    "rolcreaterole": false,
+    "rolbypassrls": false,
+    "member_of_owner": false,
+    "database_create": false,
+    "public_create": false,
+    "transition_execute": false,
+    "payments_usage": false,
+    "affiliates_usage": false,
+    "main_roles": [
+      "loto_audit_owner"
+    ],
+    "query_count_successful": 18,
+    "scope": {
+      "admin_sessions": 2,
+      "auditor_sessions": 1,
+      "denied_session": 0
+    },
+    "observed_data": {
+      "game_types": 2,
+      "synthetic_players": 1,
+      "catalog_versions": 2,
+      "auditor_revision": 1,
+      "rounds": 1,
+      "auditor_plays": 1,
+      "recorded_balls": 3,
+      "entries": [
+        {
+          "unit": "CREDIT",
+          "amount": "1.0000"
+        },
+        {
+          "unit": "CREDIT",
+          "amount": "-1.0000"
+        }
+      ],
+      "journals": 1,
+      "balanced_journals": 1,
+      "reviews": 0,
+      "audit_events": 0,
+      "staged_rows": 0,
+      "imbalanced": 0
+    },
+    "denied_schema_check": {
+      "sqlstate": "42501",
+      "schema": "payments"
+    },
+    "no_business_data_mutated": true
+  },
+  "local_tests": {
+    "python": 89,
+    "typescript": 17,
+    "passed": 106
+  },
+  "runtime": {
+    "dotnet_restore_exit": 127,
+    "dotnet_build_exit": 127,
+    "npm_lockfile": "blocked offline cache",
+    "react_build_exit": 2,
+    "git_ls_remote_exit": 128,
+    "full_http_tests_executed": 0,
+    "neon_http_tests_executed": 0,
+    "oidc_smoke_tests_executed": 0,
+    "oidc_smoke_prepared": 7
+  },
+  "limitations": [
+    "18 SQL catalog/read queries do not establish HTTP authentication or concurrency.",
+    "No OIDC provider provisioned; existing resource server requires operator-selected compatible issuer and test subjects.",
+    "Free private GitHub repository protection may not be available; manual ref gate and read-only repository secrets are not a protected environment.",
+    "No secrets were written or returned in this evidence."
+  ]
+}

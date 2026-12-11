@@ -1,0 +1,2 @@
+fatal: unable to access 'https://github.com/alexoaraujo/lotogames-next.git/': Could not resolve host: github.com
+ls_remote_exit=128

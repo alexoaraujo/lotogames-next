@@ -20,7 +20,7 @@ class Etapa12(unittest.TestCase):
         self.assertNotIn('db/migrations/',s);self.assertIn('etapa12_persistence_assertions.sql',s)
     def test_workflow_separation(self):
         s=(R/'.github/workflows/neon-homologacao.yml').read_text(); c=(R/'.github/workflows/ci.yml').read_text()
-        self.assertIn('neon_verify_existing.sh',s);self.assertNotIn('neon_homologacao.sh',s)
+        self.assertIn('neon_verify_reader.sh',s);self.assertNotIn('neon_homologacao.sh',s)
         self.assertIn('neon_readonly_http.py',s);self.assertIn('discover -s tests/integration',c)
     def test_host_tls_guard(self):
         s=(R/'src/LotoGames.Api/Program.cs').read_text()

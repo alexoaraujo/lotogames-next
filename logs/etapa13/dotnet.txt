@@ -1,0 +1,6 @@
+bash: line 69: dotnet: command not found
+exit=127
+bash: line 69: dotnet: command not found
+restore_exit=127
+bash: line 69: dotnet: command not found
+build_exit=127

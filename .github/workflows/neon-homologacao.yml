@@ -13,9 +13,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify_neon:
-    if: inputs.confirmation == 'verify-lotogames-etapa11'
+    if: inputs.confirmation == 'verify-lotogames-etapa11' && github.repository == 'alexoaraujo/lotogames-next' && github.ref == 'refs/heads/modernizacao/etapa-13'
     runs-on: ubuntu-latest
-    environment: neon-lotogames-lab
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -27,24 +26,29 @@ jobs:
         with: {dotnet-version: '10.0.x'}
       - name: Install psql
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
-      - name: Verify installed schema and rollback assertions (no migrations)
+      - name: Verify installed schema and read-only role (no migrations or mutation)
         env:
-          PGHOST: ${{ secrets.LOTO_NEON_DIRECT_HOST }}
+          PGHOST: ep-morning-feather-b6tdnerz.c-2.sa-east-1.aws.neon.tech
           PGDATABASE: loto_audit
-          PGUSER: ${{ secrets.LOTO_NEON_MIGRATION_ROLE }}
-          PGPASSWORD: ${{ secrets.LOTO_NEON_MIGRATION_PASSWORD }}
+          PGUSER: loto_lab_reader
+          PGPASSWORD: ${{ secrets.LOTO_NEON_READER_PASSWORD }}
           LOTO_NEON_LAB_CONFIRM: ${{ inputs.confirmation }}
-        run: tools/neon_verify_existing.sh
+        run: tools/neon_verify_reader.sh
       - name: Build and restore lockfile
         run: |
-          dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
+          if test -f src/LotoGames.Api/packages.lock.json; then
+            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
+          else
+            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
+          fi
           dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
       - name: Read-only HTTP smoke against the verified Neon branch
         env:
-          LOTO_LAB_DB: ${{ secrets.LOTO_NEON_LAB_DB }}
+          LOTO_LAB_DB: ${{ secrets.LOTO_NEON_LAB_DB_READER }}
           LOTO_LAB_DB_EXPECTED_HOST: ep-morning-feather-b6tdnerz.c-2.sa-east-1.aws.neon.tech
         run: |
           set -euo pipefail
+          : "${LOTO_LAB_DB:?Missing reader connection string}"
           export LOTO_LAB_ADMIN_PASSWORD="$(openssl rand -hex 32)"
           export LOTO_LAB_AUDITOR_PASSWORD="$(openssl rand -hex 32)"
           echo "::add-mask::$LOTO_LAB_ADMIN_PASSWORD"
@@ -67,4 +71,5 @@ jobs:
             src/LotoGames.Api/packages.lock.json
             apps/web/package-lock.json
             apps/web/dist/
+          retention-days: 7
           if-no-files-found: error

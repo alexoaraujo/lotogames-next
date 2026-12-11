@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: array rows
+ok 1 - array rows
+  ---
+  duration_ms: 1.584787
+  type: 'test'
+  ...
+# Subtest: summary object
+ok 2 - summary object
+  ---
+  duration_ms: 0.164037
+  type: 'test'
+  ...
+# Subtest: reject scalar
+ok 3 - reject scalar
+  ---
+  duration_ms: 0.372328
+  type: 'test'
+  ...
+# Subtest: reject mixed array
+ok 4 - reject mixed array
+  ---
+  duration_ms: 0.228523
+  type: 'test'
+  ...
+# Subtest: preserve decimal
+ok 5 - preserve decimal
+  ---
+  duration_ms: 0.212338
+  type: 'test'
+  ...
+# Subtest: session route validation
+ok 6 - session route validation
+  ---
+  duration_ms: 0.418758
+  type: 'test'
+  ...
+# Subtest: valid catalog
+ok 7 - valid catalog
+  ---
+  duration_ms: 1.901122
+  type: 'test'
+  ...
+# Subtest: reject catalog mode
+ok 8 - reject catalog mode
+  ---
+  duration_ms: 0.41297
+  type: 'test'
+  ...
+# Subtest: reject non-array
+ok 9 - reject non-array
+  ---
+  duration_ms: 0.171156
+  type: 'test'
+  ...
+# Subtest: valid synthetic player
+ok 10 - valid synthetic player
+  ---
+  duration_ms: 0.243846
+  type: 'test'
+  ...
+# Subtest: reject real player
+ok 11 - reject real player
+  ---
+  duration_ms: 0.303205
+  type: 'test'
+  ...
+# Subtest: alias validation
+ok 12 - alias validation
+  ---
+  duration_ms: 1.676485
+  type: 'test'
+  ...
+# Subtest: valid login response
+ok 13 - valid login response
+  ---
+  duration_ms: 0.347261
+  type: 'test'
+  ...
+# Subtest: reject invalid access token
+ok 14 - reject invalid access token
+  ---
+  duration_ms: 0.194462
+  type: 'test'
+  ...
+# Subtest: reject unknown role
+ok 15 - reject unknown role
+  ---
+  duration_ms: 0.457156
+  type: 'test'
+  ...
+# Subtest: parse own profile
+ok 16 - parse own profile
+  ---
+  duration_ms: 0.474211
+  type: 'test'
+  ...
+# Subtest: reject invalid revision
+ok 17 - reject invalid revision
+  ---
+  duration_ms: 0.207641
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 73.433576

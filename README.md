@@ -26,3 +26,7 @@ LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs tests/test_r
 ```
 
 Para homologação real, usar runner autorizado, configurar secrets sem publicá-los, executar `ci.yml` no banco descartável e `neon-homologacao.yml` com confirmação `verify-lotogames-etapa11`. Não importar dados pessoais, expor API ou executar migrações sobre o banco instalado.
+
+## Etapa 13
+
+Repositório privado dedicado confirmado, ainda vazio; publicação bloqueada por DNS. Papel Neon `loto_lab_reader` criado e validado. Consulte `docs/etapa13_homologacao.md` antes de importar o bundle ou configurar secrets. O workflow remoto usa somente leitura, e o código recusa fallback de fixtures no modo Neon. 106 testes locais aprovados; builds completos e HTTP pendentes.
