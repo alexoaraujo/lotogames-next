@@ -1,0 +1,272 @@
+[
+  {
+    "path": "maquina02/versoes/Maquina2_200401191602.swf",
+    "git_blob_sha": "670eba5f73bcb86430683387481c24f1eaa2c47e",
+    "swf_version": 6,
+    "compressed_bytes": 124,
+    "expanded_bytes": 170,
+    "tags": [
+      9,
+      12,
+      1,
+      0
+    ],
+    "actions": [
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Sons.swf",
+          "_level0"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Design.swf",
+          "_level1"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Jogada_200401191602.swf",
+          "_level2"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Tubo.swf",
+          "_level3"
+        ]
+      }
+    ],
+    "swf_references": [
+      "Maquina2_Sons.swf",
+      "Maquina2_Design.swf",
+      "Maquina2_Jogada_200401191602.swf",
+      "Maquina2_Tubo.swf"
+    ]
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401201022.swf",
+    "git_blob_sha": "148a5c832db8c93426249acb2d52308e4b345079",
+    "swf_version": 6,
+    "compressed_bytes": 124,
+    "expanded_bytes": 170,
+    "tags": [
+      9,
+      12,
+      1,
+      0
+    ],
+    "actions": [
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Sons.swf",
+          "_level0"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Design.swf",
+          "_level1"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Jogada_200401201022.swf",
+          "_level2"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Tubo.swf",
+          "_level3"
+        ]
+      }
+    ],
+    "swf_references": [
+      "Maquina2_Sons.swf",
+      "Maquina2_Design.swf",
+      "Maquina2_Jogada_200401201022.swf",
+      "Maquina2_Tubo.swf"
+    ]
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401221650.swf",
+    "git_blob_sha": "e7fa65b29c3404d420c3483b8b416ef9784e4753",
+    "swf_version": 6,
+    "compressed_bytes": 124,
+    "expanded_bytes": 170,
+    "tags": [
+      9,
+      12,
+      1,
+      0
+    ],
+    "actions": [
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Sons.swf",
+          "_level0"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Design.swf",
+          "_level1"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Jogada_200401221650.swf",
+          "_level2"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina2_Tubo.swf",
+          "_level3"
+        ]
+      }
+    ],
+    "swf_references": [
+      "Maquina2_Sons.swf",
+      "Maquina2_Design.swf",
+      "Maquina2_Jogada_200401221650.swf",
+      "Maquina2_Tubo.swf"
+    ]
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200401291116.swf",
+    "git_blob_sha": "cbb8068eadd2695f1330db6a740d86eaaa23bb37",
+    "swf_version": 6,
+    "compressed_bytes": 114,
+    "expanded_bytes": 141,
+    "tags": [
+      9,
+      12,
+      1,
+      0
+    ],
+    "actions": [
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Design.swf",
+          "_level1"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Jogada_200401291116.swf",
+          "_level2"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Tubo.swf",
+          "_level3"
+        ]
+      }
+    ],
+    "swf_references": [
+      "Maquina3_Design.swf",
+      "Maquina3_Jogada_200401291116.swf",
+      "Maquina3_Tubo.swf"
+    ]
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200402041155_2.swf",
+    "git_blob_sha": "40e7c161b19b7b87d414100b2114556c7e340be3",
+    "swf_version": 6,
+    "compressed_bytes": 112,
+    "expanded_bytes": 154,
+    "tags": [
+      9,
+      12,
+      1,
+      0
+    ],
+    "actions": [
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Design_200402041155.swf",
+          "_level1"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Jogada_200402041155.swf",
+          "_level2"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Tubo.swf",
+          "_level3"
+        ]
+      }
+    ],
+    "swf_references": [
+      "Maquina3_Design_200402041155.swf",
+      "Maquina3_Jogada_200402041155.swf",
+      "Maquina3_Tubo.swf"
+    ]
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200402031920.swf",
+    "git_blob_sha": "a29ba6f771ddd4202ecb2097492d7afd971481a9",
+    "swf_version": 6,
+    "compressed_bytes": 114,
+    "expanded_bytes": 141,
+    "tags": [
+      9,
+      12,
+      1,
+      0
+    ],
+    "actions": [
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Design.swf",
+          "_level1"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Jogada_200402031920.swf",
+          "_level2"
+        ]
+      },
+      {
+        "opcode": "0x83",
+        "strings": [
+          "Maquina3_Tubo.swf",
+          "_level3"
+        ]
+      }
+    ],
+    "swf_references": [
+      "Maquina3_Design.swf",
+      "Maquina3_Jogada_200402031920.swf",
+      "Maquina3_Tubo.swf"
+    ]
+  }
+]

@@ -1,0 +1,239 @@
+﻿path;status;lines;sha;equivalent_to;evidence
+Copy of maquinaCarregar.asp;exame_estrutural_etapa08;41;455dc583c4f9c270c69821f5a1ef0a41e8dc2dbc;;"COM SessaoJogo, Maquina; Maquina"
+batepapo/CHAT.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+batepapo/Nick_res.asp;exame_estrutural_etapa08;109;ad1d091ae65ff73272bd9056463f9d3f8dd7718e;;"rotCripto, rotinas; NickCadastrado, NickEmUso"
+batepapo/VerMsg.asp;exame_estrutural_etapa08;63;156aa4bff1ffa3ddef4d971bc43bd5981617e848;;Chat_Msg, Chat_Acao
+batepapo/chamachat.asp;exame_estrutural_etapa08;29;71ee9751cd2f64c08f056095e1c7898436f2ab71;;interface
+batepapo/entrada.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+batepapo/escolhenick.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+batepapo/papo_Aviso.asp;exame_estrutural_etapa08;17;c33e05a293ec65fe31986012a9cb72a1b22d2a49;;interface
+batepapo/papo_GetMsg.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+batepapo/papo_bottom.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+batepapo/sair.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+boletim.asp;exame_estrutural_etapa08;41;8efb5cf046b64703bc759c2db3a457115c006bf3;;interface
+boleto/BoletoWeb.ASP;exame_direto_anterior;;;;inventário das etapas 01–04
+boleto/dll/BoletoWeb.ASP;exame_direto_anterior;;;;inventário das etapas 01–04
+boleto/modelo.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+boleto/modelores.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro.asp;exame_direto_anterior;140;1c289845cd12bc4151a6b8128a0ea548b55a9a36;;objLogin.asp
+cadastro/_alterar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/_cadastrar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/_cadastro_home.asp;exame_estrutural_etapa08;72;67c4b43a2384f167cc75f05c40831259cddc8be5;;Bingo.Cadastro
+cadastro/_def_altera_princ.asp;exame_estrutural_etapa08;140;5dac5a3c6d83c9c5d8521abffaaed5d92545a8c8;;formulário
+cadastro/alterar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/cadastrar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/cadastro_home.asp;exame_estrutural_etapa08;90;3e1966a7f73af1e0946890944739274fa321d2d8;;Bingo.Cadastro
+cadastro/cadastro_home_FORA.asp;exame_estrutural_etapa08;24;a456aaf4779bb4332918e3cc66d8b8ceb6f6ab61;;Bingo.Cadastro
+cadastro/def_altera.asp;exame_estrutural_etapa08;23;8d195c1e694563f244368b3f1964977874b3d09e;;navegação
+cadastro/def_altera2.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/def_altera_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/minhaconta.asp;exame_estrutural_etapa08;23;73360a2faa157f9dced70b749ee8bb57187c6b03;;navegação
+cadastro/minhaconta2.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro/minhaconta_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+cadastro2.asp;exame_direto_anterior;180;36ad5d19762ea645e4f95b614f22b6942baf5002;;objLogin.asp
+comofunciona.asp;exame_estrutural_etapa08;49;84d32513587c486f7404341308d6a2b670ecc609;;institucional
+comprabgo/Copy of default_principal.asp;exame_direto_anterior;68;b0262b466d456e001a97080577822ffbb7d26912;;
+comprabgo/SEGURO/comocomprar.asp;equivalente_hash;155;6c8529e12ab50c4729c739a3220e3fde18335060;comprabgo/comocomprar.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/compra2.asp;equivalente_hash;108;b855ac9796875bad11b20bd7c01823b87ac29fb8;comprabgo/compra2.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/compra2_princ.asp;equivalente_hash;;;comprabgo/compra2_princ.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/compra3.asp;equivalente_hash;108;4a6a402bfe95545c7f5fa0f780735929ce587055;comprabgo/compra3.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/compra3_princ.asp;exame_direto_anterior;147;a5facc620f4c34ee6cb67fe4c72f9060eaef75a1;;TransFinan
+comprabgo/SEGURO/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/default2.asp;equivalente_hash;108;2ce1a96a90a0c2956169d91d6b4f79c2d6eedf70;comprabgo/default2.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/default_principal.asp;equivalente_hash;127;138b6b806afd97924d0e9d52e015bb232b912456;comprabgo/default_principal_RES.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/default_principal_MP168.asp;equivalente_hash;73;6d6eb94a36640b7ca80c39923a5737135bf9808a;comprabgo/default_principal_MP168.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/pagBoleto.asp;equivalente_hash;108;598e90672e5dce4ed5472515d89a67cc95206d86;comprabgo/pagBoleto_RESERVA.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/pagBoletoNossaCx.asp;equivalente_hash;108;ec33d3bfa3276ebbcf1d98f51ea0fb8ef5e64560;comprabgo/pagBoletoNossaCx.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/pagBoletoNossaCx_princ.asp;exame_direto_anterior;175;9fcbfc59d6093416ad08b9c635e87d04d9a4daf4;;"BoletoWeb;Jogador;rotBoleto.inc;sendmail.inc"
+comprabgo/SEGURO/pagBoleto_princ.asp;exame_direto_anterior;165;35d4679c07bf8173dd5f623ec8aab1cba1f7a0f2;;"BoletoWeb;Jogador;rotBoleto.inc;sendmail.inc"
+comprabgo/SEGURO/pagTransfItau.asp;equivalente_hash;108;7893e8ea9996e3a734326fc8e9d992a0aee50cf7;comprabgo/pagTransfItau.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/pagTransfItau_princ.asp;equivalente_hash;;;comprabgo/pagTransfItau_princ.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/pagTransferencia.asp;equivalente_hash;108;297d745228ecaf251ea2e91fc4b01fb2fb699dfe;comprabgo/pagTransferencia.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/SEGURO/pagTransferencia_princ.asp;equivalente_hash;;;comprabgo/pagTransferencia_princ.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/comocomprar.asp;exame_estrutural_etapa08;155;6c8529e12ab50c4729c739a3220e3fde18335060;;orientação compra
+comprabgo/compra2.asp;exame_estrutural_etapa08;108;b855ac9796875bad11b20bd7c01823b87ac29fb8;;compra2_princ.asp
+comprabgo/compra2_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+comprabgo/compra3.asp;exame_estrutural_etapa08;108;4a6a402bfe95545c7f5fa0f780735929ce587055;;compra3_princ.asp
+comprabgo/compra3_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+comprabgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/default2.asp;exame_estrutural_etapa08;108;2ce1a96a90a0c2956169d91d6b4f79c2d6eedf70;;default_principal.asp
+comprabgo/default_principal.asp;exame_direto_anterior;135;;;
+comprabgo/default_principal_MP168.asp;exame_direto_anterior;73;6d6eb94a36640b7ca80c39923a5737135bf9808a;;
+comprabgo/default_principal_RES.asp;exame_direto_anterior;127;138b6b806afd97924d0e9d52e015bb232b912456;;
+comprabgo/pagBoleto.asp;equivalente_hash;108;ec33d3bfa3276ebbcf1d98f51ea0fb8ef5e64560;comprabgo/pagBoletoNossaCx.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+comprabgo/pagBoletoNossaCx.asp;exame_estrutural_etapa08;108;ec33d3bfa3276ebbcf1d98f51ea0fb8ef5e64560;;pagBoletoNossaCx_princ.asp
+comprabgo/pagBoletoNossaCx_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+comprabgo/pagBoleto_RESERVA.asp;exame_estrutural_etapa08;108;598e90672e5dce4ed5472515d89a67cc95206d86;;pagBoleto_princ.asp
+comprabgo/pagBoleto_princ.asp;exame_direto_anterior;175;;;"BoletoWeb;Jogador"
+comprabgo/pagBoleto_princ_RESERVA.asp;exame_direto_anterior;165;;;"BoletoWeb;Jogador"
+comprabgo/pagTransfItau.asp;exame_estrutural_etapa08;108;7893e8ea9996e3a734326fc8e9d992a0aee50cf7;;pagTransfItau_princ.asp
+comprabgo/pagTransfItau_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+comprabgo/pagTransferencia.asp;exame_estrutural_etapa08;108;297d745228ecaf251ea2e91fc4b01fb2fb699dfe;;pagTransferencia_princ.asp
+comprabgo/pagTransferencia_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+compravbgo/Copy of default_principal.asp;exame_direto_anterior;68;a1a2662f8c8f134c5ea6bae34f1394f1961ec9c7;;
+compravbgo/_pagBoletoNossaCx.asp;exame_estrutural_etapa08;108;ace238565d1523dcab7b9f76e7b8d864b9f1a039;;pagBoletoNossaCx_princ.asp
+compravbgo/comocomprar.asp;exame_estrutural_etapa08;156;134363d6e5492996ab0f3f3024fa9ad8294013ea;;orientação compra
+compravbgo/compra2.asp;exame_estrutural_etapa08;109;964144c66365a1dbfb9616cc7e174e3016da7cab;;compra2_princ.asp
+compravbgo/compra2_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+compravbgo/compra3.asp;exame_estrutural_etapa08;109;4898e2d27f3c96af53f3c0cfd943ff1e1e5cdcf9;;compra3_princ.asp
+compravbgo/compra3_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+compravbgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+compravbgo/default2.asp;exame_estrutural_etapa08;109;988912b265c9608a7a2793c401fb4190ac92a73a;;default_principal.asp
+compravbgo/default_principal.asp;exame_direto_anterior;134;;;
+compravbgo/default_principal_MP168.asp;exame_direto_anterior;73;25767129371cc3a474ecdf1d919af71fc41405f4;;
+compravbgo/pagBoletoNossaCx.asp;exame_estrutural_etapa08;108;24010ec7f6ccabdae8e2fc3fdc88931885df1728;;pagBoletoNossaCx_princ.asp
+compravbgo/pagBoletoNossaCx_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+compravbgo/pagTransfItau.asp;exame_estrutural_etapa08;109;44a10e9e627c4be73c056a7c534aceaf7113a3b1;;pagTransfItau_princ.asp
+compravbgo/pagTransfItau_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+compravbgo/pagTransferencia.asp;exame_estrutural_etapa08;109;264bed3745e365738f44b5f244bc8cd511289d84;;pagTransferencia_princ.asp
+compravbgo/pagTransferencia_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+contato/contatoenvio.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+contato/default.asp;exame_estrutural_etapa08;133;5acf3802bd11169640472a82c8fbc715013c6bc9;;"Bingo.Cadastro; DadosCadastro"
+controle/logar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+default.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+default_2808_2.asp;exame_estrutural_etapa08;5;4e3a07c55016ddf9e1bd56289dfbeda60d1f2f01;;navegação
+default_OLD.asp;exame_estrutural_etapa08;16;675db78dd36de7f76bed7bd9d1f3e66f181dfa68;;variante
+default_home.asp;exame_estrutural_etapa08;171;131fed8f306b51a52bab968297fb816992cd0cc0;;objLogin, chamadas_home
+default_topo.asp;exame_estrutural_etapa08;11;d16023588457a5dde0bf262095933433a733e327;;layout
+divulgacao.asp;exame_estrutural_etapa08;14;511b384282d10e2402482ae29af67ec6d9e8a5f6;;Bingo.Associado.IncluirAcao
+expirou.asp;exame_estrutural_etapa08;29;2ac568ae4458944d4eb20930afd02e5a3d98ed93;;topo_v22.asp
+extratobgo/default.asp;exame_direto_anterior;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;;
+extratobgo/default2.asp;exame_estrutural_etapa08;108;90a21125064e451eb62a40b69a308e0a0d8dbd10;;principal.asp
+extratobgo/principal.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+extratovbgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+extratovbgo/default2.asp;exame_direto_anterior;108;364c809d2254a0ffbdc0f004144ff107fbe020c6;;principal.asp
+extratovbgo/principal.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+includes/RESmenu_divs_v2.asp;exame_estrutural_etapa08;154;d739fdbbb742b9625f3f52098a27830d21b1e247;;menu
+includes/RESmenu_divs_v3.asp;exame_estrutural_etapa08;103;cbc9bb4459c1fa11a9af90aa4dea6ee7520cd180;;menu_inst_v2.asp
+includes/_dta_menu1.asp;exame_estrutural_etapa08;99;152b9702006c492a9e9b16ed47a381b0c5288a6c;;regras.inc, atende.asp
+includes/atende.asp;exame_estrutural_etapa08;42;fff1d71c19eefe33ec4ce3b91cfe37c4b462e3bf;;atendimento
+includes/chamadas_home.asp;exame_estrutural_etapa08;78;c07ab43602a15f4d9eb8761c5d1c4d601cda8272;;"Novidades; VideoBingo.Maquina"
+includes/dta_menu1.asp;exame_estrutural_etapa08;102;a7151367424f9050e820ed3b5d920efede93982d;;regras.inc, atende.asp
+includes/dta_menu1_v2.asp;exame_estrutural_etapa08;161;135a035ce4fb2b24f4dadc45d187636c5e0f266a;;regras.inc, atende.asp
+includes/dta_menu1_v3.asp;exame_estrutural_etapa08;163;56f48a27ce29b6a67a234550247b8adf1fb4ff2f;;regras.inc, atende.asp
+includes/dta_menu3.asp;exame_estrutural_etapa08;79;ac9764d04710c87ea805a03d19622196a5ca7a15;;menu
+includes/fim.asp;exame_estrutural_etapa08;17;0774dee2ba77d4df3f5e28e69b7bc6b4de95c7f2;;layout
+includes/fim_v2.asp;exame_estrutural_etapa08;21;e2f9724c419ae9a2f20fb4caa05d35a9a63f5f25;;layout
+includes/fim_v3.asp;exame_estrutural_etapa08;21;fbfb5174b63bbe451a7af4b2159398d83b74f6fd;;layout
+includes/js.asp;exame_estrutural_etapa08;50;2d420e966d86aed972b4a3c936944b95708135b2;;javascript
+includes/js_v2.asp;exame_estrutural_etapa08;50;b62e789ba519b35f9cdd185e056468f1af9c6e24;;javascript
+includes/menu.inst.asp;exame_estrutural_etapa08;13;c5a5423347adb2026be4b42cf26fd5d612152938;;menu
+includes/menu2_v2.asp;exame_estrutural_etapa08;20;a10307105fd56eb8f507b4349b422cfa15477006;;menu
+includes/menu2_v3.asp;exame_estrutural_etapa08;22;fffd0d807645c1a4cb957c59988d9887e0590274;;menu
+includes/menu_divs_v2.asp;exame_estrutural_etapa08;163;913198edceffab9538d13607bbcef70567bf3081;;menu
+includes/menu_divs_v3.asp;exame_estrutural_etapa08;112;6230dadba363cb1551c802984330013785b8f1f2;;menu_inst_v2.asp
+includes/menu_inst.asp;exame_estrutural_etapa08;43;84a6102dd24a82324703b1e8be28854d3d9396d0;;menu
+includes/menu_inst_v2.asp;exame_estrutural_etapa08;43;503afea596810c40f5ab65780179317911ad4f12;;menu
+includes/objLogin.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+includes/objLogin_v2.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+includes/topo.asp;exame_estrutural_etapa08;67;2dae903a0c10ade302dbf4f186d2772833744000;;layout
+includes/topo_v2.asp;exame_estrutural_etapa08;52;3ef9507899c110f353f4774f15c47c0c9f1bf985;;layout
+includes/topo_v22.asp;exame_estrutural_etapa08;51;3ebafafd558f6502713312884c5fd116a8e8bba7;;layout
+insti.asp;exame_estrutural_etapa08;150;ae5786069293a2b837b8f338829d19a1eb2054ae;;"HP, Tit; includes"
+insti2.asp;exame_estrutural_etapa08;157;68d80182f1b2b605d6ab8c8987831ebef2b9f6d2;;"HP, Tit; includes"
+institucional/aempresa.asp;exame_estrutural_etapa08;34;c3b0e2718c345c59ffd434fb46462ced7f96f579;;institucional
+institucional/afiliados.asp;exame_estrutural_etapa08;36;935bdc345882fb986e3fa7c9d3a8a4e94b9ce9de;;institucional
+institucional/comojogar.asp;exame_estrutural_etapa08;129;f0cda030ef6d42cfdf8d637bd1ac5e4b76b96c81;;institucional
+institucional/duvidas.asp;exame_estrutural_etapa08;188;f18a41d862ef7317e73669b22d37fa348f1d131b;;institucional
+institucional/jogolegal.asp;exame_estrutural_etapa08;43;f9ea74b5656dabbf09a4f49b36b0c899d419f7d7;;texto histórico, não validação legal atual
+institucional/seguranca.asp;exame_estrutural_etapa08;38;8873b2111971379ca7150751931bb25b1638fcf1;;institucional
+institucional/solidariedade.asp;exame_estrutural_etapa08;30;a35431710f022fd9d72be334bc19a93d73555bfc;;institucional
+institucional/visitante.asp;exame_estrutural_etapa08;28;47d91b3c7203cc647dd32d043b44dd1b32ab1155;;institucional
+jogar/Copy of maquinaJogar.asp;exame_direto_anterior;92;ba4a21e66f64d26d3fc0058eb02258e89e6cc858;;VideoBingo.SessaoJogo
+jogar/maquinaJogar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogar/vbingo.asp;exame_direto_anterior;131;d752cf22641f2f7e8b1ee25132b3b467e999a7fc;;"VideoBingo.SessaoJogo;VideoBingo.Maquina"
+jogar/vbingo_res.asp;exame_direto_anterior;123;1848d9fb2cc4d07043dfc2106145e62e0d5699fc;;VideoBingo.SessaoJogo
+jogarbgo/JavaJogo.ASP;exame_direto_anterior;20;;;"WebClassRuntime.WebClassManager;prjJavaJogo.JavaJogo"
+jogarbgo/JogarCartela.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/JogarCartelaEfetiva.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/JogarCartela_princ.asp;exame_direto_anterior;54;8fd947fdadbbb0a83ca7ebf00668cd446a3c6b87;;"Pag_PreReserva.asp;Pag_Reserva.asp;Pag_Qt.asp"
+jogarbgo/Jogo_Ganhador.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/Jogo_MostraCartelas.asp;exame_direto_anterior;97;;;Cartelas
+jogarbgo/Jogo_MudaModo.asp;exame_direto_anterior;31;;;Session
+jogarbgo/Jogo_QuemJoga.asp;exame_direto_anterior;123;;;"Rodada_Jogadores;JOGADOR;Rodadas;view_QuemJoga"
+jogarbgo/Jogo_Resumo.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/Pag_PreReserva.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/Pag_Qt.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/Pag_Reserva.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarbgo/SemRodada.asp;exame_direto_anterior;108;7b70dcb0b2537616294580a7a4399b5a95a97c8f;;"objLogin_v2.asp;semrodada_princ.asp"
+jogarbgo/SemRodada_princ.asp;exame_direto_anterior;34;3a0acb40d0e5ccfb1c7f135740274d950d65811c;;rotinas.inc
+jogarbgo/cartela.asp;exame_direto_anterior;29;866fcf67b08a8b396c71c4c0d364094172d6c6f2;;Cd_Cartela
+jogarbgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+jogarbgo/default2.asp;exame_estrutural_etapa08;108;028f08da026290ec281f65b8236c2c8fdaf09833;;default_princ.asp
+jogarbgo/default_princ.asp;exame_direto_anterior;62;c07d729e8e1bd6493d02f9cc5bc16081e1d7e261;;rotinas.inc
+jogarbgo/jogo_hp.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+jogarvbgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+jogarvbgo/default2.asp;exame_estrutural_etapa08;108;5a06bc472f2573424e9e49a20058110ca7b91151;;default_princ.asp
+jogarvbgo/default_princ.asp;exame_direto_anterior;161;;;"VideoBingo.SessaoJogo;VideoBingo.Maquina;MaquinaTeste"
+logado/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+logado/default2.asp;exame_estrutural_etapa08;121;67471eddfa50af28e5e391395362c5c7216f4732;;default_princ.asp
+logado/default_princ.asp;exame_direto_anterior;162;da261d1a733ecd313c2f3f5eeb8533c6ca5c3147;;"VideoBingo.Maquina;Param;Novidades"
+logado/default_princres.asp;exame_direto_anterior;183;c00ed8b1218be7168022cdd86792309426ab1038;;"VideoBingo.Maquina;Param"
+maquina01/Site.asp;exame_direto_anterior;3;;;
+maquina01/default.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquina01/principal.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquina01/teste.asp;exame_direto_anterior;8;46ddd418868cdde52689dee7c9d7134e4c518a07;;
+maquina02/Site.asp;exame_direto_anterior;3;;;
+maquina02/default.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquina02/principal.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquina03/Site.asp;exame_direto_anterior;3;;;
+maquina03/default.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquina03/principal.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquinaCarregar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquinaCarregarMETA.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquinaEncerrar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquinaFinalizar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquinaValidar.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+maquinaValidar2.asp;exame_direto_anterior;27;b26ca035becce68ddf5c388b2a88860b7f934310;;VideoBingo.Maquina
+meusresultados/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+meusresultados/default2.asp;exame_direto_anterior;121;b97e4252a066a9ad65e9871a46b3fb8de42451ca;;default_princ.asp
+meusresultados/default_princ.asp;exame_direto_anterior;108;;;"SessaoJogo;Maquina"
+meusresultados/sessoes_jogo.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+mod_popup.asp;exame_estrutural_etapa08;46;a4fd3e14d4a20987d6e4690639ae734ebb204582;;interface
+nada.asp;exame_estrutural_etapa08;12;69e3dd507e33def10bfad76cdfe610ae4e688bf8;;interface
+programacao/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+programacao/default2.asp;exame_estrutural_etapa08;108;81edf29498ab9e994bcb53b200f4746c995bba6e;;default_princ.asp
+programacao/default_princ.asp;exame_direto_anterior;36;a2857ca4435c044afc548b11fe270ed7f8316847;;
+programacao/programacao_hp.asp;exame_direto_anterior;29;1e1a55fd67146039bf31878bc0124b4752bb0a55;;VerDia
+programacao/programacao_hp2.asp;exame_direto_anterior;108;b7ae38a3187fb8b54d93ef32a88f8ce7b83db8bf;;programacao_hp_princ.asp
+programacao/programacao_hp_princ.asp;exame_direto_anterior;26;;;programacao_main.asp
+programacao/programacao_main.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+programacao/programacao_reserva.asp;exame_direto_anterior;108;1929cb9ac82a646c4d3e81b057392de8beb35539;;programacao_reserva_princ.asp
+programacao/programacao_reserva_princ.asp;exame_direto_anterior;89;;;"Programacao;ADODB.Command"
+regras.asp;exame_estrutural_etapa08;182;626504e2010835208241daeda199557f1e5f7e41;;bônus promocional: uso restrito, linhas 122–124
+regras2.asp;exame_estrutural_etapa08;154;36c267d103d6ca3da81979c5df6434a630026f91;;bônus promocional: uso restrito, linhas 99–101
+resultados/acumulado.asp;exame_direto_anterior;57;;;"LogAcumulado;CadFranquia"
+resultados/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+resultados/default2.asp;exame_estrutural_etapa08;121;11133b9ed4bebce519a9b9927d8c0c3379e1b99b;;default_princ.asp
+resultados/default_princ.asp;exame_direto_anterior;66;5a383a89236e5a70565210439cb4728d774bd82e;;"rotTopBola.inc;top_bola.asp;acumulado.asp;ultimosresultados.asp"
+resultados/detalhe.asp;exame_direto_anterior;33;ce96b6cd3ff993d0207300e1c2c86f5dd9655de2;;"objLogin.asp;rotinas.inc"
+resultados/detalhe2.asp;exame_direto_anterior;104;fe69b88f7d03cc1cfa9b78069d18b08d29bafb9d;;"Rodadas;txtData"
+resultados/detalherodada.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+resultados/top_bola.asp;exame_direto_anterior;38;;;
+resultados/ultimosresultados.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+rotinas/rotJogo.asp;exame_estrutural_etapa08;154;a37b17474832901eccad2d4630f41233b106410c;;estados 10 e 11
+saquebgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+saquebgo/default2.asp;exame_estrutural_etapa08;109;6ff9c69e7e66fe0558e432889f331ec3f86d9568;;default_princ.asp
+saquebgo/default_manut.asp;exame_estrutural_etapa08;16;abeffa42938f7191d301afe4057db735df47d211;;manutenção
+saquebgo/default_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+saquebgo/default_princ_RES.asp;exame_direto_anterior;142;;;Bingo.Premiacao
+saquebgo/sacarpremio_conf.asp;exame_direto_anterior;109;d5f6f11aff875bf957095a3eedaddc29e7f10f7e;;sacarpremio_conf_princ.asp
+saquebgo/sacarpremio_conf_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+saquebgo/sacarpremio_efetivar.asp;exame_estrutural_etapa08;109;15996e5afcf6c4a01e40b403dfa083ce5448eeb3;;sacarpremio_efetivar_princ.asp
+saquebgo/sacarpremio_efetivar_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+saquevbgo/default.asp;equivalente_hash;24;cd6d35b82eb7501b22f782bfdde6484c0a3ce1c1;extratobgo/default.asp;"conteúdo igual na árvore Git; contexto relativo pendente"
+saquevbgo/default2.asp;exame_estrutural_etapa08;109;1e38f736c24d54ad67066fd77c3bb9c06a66a257;;default_princ.asp
+saquevbgo/default_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+saquevbgo/default_princ_RES.asp;exame_direto_anterior;142;;;VideoBingo.Premiacao
+saquevbgo/sacarpremio_conf.asp;exame_direto_anterior;109;2d0d7715d14cac2381afa848a0255a1522c41457;;sacarpremio_conf_princ.asp
+saquevbgo/sacarpremio_conf_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+saquevbgo/sacarpremio_efetivar.asp;exame_estrutural_etapa08;109;c87bc31a3f8f6fe76623ba0ea0de5884f36602fe;;sacarpremio_efetivar_princ.asp
+saquevbgo/sacarpremio_efetivar_princ.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+senha_esqueceu.asp;exame_direto_anterior;35;a729fd492fb289cb9e1eb6d9c3c224c11e907969;;
+senha_lembrete.asp;exame_direto_anterior;64;f8de34cc0f2936f3492615090b16f56b9d95b65a;;"Jogador;ADODB.Recordset"
+senha_lembreteemail.asp;exame_direto_anterior;;;;inventário das etapas 01–04
+senhadivulgacao/default.asp;exame_direto_anterior;3;ad111775c8ecc9a66717e887a8a987782ebe9530;;
+senhadivulgacao/senha_esqueceu.asp;exame_estrutural_etapa08;45;2b179cc8462a4c66c634794611b40e5981d003e3;;interface recuperação afiliado
+senhadivulgacao/senha_lembrete.asp;exame_estrutural_etapa08;66;35c2506a71d7c2912ca51040e9028661635fa3f1;;Associado
+senhadivulgacao/senha_lembreteemail.asp;exame_estrutural_etapa08;64;9d40d62a54cf44b71f82fb383ed6789bd3bf8b5f;;Associado, Associado_CadAcesso
+util/atuconfsite.asp;exame_direto_anterior;;;;inventário das etapas 01–04

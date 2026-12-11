@@ -1,0 +1,32 @@
+﻿arquivo;linha;assinatura_sincrona;commit
+bin/BingoNetOp.cs;35;clsRodada UltimaRodada();d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/BingoNetOp.cs;53;clsRodada InfoRodada(long pID_Rodada, int pStatusAtual);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;35;clsCartela GetCartela(int pcd_Cartela);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;55;int AbreSessao(int pcd_Maquina, int pcd_Jogador, int pCredidoInicial);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;79;clsCartela[] AbreSerie(int pcd_SessaoJogo, int pqt_Cartelas, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;103;clsCartela AbreCartela(int pcd_SessaoJogo);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;123;bool FechaCartela(int pcd_SessaoJogo, int pcd_CartelaFechar);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;145;clsJogada EfetivarJogada(int pcd_SessaoJogo, int pqt_CreditoAposta, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/VideoBingoOp.cs;169;bool ConfirmarJogada(int pcd_Jogo);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;35;clsCartela GetCartela(int pcd_Cartela);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;55;int AbreSessao(int pcd_Maquina, int pcd_Jogador, int pCredidoInicial);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;79;clsCartela[] AbreSerie(int pcd_SessaoJogo, int pqt_Cartelas, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;103;clsCartela[] RecuperaSerie(int pcd_SessaoJogo, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;125;clsCartela AbreCartela(int pcd_SessaoJogo);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;145;bool FechaCartela(int pcd_SessaoJogo, int pcd_CartelaFechar);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;167;clsJogada EfetivarJogada(int pcd_SessaoJogo, int pqt_CreditoAposta, string pValidacao, bool fl_Automatico);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;193;clsJogada ProcessaBolaExtra(int pcd_SessaoJogo, int pqt_CreditoAposta, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;217;bool RecusaBolaExtra(int pcd_SessaoJogo, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;239;bool ConfirmarJogada(int pcd_Jogo);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/CrazyBingoOp.cs;259;clsJogada RecuperaSessaoPendente(int pCd_SessaoJogo, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;35;clsCartela GetCartela(int pcd_Cartela);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;55;int AbreSessao(int pcd_Maquina, int pcd_Jogador, int pCredidoInicial);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;79;clsCartela[] AbreSerie(int pcd_SessaoJogo, int pqt_Cartelas, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;103;clsCartela[] RecuperaSerie(int pcd_SessaoJogo, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;125;clsCartela AbreCartela(int pcd_SessaoJogo);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;145;bool FechaCartela(int pcd_SessaoJogo, int pcd_CartelaFechar);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;167;clsJogada EfetivarJogada(int pcd_SessaoJogo, int pqt_CreditoAposta, string pValidacao, bool fl_Automatico);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;193;clsJogada ProcessaBolaExtra(int pcd_SessaoJogo, int pqt_CreditoAposta, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;217;bool RecusaBolaExtra(int pcd_SessaoJogo, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;239;bool ConfirmarJogada(int pcd_Jogo);d994f92119cf7caa7dd91dc8c374771aeb25dbd2
+bin/SuperBingoOp.cs;259;clsJogada RecuperaSessaoPendente(int pCd_SessaoJogo, string pValidacao);d994f92119cf7caa7dd91dc8c374771aeb25dbd2

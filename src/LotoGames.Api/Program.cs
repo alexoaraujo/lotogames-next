@@ -1,0 +1,13 @@
+using System.Text.Json;
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+var path = Path.Combine(app.Environment.ContentRootPath, "Fixtures", "demo.json");
+using var fixture = JsonDocument.Parse(File.ReadAllText(path));
+var root = fixture.RootElement.Clone();
+app.MapGet("/health", () => Results.Json(new { status = "ok", mode = "synthetic" }));
+app.MapGet("/api/v1/catalog", () => Results.Json(root.GetProperty("catalog")));
+app.MapGet("/api/v1/rounds", () => Results.Json(root.GetProperty("rounds")));
+app.MapGet("/api/v1/sessions", () => Results.Json(root.GetProperty("sessions")));
+app.MapGet("/api/v1/plays", () => Results.Json(root.GetProperty("plays")));
+app.MapGet("/api/v1/reconciliation", () => Results.Json(root.GetProperty("reconciliation")));
+app.Run();

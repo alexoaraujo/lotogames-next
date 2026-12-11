@@ -1,0 +1,292 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LotoGames Audit API",
+    "version": "0.1.0",
+    "description": "Protótipo local e sintético; não é API de jogos com dinheiro real."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:5080"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Consulta sintética: health",
+        "responses": {
+          "200": {
+            "description": "Fixture somente leitura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "mode"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "status": "ok",
+                  "mode": "synthetic"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "operationId": "getCatalog",
+        "summary": "Consulta sintética: catalog",
+        "responses": {
+          "200": {
+            "description": "Fixture somente leitura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "mode": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "mode"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "example": [
+                  {
+                    "id": "video-bingo",
+                    "name": "VideoBingo",
+                    "mode": "synthetic"
+                  },
+                  {
+                    "id": "bingo-net",
+                    "name": "BingoNet",
+                    "mode": "synthetic"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/rounds": {
+      "get": {
+        "operationId": "getRounds",
+        "summary": "Consulta sintética: rounds",
+        "responses": {
+          "200": {
+            "description": "Fixture somente leitura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "legacyState": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "state",
+                      "legacyState"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "example": [
+                  {
+                    "id": "round-demo-1",
+                    "state": "archived",
+                    "legacyState": 11
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/sessions": {
+      "get": {
+        "operationId": "getSessions",
+        "summary": "Consulta sintética: sessions",
+        "responses": {
+          "200": {
+            "description": "Fixture somente leitura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "state": {
+                        "type": "string"
+                      },
+                      "playerAlias": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "state",
+                      "playerAlias"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "example": [
+                  {
+                    "id": "session-demo-1",
+                    "state": "closed",
+                    "playerAlias": "Jogador Sintético"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/plays": {
+      "get": {
+        "operationId": "getPlays",
+        "summary": "Consulta sintética: plays",
+        "responses": {
+          "200": {
+            "description": "Fixture somente leitura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "sessionId": {
+                        "type": "string"
+                      },
+                      "mode": {
+                        "type": "string"
+                      },
+                      "recordedResult": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "sessionId",
+                      "mode",
+                      "recordedResult"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "example": [
+                  {
+                    "id": "play-demo-1",
+                    "sessionId": "session-demo-1",
+                    "mode": "historical-fixture",
+                    "recordedResult": [
+                      3,
+                      17,
+                      26
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reconciliation": {
+      "get": {
+        "operationId": "getReconciliation",
+        "summary": "Consulta sintética: reconciliation",
+        "responses": {
+          "200": {
+            "description": "Fixture somente leitura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "type": "string"
+                    },
+                    "journalCount": {
+                      "type": "integer"
+                    },
+                    "balancedCount": {
+                      "type": "integer"
+                    },
+                    "unbalancedCount": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "journalCount",
+                    "balancedCount",
+                    "unbalancedCount"
+                  ],
+                  "additionalProperties": false
+                },
+                "example": {
+                  "mode": "synthetic",
+                  "journalCount": 1,
+                  "balancedCount": 1,
+                  "unbalancedCount": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

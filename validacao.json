@@ -1,0 +1,72 @@
+{
+  "baseline": "d994f92119cf7caa7dd91dc8c374771aeb25dbd2",
+  "asp": {
+    "paths": 238,
+    "distinct_blobs": 205,
+    "direct": 212,
+    "aliases": 26,
+    "new_direct": 89
+  },
+  "swf": {
+    "total": 79,
+    "direct_tag_analysis_accumulated": 23,
+    "new_hash_verified": 11,
+    "remaining": 56
+  },
+  "semantic_entries": 46,
+  "soap_operations": 31,
+  "openapi_gets": 6,
+  "postgres_schemas": 8,
+  "postgres_tables": 26,
+  "local_python_tests": {
+    "executed": 23,
+    "passed": 23,
+    "failed": 0
+  },
+  "not_run": [
+    "SQL Server",
+    "PostgreSQL",
+    "dotnet build",
+    "frontend build",
+    "CI",
+    "historical equivalence"
+  ],
+  "sha256": {
+    ".github/workflows/ci.yml": "4894d63c7c21cae2912cefead83ee2c23668f54752aee6f04a83483b86f1952a",
+    ".gitignore": "697ebb4395c92fb46e5daf44891e92abcbc4ceae9440f2bd5fadf7d47d896718",
+    "README.md": "fb7f4204874bbba7620c3ea7d5db2622e24d7839692edad67a8838aceac5c7fe",
+    "apps/web/index.html": "33b79af37b642be138697be2eb362bca8cc2e04a3ffd1e3c52e05bdc50dc3bf1",
+    "apps/web/package.json": "cdc23c5865d7f1fb1328bff58bac19ee36047f965705f0cc85a7038408613313",
+    "apps/web/src/main.tsx": "30b502fda32e85fb9b22ca0d8fe865cb5d4900b84f52fc777ccc97fd8197055e",
+    "apps/web/tsconfig.json": "348282d98ab613cef7cc26787c9dbb56c080dc4ee76fa81e3d61658508d7d8f4",
+    "apps/web/vite.config.ts": "06e342f271178564834d1e850fd8948fd0fb1fbfe9b8233c1d1e959350a9e76a",
+    "compose.yaml": "58aabb61528ea760253e61dcb2fe8ddad237a139ca750b77b2008824aa54e5af",
+    "contracts/openapi.json": "3dd79bd05971f762be107235f45dda68e50cdfe2a720c3a439de6a5d404ef04b",
+    "db/migrations/001_initial.sql": "87e479abb6cf0759f87d3ff7e3beb26e8e1816818f0d6e9791a40e5993b69aaf",
+    "docs/aceite.md": "9fce718e17d2865850f2bb4a24edd1a7094a3cdda9bb31b965794d77a5a564bf",
+    "docs/arquitetura_adrs.md": "2cf6e206f593aed17008c31f6ef6387f7b50903b26b00ae527e459fba62799df",
+    "docs/contratos_com_bd.md": "4b4fa54c1831030fca07075d5cd6cb9d7fb172734813190eccccb957425188a8",
+    "docs/modelo_er.md": "55e47c2fb0207139a1a0a20efd26a4c2374d51939887b802c5f8ed2df5affda7",
+    "docs/plano_migracao.md": "6447ffd7d41fcaf288122a0f73e674e597bda870c5bcea4f313a16a8f1968f25",
+    "docs/requisitos.md": "7e11f7ce430d86cc9eaf304979b8898e31b203b4fa0b32af4f7be804e47a324e",
+    "legacy-evidence/asp_novos.tsv": "111ab90824309646fdb4f696a379e78eed99c16193125ac438c05752039dec9d",
+    "legacy-evidence/contratos_com.json": "834e848ada4ffa7af630f266695df4d09c3a2d628081e32347c4df773aeaab7f",
+    "legacy-evidence/contratos_soap.csv": "86963c36edc2cb57407d91137c08d7f3811c2f10f937c9ab5a07c1c29a93c777",
+    "legacy-evidence/dicionario_semantico.csv": "8d749054363710d2db0dc34261509561948e07f845f3e094b41d6159e6e22124",
+    "legacy-evidence/flash_loaders.json": "ffbcf9cd265cfba674905d5fc7dc40ddef08e9498ceb6ad35304f3b7c7c88d94",
+    "legacy-evidence/flash_loaders_v5.json": "4e802e175c57f17db34ef3e14ddf70613196f46f08dc270ce610ab516c02b0af",
+    "legacy-evidence/inventario_asp.csv": "4d28211443465a056f81ade3fe414791ffd3dc5f90f40643a6c650888577978e",
+    "legacy-evidence/loaders_input.txt": "2cb5394a2576efe4e5c1f889bcbf124fadd16c2c218c20a5b36d606ebdb3c70a",
+    "legacy-evidence/previous/v3_asp.csv": "ea6b3a23fb2e9c60f9bf2c34cde8aeea06262106da2c0ca8bd6ee12f45615f53",
+    "legacy-evidence/previous/v4_asp.csv": "520d4d489e901b2cc730b9354445dab15ebe742675a8d25d05187e65ac169eab",
+    "legacy-evidence/soap_openapi_mapping.csv": "681d80d2b1c3c1c5717279ea3592c32377f11dfaf25134d11e9439ba71785d7f",
+    "src/LotoGames.Api/Fixtures/demo.json": "cb8a6a1f7a54df178f30ac045c8e5007b770cf71a7cdb1c5d34d79bcec209bd0",
+    "src/LotoGames.Api/LotoGames.Api.csproj": "a13548a7078c53b1403f9e44b64d0fa9aa18a343ed7b652c75ea3dc25cc9ffd6",
+    "src/LotoGames.Api/Program.cs": "823f8805b7d90b5601ae7af12ff5ddda07bf875211010da0a7529ea4dcc9d5fb",
+    "test_results.txt": "b33faf8912e1b5f2f1163e8d1585f7a3385ba31929c6c8292129840ed46ee6f8",
+    "tests/test_lab.py": "32f3c51966d46bd97821146cddb812b4c3b6db1403e211356e0c441f245090da",
+    "tools/build_inventory.py": "51f164342fc135f3d91a8ce93f5dcdc8d1958401f66958d639a7953186c6c2c5",
+    "tools/inspect_swf.py": "cfe0a959a455fa1dba13d11c5440a35efee525e45d6e8d5abf23ae8b63341913",
+    "tools/reconcile.py": "6f3868e93739d4191d3ea7006e2483ddf2d712209399df2578f8b35596f3ed1a"
+  }
+}

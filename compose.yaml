@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: loto_audit
+      POSTGRES_USER: loto_lab
+      POSTGRES_PASSWORD: ${LOTO_LAB_DB_PASSWORD:?defina senha local}
+    ports: ["127.0.0.1:55432:5432"]
+    volumes:
+      - loto_lab_data:/var/lib/postgresql
+      - ./db/migrations/001_initial.sql:/docker-entrypoint-initdb.d/001_initial.sql:ro
+volumes:
+  loto_lab_data:

@@ -1,0 +1,5 @@
+import React, {useEffect,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+type Game={id:string;name:string;mode:string};
+function App(){const [items,setItems]=useState<Game[]>([]);const [error,setError]=useState('');const [loading,setLoading]=useState(true);useEffect(()=>{const c=new AbortController();fetch('/api/v1/catalog',{signal:c.signal}).then(r=>{if(!r.ok)throw Error('API indisponível');return r.json() as Promise<Game[]>;}).then(setItems).catch(e=>{if(!c.signal.aborted)setError(String(e));}).finally(()=>{if(!c.signal.aborted)setLoading(false);});return()=>c.abort();},[]);return <main style={{fontFamily:'system-ui',maxWidth:760,margin:'48px auto',padding:24}}><h1>LotoGames — laboratório</h1><p>Somente dados sintéticos. Operações financeiras não estão habilitadas.</p>{loading&&<p role="status">Carregando catálogo...</p>}{error&&<p role="alert">{error}</p>}<h2>Catálogo demonstrativo</h2><ul>{items.map(g=><li key={g.id}>{g.name} — {g.mode}</li>)}</ul></main>}
+createRoot(document.getElementById('root')!).render(<App/>);

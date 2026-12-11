@@ -1,0 +1,63 @@
+{
+  "baseline": "d994f92119cf7caa7dd91dc8c374771aeb25dbd2",
+  "format": "MSFT",
+  "file_offset": 50076,
+  "LIBID": "14cb32df-dbf6-4294-a757-7cc1653cec36",
+  "CLSID": "22aca9fa-6dac-4e1b-abee-c6eae3b90153",
+  "type_library": "prjBoletoWeb",
+  "interface": "_BoletoWeb",
+  "versions": [
+    {
+      "path": "boleto/BoletoWeb.dll",
+      "version": "9.0",
+      "IID": "7f583beb-b6cc-48af-9ddc-6e0bceefbdf4"
+    },
+    {
+      "path": "boleto/dll/BoletoWeb.dll",
+      "version": "4.0",
+      "IID": "08075ec8-387c-4254-b66e-3de7136c58e4"
+    }
+  ],
+  "methods": [
+    {
+      "name": "BarCodeItf",
+      "dispid": 1610874883,
+      "param": "BAR_TEXT",
+      "raw_return": "0x80190019",
+      "raw_params": [
+        {
+          "type": "0x0",
+          "flags": 3
+        },
+        {
+          "type": "0x8",
+          "flags": 10
+        }
+      ]
+    },
+    {
+      "name": "Modulo10",
+      "dispid": 1610874885,
+      "param": "Tstring",
+      "raw_return": "0x80190019",
+      "raw_params": [
+        {
+          "type": "0x0",
+          "flags": 3
+        },
+        {
+          "type": "0x8",
+          "flags": 10
+        }
+      ]
+    }
+  ],
+  "typedesc": [
+    "0x4008001a",
+    "0x80080008",
+    "0x400c001a",
+    "0x800c000c"
+  ],
+  "interpretation": "HRESULT; [in,out] BSTR*; [out,retval] VARIANT*; algoritmo interno não recuperado",
+  "reference_format": "https://doxygen.reactos.org/db/d07/dll_2win32_2oleaut32_2typelib_8h_source.html"
+}

@@ -1,0 +1,32 @@
+﻿servico;operacao;consulta_relacionada;status
+BingoNetOp;UltimaRodada;/api/v1/rounds;consulta sintética relacionada, sem equivalência contratual
+BingoNetOp;InfoRodada;/api/v1/rounds;consulta sintética relacionada, sem equivalência contratual
+VideoBingoOp;GetCartela;/api/v1/plays;consulta sintética relacionada, sem equivalência contratual
+VideoBingoOp;AbreSessao;;operação não implementada
+VideoBingoOp;AbreSerie;;operação não implementada
+VideoBingoOp;AbreCartela;;operação não implementada
+VideoBingoOp;FechaCartela;;operação não implementada
+VideoBingoOp;EfetivarJogada;;operação não implementada
+VideoBingoOp;ConfirmarJogada;;operação não implementada
+CrazyBingoOp;GetCartela;/api/v1/plays;consulta sintética relacionada, sem equivalência contratual
+CrazyBingoOp;AbreSessao;;operação não implementada
+CrazyBingoOp;AbreSerie;;operação não implementada
+CrazyBingoOp;RecuperaSerie;/api/v1/plays;consulta sintética relacionada, sem equivalência contratual
+CrazyBingoOp;AbreCartela;;operação não implementada
+CrazyBingoOp;FechaCartela;;operação não implementada
+CrazyBingoOp;EfetivarJogada;;operação não implementada
+CrazyBingoOp;ProcessaBolaExtra;;operação não implementada
+CrazyBingoOp;RecusaBolaExtra;;operação não implementada
+CrazyBingoOp;ConfirmarJogada;;operação não implementada
+CrazyBingoOp;RecuperaSessaoPendente;/api/v1/sessions;consulta sintética relacionada, sem equivalência contratual
+SuperBingoOp;GetCartela;/api/v1/plays;consulta sintética relacionada, sem equivalência contratual
+SuperBingoOp;AbreSessao;;operação não implementada
+SuperBingoOp;AbreSerie;;operação não implementada
+SuperBingoOp;RecuperaSerie;/api/v1/plays;consulta sintética relacionada, sem equivalência contratual
+SuperBingoOp;AbreCartela;;operação não implementada
+SuperBingoOp;FechaCartela;;operação não implementada
+SuperBingoOp;EfetivarJogada;;operação não implementada
+SuperBingoOp;ProcessaBolaExtra;;operação não implementada
+SuperBingoOp;RecusaBolaExtra;;operação não implementada
+SuperBingoOp;ConfirmarJogada;;operação não implementada
+SuperBingoOp;RecuperaSessaoPendente;/api/v1/sessions;consulta sintética relacionada, sem equivalência contratual

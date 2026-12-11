@@ -1,0 +1,338 @@
+[
+  {
+    "path": "maquina02/versoes/Maquina2_200401201034.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401201034.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "998e2393d1915dcd0384181284378d1a547e1159"
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401201719.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401201719.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "956686119176088f035e9d4f4b0acc977865b012"
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401201846.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401201846.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "544adf53c72ed9f11178d1143950aa0f740cb047"
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401201857.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401201857.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "90bae3c86de642cb9ad2410ad677f2f6aabc5eec"
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401211109.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401211109.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "85c6ebd0888e0ffcdb5ad24b362a252d00b7ce85"
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401211512.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401211512.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "8a59ebe7a98cb27dcdb2c8249f2a1416343a328b"
+  },
+  {
+    "path": "maquina02/versoes/Maquina2_200401221618.swf",
+    "version": 6,
+    "bytes": 124,
+    "expanded": 170,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 4,
+    "geturl": [
+      [
+        "Maquina2_Sons.swf",
+        "_level0"
+      ],
+      [
+        "Maquina2_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina2_Jogada_200401221618.swf",
+        "_level2"
+      ],
+      [
+        "Maquina2_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "482b299fc907e15904cd45619edb6009f22b1abe"
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200401301728.swf",
+    "version": 6,
+    "bytes": 114,
+    "expanded": 141,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 3,
+    "geturl": [
+      [
+        "Maquina3_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina3_Jogada_200401301728.swf",
+        "_level2"
+      ],
+      [
+        "Maquina3_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "849f10550e38fc14ed367785b2bf026967f9a0e1"
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200402031238.swf",
+    "version": 6,
+    "bytes": 114,
+    "expanded": 141,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 3,
+    "geturl": [
+      [
+        "Maquina3_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina3_Jogada_200402031238.swf",
+        "_level2"
+      ],
+      [
+        "Maquina3_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "a5df802ebd989546c577893191ce1868ac0ae0e4"
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200402041040.swf",
+    "version": 6,
+    "bytes": 113,
+    "expanded": 141,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 3,
+    "geturl": [
+      [
+        "Maquina3_Design.swf",
+        "_level1"
+      ],
+      [
+        "Maquina3_Jogada_200402041040.swf",
+        "_level2"
+      ],
+      [
+        "Maquina3_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "47b6c4f5a279f9461fd1eb90e0075d7a19a953da"
+  },
+  {
+    "path": "maquina03/versoes/Maquina3_200402041105.swf",
+    "version": 6,
+    "bytes": 112,
+    "expanded": 154,
+    "tags": {
+      "9": 1,
+      "12": 1,
+      "1": 1,
+      "0": 1
+    },
+    "direct_actions": 3,
+    "geturl": [
+      [
+        "Maquina3_Design_200402041105.swf",
+        "_level1"
+      ],
+      [
+        "Maquina3_Jogada_200402041105.swf",
+        "_level2"
+      ],
+      [
+        "Maquina3_Tubo.swf",
+        "_level3"
+      ]
+    ],
+    "git_blob_sha": "458abd7f98177a9e60b5e2f7bedd40acfbc7feed"
+  }
+]

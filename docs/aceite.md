@@ -1,0 +1,12 @@
+# Aceite e limites da etapa
+- ASP: 212 caminhos diretamente lidos nas etapas acumuladas + 26 aliases por hash. 205 blobs distintos, 238 caminhos contabilizados. Cobertura estrutural, não execução funcional. Contexto relativo dos aliases ainda precisa de teste.
+- Flash: 23/79 caminhos com descompressão e inspeção de tags/ações (12 anteriores, 11 novos); 56 pendentes de análise binária. Script offline disponível. Não alegar decompilação integral.
+- COM: biblioteca BoletoWeb extraída; demais implementações não localizadas. Contratos ASP parciais.
+- BD: novas strings de três variantes; sem equivalência integral dos corpos das procedures.
+- Semântica: 46 entradas acumuladas; não equivale a 2.058 colunas totalmente interpretadas.
+- DDL PostgreSQL: rascunho de laboratório com FKs e checks; não executado; não assegura imutabilidade ou diário fechado sem implementação adicional.
+- OpenAPI: seis GETs de consulta sintética; mapeamento dos 31 contratos SOAP é catálogo de referência, não API operacional.
+- Requisitos 20 RF +12 RNF: reavaliados em relação a escopo e bloqueios; não aceitos funcionalmente.
+- Scaffold: projeto .NET 10 e frontend React/TS criados, build não executado localmente (SDK e pacotes ausentes).
+- Migração: plano, conversões candidatas e funções puras; sem dados reais.
+- Testes: resultados locais em validacao.json e test_results.txt. Nenhum SQL Server/PostgreSQL, .NET ou CI executado.
