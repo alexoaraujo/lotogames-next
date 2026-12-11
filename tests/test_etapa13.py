@@ -16,7 +16,7 @@ class Etapa13(unittest.TestCase):
         self.assertIn('LOTO_NEON_READER_PASSWORD',w);self.assertIn('LOTO_NEON_LAB_DB_READER',w)
         self.assertNotIn('MIGRATION_PASSWORD',w);self.assertNotIn('MIGRATION_ROLE',w)
         self.assertNotIn('db/migrations/',w);self.assertIn('workflow_dispatch',w)
-        self.assertIn('refs/heads/ci/etapa-14-peos',w)
+        self.assertIn('refs/heads/preview',w);self.assertIn('environment: Neon-Homologacao',w);self.assertIn('LOTO_NEON_HOMOLOGATION_ENABLED',w)
     def test_psql_default_readonly(self):
         s=(R/'tools/neon_verify_reader.sh').read_text()
         self.assertIn('default_transaction_read_only=on',s);self.assertIn('verify-full',s)

@@ -17,7 +17,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify_neon:
-    if: inputs.confirmation == 'verify-lotogames-etapa11' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == true && github.ref == 'refs/heads/ci/etapa-14-peos' && github.sha == inputs.approved_sha
+    if: inputs.confirmation == 'verify-lotogames-etapa11' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.ref == 'refs/heads/preview' && vars.LOTO_NEON_HOMOLOGATION_ENABLED == 'true' && github.sha == inputs.approved_sha
+    environment: Neon-Homologacao
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -47,12 +48,8 @@ jobs:
         run: tools/neon_verify_reader.sh
       - name: Build and restore lockfile
         run: |
-          if test -f src/LotoGames.Api/packages.lock.json; then
-            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
-          else
-            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
-            dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
-          fi
+          test -s src/LotoGames.Api/packages.lock.json
+          dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
           dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
       - name: Read-only HTTP smoke against the verified Neon branch
         env:
@@ -74,8 +71,9 @@ jobs:
       - name: React build and lockfile
         working-directory: apps/web
         run: |
-          if ! test -f package-lock.json; then npm install --package-lock-only --ignore-scripts --no-audit --no-fund; fi
+          test -s package-lock.json
           npm ci --no-audit --no-fund
+          npm audit --audit-level=high
           npm run build
       - uses: actions/upload-artifact@v4
         if: always()
