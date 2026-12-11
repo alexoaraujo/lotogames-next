@@ -1,4 +1,4 @@
-name: Etapa 10 laboratory checks
+name: Etapa 11 laboratory checks
 on:
   push:
     branches: ['modernizacao/**']
@@ -28,14 +28,17 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - uses: actions/setup-dotnet@v4
         with: {dotnet-version: '10.0.x'}
-      - run: dotnet restore src/LotoGames.Api/LotoGames.Api.csproj
+      - run: dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
       - run: dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
-      - name: Fresh migrations 001–004
+      - name: Fresh migrations 001–005
         run: |
           set -euo pipefail
           for f in db/migrations/*.sql; do
             docker exec -i -e PGPASSWORD=lab_ci_disposable '${{ job.services.postgres.id }}' psql -v ON_ERROR_STOP=1 -U loto_lab -d loto_audit < "$f"
           done
+      - name: SQL governance assertions (rollback)
+        run: |
+          docker exec -i -e PGPASSWORD=lab_ci_disposable '${{ job.services.postgres.id }}' psql -v ON_ERROR_STOP=1 -U loto_lab -d loto_audit < db/tests/etapa11_assertions.sql
       - name: HTTP and concurrency tests
         env:
           LOTO_LAB_DB: Host=127.0.0.1;Database=loto_audit;Username=loto_lab;Password=lab_ci_disposable
@@ -60,13 +63,14 @@ jobs:
         working-directory: apps/web
       - name: Pure TypeScript contracts
         run: |
-          ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
-          LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs
+          ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts apps/web/src/reports.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
+          LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs tests/test_reports.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: laboratory-build-evidence
           path: |
             api-ci.log
+            src/LotoGames.Api/packages.lock.json
             apps/web/package-lock.json
             apps/web/dist/
           if-no-files-found: error

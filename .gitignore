@@ -4,3 +4,6 @@
 **/obj/
 **/dist/
 **/__pycache__/
+
+.env.*
+.neon

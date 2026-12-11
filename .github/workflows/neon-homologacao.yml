@@ -1,0 +1,63 @@
+name: Dedicated Neon SQL homologation
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type dedicated-lotogames-etapa11 (empty dedicated branch only)'
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  neon_sql:
+    if: inputs.confirmation == 'dedicated-lotogames-etapa11'
+    runs-on: ubuntu-latest
+    environment: neon-lotogames-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: '10.0.x'}
+      - name: Install psql
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply dedicated Neon migrations and assertions
+        env:
+          PGHOST: ${{ secrets.LOTO_NEON_DIRECT_HOST }}
+          PGDATABASE: loto_audit
+          PGUSER: ${{ secrets.LOTO_NEON_MIGRATION_ROLE }}
+          PGPASSWORD: ${{ secrets.LOTO_NEON_MIGRATION_PASSWORD }}
+          LOTO_NEON_LAB_CONFIRM: ${{ inputs.confirmation }}
+        run: tools/neon_homologacao.sh
+      - name: Build and restore lockfile
+        run: |
+          dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --use-lock-file
+          dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
+      - name: HTTP integration against Neon
+        env:
+          LOTO_LAB_DB: ${{ secrets.LOTO_NEON_LAB_DB }}
+        run: |
+          set -euo pipefail
+          export LOTO_LAB_ADMIN_PASSWORD="$(openssl rand -hex 32)"
+          export LOTO_LAB_AUDITOR_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$LOTO_LAB_ADMIN_PASSWORD"
+          echo "::add-mask::$LOTO_LAB_AUDITOR_PASSWORD"
+          dotnet run --no-build --project src/LotoGames.Api --urls http://127.0.0.1:5080 > api-neon.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do curl -fsS http://127.0.0.1:5080/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:5080/health
+          python -m unittest discover -s tests/integration -v
+      - name: React build and lockfile
+        working-directory: apps/web
+        run: |
+          if test -f package-lock.json; then npm ci; else npm install; fi
+          npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neon-lab-build-evidence
+          path: |
+            src/LotoGames.Api/packages.lock.json
+            apps/web/package-lock.json
+            apps/web/dist/
+          if-no-files-found: error

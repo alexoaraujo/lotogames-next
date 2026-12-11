@@ -33,7 +33,7 @@ class Etapa10(unittest.TestCase):
    p,h,b=line.split('|');result=inspect(base64.b64decode(b));self.assertEqual(result['git_blob_sha'],h);self.assertEqual(result['errors'],[])
  def test_openapi_security(self):
   d=json.loads((R/'contracts/openapi.json').read_text());self.assertEqual(d['security'],[{'labBearer':[]}]);self.assertEqual(d['paths']['/health']['get']['security'],[]);self.assertEqual(d['paths']['/api/v1/auth/login']['post']['security'],[]);self.assertEqual(d['paths']['/api/v1/catalog/versions']['post']['x-roles'],['admin'])
-  self.assertEqual(sum(len(v) for v in d['paths'].values()),18)
+  self.assertEqual(sum(len(v) for v in d['paths'].values()),21)
  def test_schemas(self):
   d=json.loads((R/'contracts/openapi.json').read_text());
   for v in d['paths'].values():
@@ -50,6 +50,6 @@ class Etapa10(unittest.TestCase):
  def test_draft_only(self):
   s=(R/'src/LotoGames.Api/Application/LabQueries.cs').read_text();self.assertIn("'draft' FROM catalog.game_type",s);self.assertNotIn('INSERT INTO accounting.',s);self.assertNotIn('INSERT INTO games.',s)
  def test_migration_chain(self):
-  a=sorted((R/'db/migrations').glob('*.sql'));self.assertEqual([x.name[:3] for x in a],['001','002','003','004']);s=a[-1].read_text();self.assertIn('BEGIN;',s);self.assertIn('COMMIT;',s);self.assertIn('CREATE TABLE identity.lab_profile',s);self.assertIn('CREATE TABLE catalog.lab_version_note',s)
+  a=sorted((R/'db/migrations').glob('*.sql'));self.assertEqual([x.name[:3] for x in a[:4]],['001','002','003','004']);s=a[3].read_text();self.assertIn('BEGIN;',s);self.assertIn('COMMIT;',s);self.assertIn('CREATE TABLE identity.lab_profile',s);self.assertIn('CREATE TABLE catalog.lab_version_note',s)
  def test_requirements_and_adr_review(self):
   s=(R/'docs/etapa10_aceite.md').read_text();self.assertEqual(len(set(re.findall(r'\| RF-\d{3} \|',s))),20);self.assertEqual(len(set(re.findall(r'\| RNF-\d{3} \|',s))),12);self.assertEqual(len(set(re.findall(r'\| ADR-\d{3} \|',s))),12)

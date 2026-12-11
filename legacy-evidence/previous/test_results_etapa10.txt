@@ -1,0 +1,11 @@
+ETAPA 10 — resultados locais efetivamente executados
+Baseline Etapa 09: 39 testes Python aprovados separadamente, sem somar à suíte atual.
+Suíte atual: 56 Python + 11 TypeScript = 67 aprovados; 0 falhas na última rodada.
+Compilação do módulo TypeScript puro: exit 0.
+Primeira rodada: 1 teste falhou por expectativa de 17 operações, corrigida para as 18 efetivamente declaradas. Log preservado.
+Build completo ASP.NET Core: bloqueado (SDK ausente).
+Build completo React e lockfile: bloqueados (dependências não disponíveis no cache, DNS externo indisponível).
+PostgreSQL 001–004: não executadas (runtime ausente).
+20 testes HTTP/concorrência: preparados, não executados (API indisponível).
+Equivalência operacional histórica: não demonstrada; regressões de contratos, fixtures e evidências locais aprovadas.
+CI GitHub: preparado, não disparado. Nenhum push remoto.

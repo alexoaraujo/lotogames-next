@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "LotoGames Audit API",
-    "version": "0.3.0",
-    "description": "Laboratório local autenticado, dados exclusivamente sintéticos. Sem operação monetária."
+    "version": "0.4.0",
+    "description": "Laboratório sintético. Modo local padrão; integração com resource server OIDC opcional, sem IdP provisionado. Publicação de catálogo apenas demonstrativa."
   },
   "servers": [
     {
@@ -129,6 +129,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -187,6 +195,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -242,6 +258,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -309,6 +333,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -364,6 +396,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -419,6 +459,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       },
       "post": {
@@ -595,6 +643,14 @@
         },
         "x-roles": [
           "admin"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -645,6 +701,9 @@
           },
           "429": {
             "description": "Limite de solicitações"
+          },
+          "404": {
+            "description": "Modo OIDC; autenticar no provedor configurado"
           }
         },
         "security": [],
@@ -690,6 +749,9 @@
           },
           "403": {
             "description": "Não autorizado"
+          },
+          "501": {
+            "description": "Encerramento no provedor OIDC, ainda não integrado"
           }
         },
         "x-roles": [
@@ -750,6 +812,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       },
       "put": {
@@ -831,7 +901,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
+        ]
       }
     },
     "/api/v1/catalog/versions": {
@@ -906,6 +984,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       },
       "post": {
@@ -996,7 +1082,15 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
+        ]
       }
     },
     "/api/v1/schedule": {
@@ -1070,6 +1164,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -1170,6 +1272,14 @@
               "format": "uuid"
             }
           }
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -1234,6 +1344,14 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
       }
     },
@@ -1293,7 +1411,285 @@
         "x-roles": [
           "admin",
           "auditor"
+        ],
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
         ]
+      }
+    },
+    "/api/v1/catalog/reviews": {
+      "get": {
+        "operationId": "listCatalogReviews",
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
+        ],
+        "x-roles": [
+          "admin",
+          "auditor"
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "state": {
+                        "enum": [
+                          "submitted",
+                          "approved",
+                          "published_demo",
+                          "rejected"
+                        ]
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "submittedBy": {
+                        "type": "string"
+                      },
+                      "reviewedBy": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "publishedBy": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "state",
+                      "revision",
+                      "submittedBy",
+                      "reviewedBy",
+                      "publishedBy"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        }
+      }
+    },
+    "/api/v1/catalog/versions/{id}/transition": {
+      "post": {
+        "operationId": "transitionCatalogReview",
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
+        ],
+        "x-roles": [
+          "admin",
+          "auditor"
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "changed": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "changed"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          },
+          "400": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Transição ou revisão inválida"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "submit",
+                      "approve",
+                      "reject",
+                      "publish_demo"
+                    ]
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "action",
+                  "revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "x-action-roles": {
+          "submit": "admin",
+          "approve": "auditor",
+          "reject": "auditor",
+          "publish_demo": "admin"
+        }
+      }
+    },
+    "/api/v1/audit/summary": {
+      "get": {
+        "operationId": "getAuditSummary",
+        "security": [
+          {
+            "labBearer": []
+          },
+          {
+            "oidcBearer": []
+          }
+        ],
+        "x-roles": [
+          "admin",
+          "auditor"
+        ],
+        "responses": {
+          "200": {
+            "description": "Resposta de laboratório",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mode": {
+                      "const": "synthetic"
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": 0
+                          }
+                        },
+                        "required": [
+                          "kind",
+                          "count"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "journals": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "imbalanced": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "stagedRows": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "reviews": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "mode",
+                    "events",
+                    "journals",
+                    "imbalanced",
+                    "stagedRows",
+                    "reviews"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Não autenticado"
+          },
+          "403": {
+            "description": "Não autorizado"
+          },
+          "503": {
+            "description": "Banco indisponível"
+          }
+        }
       }
     }
   },
@@ -1303,6 +1699,12 @@
         "type": "http",
         "scheme": "bearer",
         "description": "Token opaco de laboratório; expira em 900 segundos."
+      },
+      "oidcBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token RFC 9068 (at+jwt); emissor e audiência configurados e sujeitos explicitamente associados a contas de laboratório."
       }
     }
   },
