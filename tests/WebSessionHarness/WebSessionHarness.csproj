@@ -10,4 +10,7 @@
   <ItemGroup>
     <Reference Include="$(ApiOutput)/*.dll"><Private>true</Private></Reference>
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../src/LotoGames.Api/Fixtures/demo.json" Link="Fixtures/demo.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

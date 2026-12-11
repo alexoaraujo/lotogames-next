@@ -35,7 +35,10 @@ builder.WebHost.ConfigureKestrel(o => o.Listen(IPAddress.Loopback,7043,l=>l.UseH
 builder.Services.AddLogging(o=>o.ClearProviders());
 if (!OidcLab.Configure(builder.Services) || !Auth0WebLab.Configure(builder.Services,true))
     throw new InvalidOperationException("Web laboratory not enabled");
-builder.Services.AddSingleton<ILabStore>(_ => new FixtureStore(Path.GetFullPath("src/LotoGames.Api/Fixtures/demo.json")));
+// Resolve the committed fixture independently of dotnet run working directory.
+var fixture = Path.Combine(AppContext.BaseDirectory,"Fixtures","demo.json");
+if (!File.Exists(fixture)) throw new InvalidOperationException("Synthetic fixture missing from test output");
+builder.Services.AddSingleton<ILabStore>(new FixtureStore(fixture));
 builder.Services.AddSingleton<CatalogQuery>();
 builder.Services.AddAuthorization(o=>o.AddPolicy("LabReader",p=>p.RequireRole("admin","auditor")));
 builder.Services.AddRateLimiter(o=>o.AddFixedWindowLimiter("login",x=>{x.PermitLimit=10;x.Window=TimeSpan.FromMinutes(1);x.QueueLimit=0;}));
@@ -94,7 +97,9 @@ try
         using var api=await Send("/test/api",cookie:cookies);
         Check(api.StatusCode==HttpStatusCode.Unauthorized,role+" valid cookie cannot authorize Bearer API");
         using var catalog=await Send("/auth/catalog",cookie:cookies);
-        Check(catalog.StatusCode==HttpStatusCode.OK && (await catalog.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>()).ValueKind==System.Text.Json.JsonValueKind.Array,role+" cookie catalog read");
+        Check(catalog.StatusCode==HttpStatusCode.OK,role+" cookie catalog status "+(int)catalog.StatusCode);
+        var catalogBody=await catalog.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
+        Check(catalogBody.ValueKind==System.Text.Json.JsonValueKind.Array && catalogBody.GetArrayLength()==2 && catalogBody.EnumerateArray().All(g=>g.GetProperty("mode").GetString()=="synthetic"),role+" synthetic catalog contract");
         using var cross=await Send("/auth/logout",HttpMethod.Post,cookies,"https://invalid.example",token);
         Check(cross.StatusCode==HttpStatusCode.Forbidden,role+" foreign origin rejected");
         using var missing=await Send("/auth/logout",HttpMethod.Post,cookies,"https://localhost:7043");
