@@ -1,13 +1,6 @@
 name: LotoGames Auth0 real browser E2E (Development only)
 on:
   workflow_dispatch:
-  push:
-    branches: [development]
-    paths:
-      - '.github/workflows/auth0-real-e2e.yml'
-      - 'src/LotoGames.Api/Modules/Security/Auth0WebLab.cs'
-      - 'tools/auth0_real_e2e.py'
-      - 'tests/WebSessionHarness/Program.cs'
 permissions:
   contents: read
 concurrency:
@@ -15,7 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   auth0_real_e2e:
-    if: github.repository == 'alexoaraujo/lotogames-next' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/development'
+    if: github.repository == 'alexoaraujo/lotogames-next' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development'
     environment: Development
     runs-on: ubuntu-24.04
     timeout-minutes: 35
