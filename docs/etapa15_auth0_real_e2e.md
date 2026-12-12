@@ -27,6 +27,14 @@ The supplied administrator profile currently reports `email_verified=false`. Con
 
 Do not paste passwords into chat, source files, PR comments or command-line arguments. Use GitHub Environment secrets or the GitHub CLI secret prompt.
 
+## Auth0 application allowlist
+
+Before the live run, confirm these URLs in the Auth0 Regular Web Application settings for the Development client:
+- Allowed Callback URLs: `https://localhost:7043/callback`
+- Allowed Logout URLs: `https://localhost:7043/`
+
+The server handles the OIDC callback at `/callback`; logout uses the fixed root return URL. Do not add a wildcard callback or wildcard logout URL. The frontend and API are served from the same local origin during this isolated test.
+
 ## What the browser E2E proves
 
 For both identities:
