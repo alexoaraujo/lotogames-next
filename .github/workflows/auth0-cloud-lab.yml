@@ -57,8 +57,11 @@ jobs:
           probe_url = issuer + "/authorize?" + urlencode(params)
           def classify_response(status, headers, body):
               lowered = body[:32768].decode("utf-8", "ignore").lower()
+              if "callbackmismatcherror" in lowered or "callback url mismatch" in lowered or "not in the list of allowed callback urls" in lowered: return "callback_url_mismatch"
+              if "grant type" in lowered and "not allowed for the client" in lowered: return "grant_type_disabled"
+              if "response type" in lowered and "not allowed" in lowered: return "response_type_disabled"
+              if "invalid_redirect_uri" in lowered: return "redirect_uri_rejected"
               if "unauthorized_client" in lowered: return "unauthorized_client"
-              if "invalid_redirect_uri" in lowered or "callback url" in lowered: return "redirect_uri_rejected"
               if "invalid_request" in lowered: return "invalid_request"
               if "too_many_attempts" in lowered or "rate limit" in lowered: return "rate_limited"
               if "access_denied" in lowered: return "access_denied"
