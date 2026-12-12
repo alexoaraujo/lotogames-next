@@ -1,0 +1,111 @@
+name: LotoGames Auth0 real browser E2E (Development only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lotogames-auth0-real-e2e-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  auth0_real_e2e:
+    if: github.repository == 'alexoaraujo/lotogames-next' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development'
+    environment: Development
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - name: Validate exact SHA, auditor assignment and protected bindings
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ vars.LOTO_AUTH0_E2E_APPROVED_SHA }}
+          AUTHORITY: ${{ vars.LOTO_OIDC_AUTHORITY }}
+          ISSUER: ${{ vars.LOTO_OIDC_ISSUER }}
+          AUDIENCE: ${{ vars.LOTO_OIDC_AUDIENCE }}
+          CLIENT_ID: ${{ vars.LOTO_OIDC_CLIENT_ID }}
+          ADMIN_SUB: ${{ vars.LOTO_OIDC_ADMIN_SUB }}
+          AUDITOR_SUB: ${{ vars.LOTO_OIDC_AUDITOR_SUB }}
+          CLIENT_SECRET: ${{ secrets.LOTO_OIDC_CLIENT_SECRET }}
+          ADMIN_USERNAME: ${{ secrets.LOTO_E2E_ADMIN_USERNAME }}
+          ADMIN_PASSWORD: ${{ secrets.LOTO_E2E_ADMIN_PASSWORD }}
+          AUDITOR_USERNAME: ${{ secrets.LOTO_E2E_AUDITOR_USERNAME }}
+          AUDITOR_PASSWORD: ${{ secrets.LOTO_E2E_AUDITOR_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          test "$AUTHORITY" = "https://lotogames.us.auth0.com"
+          test "$ISSUER" = "https://lotogames.us.auth0.com/"
+          test "$AUDIENCE" = "https://api.lotogames.dev"
+          test "$CLIENT_ID" = "4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm"
+          test "$AUDITOR_SUB" = "auth0|6b1c4609c946aee606ca0633"
+          test "$ADMIN_SUB" = "auth0|6b1cb1801528dde4dc8bc38f"
+          test "$ADMIN_SUB" != "$AUDITOR_SUB"
+          test -n "$CLIENT_SECRET"
+          test -n "$ADMIN_USERNAME"
+          test -n "$ADMIN_PASSWORD"
+          test -n "$AUDITOR_USERNAME"
+          test -n "$AUDITOR_PASSWORD"
+          test "$ADMIN_USERNAME" != "$AUDITOR_USERNAME"
+          echo PASS_EXACT_SHA_AUDITOR_MAPPING_AND_DEVELOPMENT_BINDINGS
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: '10.0.405'
+      - name: Restore and build ASP.NET Core 10
+        run: |
+          set -euo pipefail
+          test "$(dotnet --version)" = "10.0.405"
+          dotnet restore src/LotoGames.Api/LotoGames.Api.csproj --locked-mode
+          dotnet build src/LotoGames.Api/LotoGames.Api.csproj --no-restore
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build React frontend
+        working-directory: apps/web
+        run: |
+          set -euo pipefail
+          test -s package-lock.json
+          npm ci --no-audit --no-fund
+          npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install isolated Playwright browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.52.0
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y libnss3-tools
+      - name: Run real Auth0 login, callback, role, logout and recovery E2E
+        env:
+          LOTO_OIDC_AUTHORITY: ${{ vars.LOTO_OIDC_AUTHORITY }}
+          LOTO_OIDC_ISSUER: ${{ vars.LOTO_OIDC_ISSUER }}
+          LOTO_OIDC_AUDIENCE: ${{ vars.LOTO_OIDC_AUDIENCE }}
+          LOTO_OIDC_CLIENT_ID: ${{ vars.LOTO_OIDC_CLIENT_ID }}
+          LOTO_OIDC_ADMIN_SUB: ${{ vars.LOTO_OIDC_ADMIN_SUB }}
+          LOTO_OIDC_AUDITOR_SUB: ${{ vars.LOTO_OIDC_AUDITOR_SUB }}
+          LOTO_OIDC_CLIENT_SECRET: ${{ secrets.LOTO_OIDC_CLIENT_SECRET }}
+          LOTO_E2E_ADMIN_USERNAME: ${{ secrets.LOTO_E2E_ADMIN_USERNAME }}
+          LOTO_E2E_ADMIN_PASSWORD: ${{ secrets.LOTO_E2E_ADMIN_PASSWORD }}
+          LOTO_E2E_AUDITOR_USERNAME: ${{ secrets.LOTO_E2E_AUDITOR_USERNAME }}
+          LOTO_E2E_AUDITOR_PASSWORD: ${{ secrets.LOTO_E2E_AUDITOR_PASSWORD }}
+          LOTO_E2E_RECOVERY_APPROVED_ROLE: ${{ vars.LOTO_E2E_RECOVERY_APPROVED_ROLE }}
+        run: python tools/auth0_real_e2e.py
+      - name: Seal sanitized evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          printf 'source_sha=%s\nrun_id=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > evidence/run.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auth0-real-e2e-sanitized-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error

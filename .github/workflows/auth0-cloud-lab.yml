@@ -1,0 +1,191 @@
+name: Auth0 cloud browser laboratory (no secrets)
+on:
+  push:
+    branches: [feature/etapa15-auth0-oidc]
+  pull_request:
+    branches: [development]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: loto-auth0-cloud-lab-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    if: github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Public discovery and JWKS (no credentials)
+        env:
+          LOTO_AUTH0_CONFIRM: verify-auth0-development-public-metadata
+          LOTO_OIDC_AUTHORITY: https://lotogames.us.auth0.com
+          LOTO_OIDC_ISSUER: https://lotogames.us.auth0.com/
+          LOTO_OIDC_AUDIENCE: https://api.lotogames.dev
+          LOTO_OIDC_CLIENT_ID: 4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python tools/auth0_live_metadata.py | tee evidence/metadata.txt
+      - name: Install browser in temporary VM
+        run: |
+          python -m pip install playwright==1.52.0
+          google-chrome --version
+      - name: Open real Universal Login without submitting credentials
+        env:
+          PUBLIC_CLIENT_ID: 4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, os, secrets, urllib.error, urllib.request
+          from urllib.parse import urlencode, urlsplit, parse_qs
+          from playwright.sync_api import sync_playwright
+          issuer = "https://lotogames.us.auth0.com"
+          verifier = secrets.token_urlsafe(48)
+          challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+          params = dict(client_id=os.environ["PUBLIC_CLIENT_ID"], redirect_uri="https://localhost:7043/callback", response_type="code", scope="openid profile email", audience="https://api.lotogames.dev", state=secrets.token_urlsafe(32), nonce=secrets.token_urlsafe(32), code_challenge=challenge, code_challenge_method="S256")
+          result = {"universal_login": "HOLD", "real_login": "HOLD", "callback": "HOLD", "logout": "HOLD", "recovery": "HOLD"}
+          # Independent HTTP probe: do not follow redirects or record OAuth query values.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          probe_url = issuer + "/authorize?" + urlencode(params)
+          def classify_response(status, headers, body):
+              lowered = body[:32768].decode("utf-8", "ignore").lower()
+              if "callbackmismatcherror" in lowered or "callback url mismatch" in lowered or "not in the list of allowed callback urls" in lowered: return "callback_url_mismatch"
+              if "grant type" in lowered and "not allowed for the client" in lowered: return "grant_type_disabled"
+              if "response type" in lowered and "not allowed" in lowered: return "response_type_disabled"
+              if "invalid_redirect_uri" in lowered: return "redirect_uri_rejected"
+              if "unauthorized_client" in lowered: return "unauthorized_client"
+              if "invalid_request" in lowered: return "invalid_request"
+              if "too_many_attempts" in lowered or "rate limit" in lowered: return "rate_limited"
+              if "access_denied" in lowered: return "access_denied"
+              if "cf-ray" in {k.lower() for k in headers.keys()}: return "edge_forbidden"
+              if status == 403: return "provider_forbidden"
+              if status >= 400: return "provider_http_error"
+              return "no_provider_error"
+          def probe_authorize(label, test_params):
+              url = issuer + "/authorize?" + urlencode(test_params)
+              req = urllib.request.Request(url, headers={"User-Agent": "LotoGames-Auth0-Lab/1.0"})
+              try:
+                  response = urllib.request.build_opener(NoRedirect()).open(req, timeout=20)
+              except urllib.error.HTTPError as exc:
+                  response = exc
+              body = response.read(32768)
+              status = getattr(response, "status", getattr(response, "code", None))
+              headers = response.headers
+              location = headers.get("Location", "")
+              target = urlsplit(location) if location else None
+              query = parse_qs(target.query) if target else {}
+              error_code = query.get("error", [""])[0]
+              error_description = query.get("error_description", [""])[0].lower()
+              safe_errors = {"invalid_request", "unauthorized_client", "access_denied", "login_required", "interaction_required", "consent_required", "invalid_scope", "server_error", "temporarily_unavailable", "invalid_grant"}
+              if "service not found" in error_description: error_detail_class = "api_identifier_not_found"
+              elif "unknown or invalid audience" in error_description or "invalid audience" in error_description: error_detail_class = "unknown_audience"
+              elif "not authorized" in error_description and ("audience" in error_description or "resource server" in error_description): error_detail_class = "client_not_authorized_for_api"
+              elif "audience" in error_description or "resource server" in error_description: error_detail_class = "audience_other"
+              elif "callback" in error_description or "redirect uri" in error_description: error_detail_class = "callback"
+              elif "scope" in error_description: error_detail_class = "scope"
+              elif "response type" in error_description or "response_type" in error_description: error_detail_class = "response_type"
+              elif "client" in error_description: error_detail_class = "client"
+              elif "grant" in error_description: error_detail_class = "grant"
+              elif error_description: error_detail_class = "other"
+              else: error_detail_class = "none"
+              result["http_probe_" + label + "_status"] = status
+              result["http_probe_" + label + "_class"] = classify_response(status or 0, headers, body)
+              result["http_probe_" + label + "_auth0_request_id_present"] = bool(headers.get("x-auth0-requestid"))
+              result["http_probe_" + label + "_edge_trace_present"] = bool(headers.get("cf-ray"))
+              host = target.hostname if target else None
+              result["http_probe_" + label + "_redirect_host_class"] = "localhost" if host in ("localhost", "127.0.0.1") else "auth0" if host and (host == "auth0.com" or host.endswith(".auth0.com")) else "other" if host else "none"
+              result["http_probe_" + label + "_redirect_path_class"] = "login" if target and target.path.startswith("/u/login") else "callback" if target and target.path == "/callback" else "other" if target else "none"
+              result["http_probe_" + label + "_redirect_error"] = error_code if error_code in safe_errors else ("other" if error_code else "none")
+              result["http_probe_" + label + "_error_detail_class"] = error_detail_class
+              if label == "with_audience":
+                  local_callback = host in ("localhost", "127.0.0.1") and target is not None and target.path == "/callback"
+                  auth0_login = host is not None and (host == "auth0.com" or host.endswith(".auth0.com")) and target.path.startswith("/u/login")
+                  result["callback_registration"] = "PASS" if status in (302, 303) and local_callback else "HOLD"
+                  result["authorize_with_audience"] = "PASS" if status in (302, 303) and not error_code and (local_callback or auth0_login) else "HOLD"
+          try:
+              probe_authorize("with_audience", params)
+              probe_authorize("without_audience", {k:v for k,v in params.items() if k != "audience"})
+          except Exception as exc:
+              result["http_probe_error"] = type(exc).__name__
+          try:
+              result['stage'] = 'playwright_start'
+              with sync_playwright() as p:
+                  result['stage'] = 'browser_launch'
+                  proxy_value = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
+                  proxy = None
+                  if proxy_value:
+                      parsed_proxy = urlsplit(proxy_value if "://" in proxy_value else "http://" + proxy_value)
+                      if parsed_proxy.hostname:
+                          proxy = {"server": f"{parsed_proxy.scheme or 'http'}://{parsed_proxy.hostname}:{parsed_proxy.port or (443 if parsed_proxy.scheme == 'https' else 80)}"}
+                          if parsed_proxy.username: proxy["username"] = parsed_proxy.username
+                          if parsed_proxy.password: proxy["password"] = parsed_proxy.password
+                          bypass = os.environ.get("NO_PROXY") or os.environ.get("no_proxy")
+                          if bypass: proxy["bypass"] = bypass
+                  result["browser_proxy_configured"] = bool(proxy)
+                  launch_options = {"headless": True}
+                  if proxy: launch_options["proxy"] = proxy
+                  browser = p.chromium.launch(channel='chrome', **launch_options)
+                  result['stage'] = 'context_creation'
+                  context = browser.new_context()
+                  result['stage'] = 'page_creation'
+                  page = context.new_page()
+                  result['stage'] = 'local_browser_smoke'
+                  page.goto('data:text/html,<title>loto-lab</title>')
+                  if page.title() != 'loto-lab': raise RuntimeError('Local browser smoke failed')
+                  result['local_browser'] = 'PASS'
+                  result['stage'] = 'browser_metadata_navigation'
+                  metadata_response = page.goto(issuer + "/.well-known/openid-configuration", wait_until="domcontentloaded", timeout=20000)
+                  result["browser_metadata_status"] = metadata_response.status if metadata_response else None
+                  if metadata_response is None or metadata_response.status != 200:
+                      raise RuntimeError("Browser could not read public Auth0 metadata")
+                  # The cloud runner cannot reach the developer's loopback callback.
+                  # Load the same tenant's Universal Login with no API audience to
+                  # verify the interactive login surface without following to localhost.
+                  login_url = issuer + "/authorize?" + urlencode({k:v for k,v in params.items() if k != "audience"})
+                  result['stage'] = 'universal_login_navigation'
+                  response = page.goto(login_url, wait_until="domcontentloaded", timeout=30000)
+                  u = urlsplit(page.url)
+                  result["http_status"] = response.status if response else None
+                  result["destination"] = "expected_tenant" if u.scheme == "https" and u.netloc == "lotogames.us.auth0.com" else "other"
+                  result["route_class"] = "login" if u.path.startswith("/u/login") else "error" if "error" in u.path else "other"
+                  result["stage"] = "navigation"
+                  if response is None or response.status != 200 or u.scheme != "https" or not (u.hostname == "lotogames.us.auth0.com" or (u.hostname or "").endswith(".auth0.com")) or not u.path.startswith("/u/login"):
+                      raise RuntimeError("Universal Login not verified")
+                  result["stage"] = "form"
+                  page.locator('input[type="password"], input[autocomplete="username"], input[name="username"], input[type="email"]').first.wait_for(state="visible", timeout=15000)
+                  result["universal_login"] = "PASS"
+                  browser.close()
+          except Exception as exc:
+              result['failure_type'] = type(exc).__name__
+              # Allowlisted error categories only; never persist raw exception text.
+              msg = str(exc)
+              known = ('ERR_NAME_NOT_RESOLVED', 'ERR_CONNECTION_REFUSED', 'ERR_CONNECTION_RESET', 'ERR_CONNECTION_CLOSED', 'ERR_TIMED_OUT', 'ERR_CERT_AUTHORITY_INVALID', 'ERR_CERT_DATE_INVALID', 'ERR_SSL_PROTOCOL_ERROR', 'ERR_ABORTED', 'ERR_HTTP2_PROTOCOL_ERROR', 'ERR_PROXY_CONNECTION_FAILED', 'ERR_TUNNEL_CONNECTION_FAILED', 'ERR_BLOCKED_BY_CLIENT', 'ERR_BLOCKED_BY_RESPONSE', 'ERR_FAILED')
+              result['network_error'] = next((code for code in known if code in msg), 'UNCLASSIFIED')
+          finally:
+              with open("evidence/browser.json", "w") as f:
+                  json.dump(result, f, indent=2)
+              print(json.dumps(result, sort_keys=True))
+          if result["universal_login"] != "PASS" or result.get("callback_registration") != "PASS":
+              raise SystemExit("HOLD Auth0 Universal Login or callback registration not verified")
+          PY
+      - name: Seal sanitized evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          printf 'source_sha=%s\nrun_id=%s\n' "$(git rev-parse HEAD)" "$GITHUB_RUN_ID" > evidence/run.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auth0-cloud-public-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error

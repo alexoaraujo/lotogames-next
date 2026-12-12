@@ -1,0 +1,51 @@
+name: Auth0 Development protected public metadata verification
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: Exact reviewed Development commit SHA
+        required: true
+        type: string
+      confirmation:
+        description: Type verify-auth0-development-public-metadata
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: lotogames-auth0-development-metadata
+  cancel-in-progress: false
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Validate exact Development admission without secrets
+        env:
+          ADMISSION_ALLOWED: ${{ github.event_name == 'workflow_dispatch' && github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.ref == 'refs/heads/development' && github.sha == inputs.approved_sha && inputs.confirmation == 'verify-auth0-development-public-metadata' && vars.LOTO_AUTH0_DEVELOPMENT_HOMOLOGATION_ENABLED == 'true' }}
+        run: test "$ADMISSION_ALLOWED" = true
+  verify_auth0:
+    needs: admission
+    environment: Development
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify confidential binding exists (no network or checkout)
+        shell: bash
+        env:
+          LOTO_OIDC_CLIENT_SECRET: ${{ secrets.LOTO_OIDC_CLIENT_SECRET }}
+        run: |
+          set +x
+          test -n "$LOTO_OIDC_CLIENT_SECRET"
+          echo PASS_CLIENT_SECRET_PRESENT_ONLY
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false, ref: '${{ github.sha }}'}
+      - name: Verify public metadata and signing keys
+        env:
+          LOTO_AUTH0_CONFIRM: ${{ inputs.confirmation }}
+          LOTO_OIDC_AUTHORITY: ${{ vars.LOTO_OIDC_AUTHORITY }}
+          LOTO_OIDC_ISSUER: ${{ vars.LOTO_OIDC_ISSUER }}
+          LOTO_OIDC_AUDIENCE: ${{ vars.LOTO_OIDC_AUDIENCE }}
+          LOTO_OIDC_CLIENT_ID: ${{ vars.LOTO_OIDC_CLIENT_ID }}
+        run: python3 tools/auth0_live_metadata.py

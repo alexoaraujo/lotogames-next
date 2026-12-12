@@ -1,0 +1,2 @@
+# Etapa 15 — Web OIDC negative acceptance
+CI executes tools/oidc_web_negative.py after the existing disposable Bearer acceptance. The script runs a local HTTPS API using a fresh ephemeral certificate, a synthetic client ID/secret, explicit synthetic subjects, and no database credentials. It checks four startup failures and thirteen HTTP boundaries. It does not request authorization from Auth0, perform token exchange, create a valid web cookie, validate authenticated CSRF, prove logout after a genuine login or certify password reset. Those remain separate gates.

@@ -91,6 +91,15 @@ jobs:
         env:
           LOTO_OIDC_CI_CONFIRM: disposable-synthetic-only
         run: python tools/oidc_disposable.py --run-api
+      - name: Web OIDC negative HTTP checks (no provider credentials)
+        env:
+          LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
+        run: python tools/oidc_web_negative.py
+      - name: Authenticated web session and logout (isolated test host)
+        env:
+          LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
+        run: |
+          dotnet run --project tests/WebSessionHarness/WebSessionHarness.csproj
       - uses: actions/setup-node@v4
         with: {node-version: '22'}
       - name: Use committed npm lockfile
@@ -100,10 +109,17 @@ jobs:
           npm audit --audit-level=high
           npm run build
         working-directory: apps/web
+      - name: Built React same-origin HTTP smoke
+        env:
+          LOTO_WEB_CI_CONFIRM: disposable-synthetic-only
+          LOTO_WEB_CI_DIST: built-react
+        run: python tools/oidc_web_negative.py
+      - name: PWA manifest and network-only worker contracts
+        run: node --test tests/test_pwa.cjs
       - name: Pure TypeScript contracts
         run: |
-          ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts apps/web/src/reports.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
-          LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs tests/test_reports.cjs
+          ./apps/web/node_modules/.bin/tsc apps/web/src/contracts.ts apps/web/src/reports.ts apps/web/src/webSession.ts --target ES2022 --module commonjs --strict --outDir /tmp/loto-ts
+          LOTO_TS_OUTPUT=/tmp/loto-ts node --test tests/test_ts_contracts.cjs tests/test_reports.cjs tests/test_web_session.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
