@@ -49,10 +49,19 @@ jobs:
           params = dict(client_id=os.environ["PUBLIC_CLIENT_ID"], redirect_uri="https://localhost:7043/callback", response_type="code", scope="openid profile email", audience="https://api.lotogames.dev", state=secrets.token_urlsafe(32), nonce=secrets.token_urlsafe(32), code_challenge=challenge, code_challenge_method="S256")
           result = {"universal_login": "HOLD", "real_login": "HOLD", "callback": "HOLD", "logout": "HOLD", "recovery": "HOLD"}
           try:
+              result['stage'] = 'playwright_start'
               with sync_playwright() as p:
+                  result['stage'] = 'browser_launch'
                   browser = p.chromium.launch(headless=True)
+                  result['stage'] = 'context_creation'
                   context = browser.new_context()
+                  result['stage'] = 'page_creation'
                   page = context.new_page()
+                  result['stage'] = 'local_browser_smoke'
+                  page.goto('data:text/html,<title>loto-lab</title>')
+                  if page.title() != 'loto-lab': raise RuntimeError('Local browser smoke failed')
+                  result['local_browser'] = 'PASS'
+                  result['stage'] = 'provider_navigation'
                   response = page.goto(issuer + "/authorize?" + urlencode(params), wait_until="domcontentloaded", timeout=30000)
                   u = urlsplit(page.url)
                   result["http_status"] = response.status if response else None
@@ -67,6 +76,10 @@ jobs:
                   browser.close()
           except Exception as exc:
               result['failure_type'] = type(exc).__name__
+              # Allowlisted error categories only; never persist raw exception text.
+              msg = str(exc)
+              known = ('ERR_NAME_NOT_RESOLVED', 'ERR_CONNECTION_REFUSED', 'ERR_CONNECTION_RESET', 'ERR_CONNECTION_CLOSED', 'ERR_TIMED_OUT', 'ERR_CERT_AUTHORITY_INVALID', 'ERR_CERT_DATE_INVALID', 'ERR_SSL_PROTOCOL_ERROR', 'ERR_ABORTED', 'ERR_HTTP2_PROTOCOL_ERROR', 'ERR_PROXY_CONNECTION_FAILED', 'ERR_TUNNEL_CONNECTION_FAILED', 'ERR_BLOCKED_BY_CLIENT', 'ERR_BLOCKED_BY_RESPONSE', 'ERR_FAILED')
+              result['network_error'] = next((code for code in known if code in msg), 'UNCLASSIFIED')
           finally:
               with open("evidence/browser.json", "w") as f:
                   json.dump(result, f, indent=2)
