@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: loto-auth0-cloud-lab-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   browser:
     if: github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
@@ -36,7 +36,7 @@ jobs:
       - name: Install browser in temporary VM
         run: |
           python -m pip install playwright==1.52.0
-          python -m playwright install --with-deps chromium
+          google-chrome --version
       - name: Open real Universal Login without submitting credentials
         env:
           PUBLIC_CLIENT_ID: 4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm
@@ -106,7 +106,7 @@ jobs:
                   result["browser_proxy_configured"] = bool(proxy)
                   launch_options = {"headless": True}
                   if proxy: launch_options["proxy"] = proxy
-                  browser = p.chromium.launch(**launch_options)
+                  browser = p.chromium.launch(channel='chrome', **launch_options)
                   result['stage'] = 'context_creation'
                   context = browser.new_context()
                   result['stage'] = 'page_creation'
