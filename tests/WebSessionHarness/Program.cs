@@ -21,7 +21,8 @@ foreach (var pair in new Dictionary<string,string> {
     ["LOTO_OIDC_WEB_ENABLED"]="true", ["LOTO_OIDC_AUTHORITY"]="https://lotogames.us.auth0.com",
     ["LOTO_OIDC_ISSUER"]="https://lotogames.us.auth0.com/", ["LOTO_OIDC_AUDIENCE"]="https://api.lotogames.dev",
     ["LOTO_OIDC_CLIENT_ID"]="synthetic-test-client", ["LOTO_OIDC_CLIENT_SECRET"]=Convert.ToHexString(RandomNumberGenerator.GetBytes(32)),
-    ["LOTO_OIDC_ADMIN_SUB"]="synthetic-admin", ["LOTO_OIDC_AUDITOR_SUB"]="synthetic-auditor"
+    ["LOTO_OIDC_ADMIN_SUB"]="synthetic-admin", ["LOTO_OIDC_AUDITOR_SUB"]="synthetic-auditor",
+    ["LOTO_E2E_DIAGNOSTICS_ENABLED"]="true"
 }) Environment.SetEnvironmentVariable(pair.Key,pair.Value);
 
 using var rsa = RSA.Create(2048);
@@ -98,6 +99,13 @@ try
         Check(api.StatusCode==HttpStatusCode.Unauthorized,role+" valid cookie cannot authorize Bearer API");
         using var catalog=await Send("/auth/catalog",cookie:cookies);
         Check(catalog.StatusCode==HttpStatusCode.OK,role+" cookie catalog status "+(int)catalog.StatusCode);
+        using var roleAllowed=await Send("/auth/e2e/role/"+role,cookie:cookies);
+        Check(roleAllowed.StatusCode==HttpStatusCode.NoContent,role+" explicit role policy");
+        var oppositeRole=role=="admin"?"auditor":"admin";
+        using var roleDenied=await Send("/auth/e2e/role/"+oppositeRole,cookie:cookies);
+        Check(roleDenied.StatusCode==HttpStatusCode.Forbidden,role+" opposite role denied");
+        using var readerAllowed=await Send("/auth/e2e/role/reader",cookie:cookies);
+        Check(readerAllowed.StatusCode==HttpStatusCode.NoContent,role+" reader policy");
         var catalogBody=await catalog.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>();
         Check(catalogBody.ValueKind==System.Text.Json.JsonValueKind.Array && catalogBody.GetArrayLength()==2 && catalogBody.EnumerateArray().All(g=>g.GetProperty("mode").GetString()=="synthetic"),role+" synthetic catalog contract");
         using var cross=await Send("/auth/logout",HttpMethod.Post,cookies,"https://invalid.example",token);
