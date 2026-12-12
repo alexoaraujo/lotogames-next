@@ -65,6 +65,13 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn('safe_scheme = target.scheme or "missing"', script)
         self.assertNotIn('target.geturl()', script)
 
+    def test_public_login_probe_records_only_form_origin_class(self):
+        workflow = (ROOT / ".github/workflows/auth0-cloud-lab.yml").read_text()
+        self.assertIn('result["form_action_host_class"]', workflow)
+        self.assertIn('result["form_action_scheme"]', workflow)
+        self.assertIn('result["form_action_port_class"]', workflow)
+        self.assertNotIn('result["form_action_url"]', workflow)
+
     def test_recovery_requires_explicit_mailbox_approval(self):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
