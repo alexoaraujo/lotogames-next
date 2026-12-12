@@ -239,7 +239,7 @@ def request_password_recovery(browser, username):
         email.fill(username)
         submit_auth0_form(page)
         confirmation = re.compile(
-            r"check your email|we (?:have )?sent|email.{0,30}sent|receive an email|"
+            r"check your email|we(?:'|’)ve sent|we (?:have )?sent|sent.{0,30}email|email.{0,30}sent|receive an email|"
             r"check.{0,20}inbox|password reset|verifique.{0,30}e-?mail|enviamos.{0,30}e-?mail",
             re.I,
         )
