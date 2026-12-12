@@ -63,12 +63,16 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn('"UNEXPECTED_AUTH0_FORM_DESTINATION:"', script)
         self.assertIn('safe_host = target.hostname or "missing"', script)
         self.assertIn('safe_scheme = target.scheme or "missing"', script)
+        self.assertIn("el.form.getAttribute('action')", script)
+        self.assertNotIn("el.form.action", script)
         self.assertNotIn('target.geturl()', script)
 
     def test_public_login_probe_records_only_form_origin_class(self):
         workflow = (ROOT / ".github/workflows/auth0-cloud-lab.yml").read_text()
         self.assertIn('result["form_action_host_class"]', workflow)
         self.assertIn('result["form_action_scheme"]', workflow)
+        self.assertIn("el.form.getAttribute('action')", workflow)
+        self.assertIn("urljoin(page.url, form_action or page.url)", workflow)
         self.assertIn('result["form_action_port_class"]', workflow)
         self.assertNotIn('result["form_action_url"]', workflow)
 
