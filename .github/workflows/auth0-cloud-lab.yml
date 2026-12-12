@@ -1,0 +1,83 @@
+name: Auth0 cloud browser laboratory (no secrets)
+on:
+  pull_request:
+    branches: [development]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: loto-auth0-cloud-lab-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  browser:
+    if: github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Public discovery and JWKS (no credentials)
+        env:
+          LOTO_AUTH0_CONFIRM: verify-auth0-development-public-metadata
+          LOTO_OIDC_AUTHORITY: https://lotogames.us.auth0.com
+          LOTO_OIDC_ISSUER: https://lotogames.us.auth0.com/
+          LOTO_OIDC_AUDIENCE: https://api.lotogames.dev
+          LOTO_OIDC_CLIENT_ID: 4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python tools/auth0_live_metadata.py | tee evidence/metadata.txt
+      - name: Install browser in temporary VM
+        run: |
+          python -m pip install playwright==1.52.0
+          python -m playwright install --with-deps chromium
+      - name: Open real Universal Login without submitting credentials
+        env:
+          PUBLIC_CLIENT_ID: 4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm
+        run: |
+          python - <<'PY'
+          import base64, hashlib, json, os, secrets
+          from urllib.parse import urlencode, urlsplit
+          from playwright.sync_api import sync_playwright
+          issuer = "https://lotogames.us.auth0.com"
+          verifier = secrets.token_urlsafe(48)
+          challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+          params = dict(client_id=os.environ["PUBLIC_CLIENT_ID"], redirect_uri="https://localhost:7043/callback", response_type="code", scope="openid profile email", audience="https://api.lotogames.dev", state=secrets.token_urlsafe(32), nonce=secrets.token_urlsafe(32), code_challenge=challenge, code_challenge_method="S256")
+          result = {"universal_login": "HOLD", "real_login": "HOLD", "callback": "HOLD", "logout": "HOLD", "recovery": "HOLD"}
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  context = browser.new_context()
+                  page = context.new_page()
+                  response = page.goto(issuer + "/authorize?" + urlencode(params), wait_until="domcontentloaded", timeout=30000)
+                  u = urlsplit(page.url)
+                  if response is None or response.status != 200 or u.scheme != "https" or u.netloc != "lotogames.us.auth0.com" or not u.path.startswith("/u/login"):
+                      raise RuntimeError("Universal Login not verified")
+                  page.locator('input[type="password"]').first.wait_for(state="visible", timeout=15000)
+                  result["universal_login"] = "PASS"
+                  browser.close()
+          except Exception:
+              pass
+          finally:
+              with open("evidence/browser.json", "w") as f:
+                  json.dump(result, f, indent=2)
+          if result["universal_login"] != "PASS":
+              raise SystemExit("HOLD Universal Login not observed")
+          PY
+      - name: Seal sanitized evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          printf 'source_sha=%s\nrun_id=%s\n' "$(git rev-parse HEAD)" "$GITHUB_RUN_ID" > evidence/run.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auth0-cloud-public-evidence
+          path: evidence/
+          retention-days: 7
+          if-no-files-found: error
