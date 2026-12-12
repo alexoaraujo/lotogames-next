@@ -410,11 +410,22 @@ def main():
                         result["password_recovery_request"] = "HOLD_MAILBOX_CONTROL_NOT_APPROVED"
                 finally:
                     browser.close()
-        if result["password_recovery_request"] == "PASS_RESET_REQUEST_ACCEPTED":
-            result["status"] = "PASS_BROWSER_FLOW_ONLY"
+        core_roles_pass = all(
+            isinstance(result.get(role), dict)
+            and all(value == "PASS" for value in result[role].values())
+            for role in ("auditor", "administrator")
+        )
+        if core_roles_pass:
+            if result["password_recovery_request"] == "PASS_RESET_REQUEST_ACCEPTED":
+                result["status"] = "PASS_CORE_E2E_RECOVERY_REQUEST_ACCEPTED"
+            else:
+                # Recovery is an independent, consent-gated operation. Do not
+                # fail successful login/session/logout evidence because no mailbox
+                # approval was supplied; keep recovery explicitly HOLD.
+                result["status"] = "PASS_CORE_E2E_RECOVERY_HOLD"
             exit_code = 0
         else:
-            result["status"] = "HOLD_RECOVERY_REQUEST"
+            result["status"] = "HOLD_AUTHENTICATION_OR_RECOVERY"
     except E2EFailure as exc:
         result["failure_code"] = str(exc)
     except Exception as exc:
