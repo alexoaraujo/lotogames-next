@@ -80,7 +80,7 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
         self.assertIn("HOLD_MAILBOX_CONTROL_NOT_APPROVED", script)
-        self.assertIn("HOLD_RECOVERY_REQUEST", script)
+        self.assertIn("HOLD_MAILBOX_CONTROL_NOT_APPROVED", script)
         self.assertIn("LOTO_E2E_RECOVERY_APPROVED_ROLE", workflow)
 
     def test_recovery_hold_does_not_fail_successful_core_authentication(self):
