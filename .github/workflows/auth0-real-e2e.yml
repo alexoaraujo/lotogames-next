@@ -2,6 +2,11 @@ name: LotoGames Auth0 real browser E2E (Development only)
 on:
   push:
     branches: [development]
+    paths:
+      - '.github/workflows/auth0-real-e2e.yml'
+      - 'src/LotoGames.Api/Modules/Security/Auth0WebLab.cs'
+      - 'tools/auth0_real_e2e.py'
+      - 'tests/WebSessionHarness/Program.cs'
 permissions:
   contents: read
 concurrency:
