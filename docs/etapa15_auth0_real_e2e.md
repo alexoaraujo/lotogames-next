@@ -6,7 +6,7 @@ The real-provider test runs only after a commit reaches the protected `developme
 
 The runner is an ephemeral `ubuntu-24.04` VM. It builds .NET 10 and React, creates a one-day self-signed certificate for loopback HTTPS, starts the API at `https://localhost:7043`, and launches Chromium. The API is forced into fixture mode: `LOTO_LAB_DB` and `LOTO_LAB_DB_EXPECTED_HOST` are removed. No Neon database, persistent data, deployment or Production environment is used.
 
-The browser test does not save screenshots, traces, cookies, tokens, callback query strings, credentials or application logs. Only sanitized pass/fail results and SHA256 checksums are uploaded for seven days.
+The ephemeral localhost certificate is trusted using NSS and NODE_EXTRA_CA_CERTS; external Auth0 TLS verification remains enabled. The browser checks the exact tenant origin and form destination before filling credentials. The browser test does not save screenshots, traces, cookies, tokens, callback query strings, credentials or application logs. Only sanitized pass/fail results and SHA256 checksums are uploaded for seven days.
 
 ## Development environment bindings
 
@@ -50,6 +50,8 @@ The role probes under `/auth/e2e/role/*` are registered only when `LOTO_E2E_DIAG
 
 ## Password recovery boundary
 
+Only after confirming control of the corresponding mailbox, set the optional Development variable `LOTO_E2E_RECOVERY_APPROVED_ROLE` to `admin` or `auditor`. An absent or invalid value leaves the recovery gate HOLD while allowing the two login/session/logout tests to execute. Never send recovery requests to a placeholder address or an unowned mailbox. A successful request alone does not certify email delivery or password reset.
+
 The browser opens `/auth/recover`, follows Auth0's native forgot-password flow and checks that Auth0 displays its reset-request confirmation. This proves the request was accepted by the hosted flow. The runner cannot prove inbox delivery or click a mailbox reset link; those remain a manual confirmation, and the password is not changed by the test.
 
 ## Execution gate
@@ -58,7 +60,8 @@ The workflow is manual-only (`workflow_dispatch`) and the job condition requires
 1. Confirm the Development environment still permits only the intended `development` branch and retains its required protection.
 2. After the PR is merged, read the exact resulting `development` SHA and set `LOTO_AUTH0_E2E_APPROVED_SHA` to that SHA.
 3. Ensure the variables and secrets above are present in the Development environment.
-4. From Actions, select **LotoGames Auth0 real browser E2E (Development only)**, choose branch `development`, and run the workflow.
-5. Approve the protected GitHub Actions environment deployment when prompted.
+4. Ensure the workflow filename is registered on the default branch through the separate reviewed registration PR #7 (it must not access any secrets there).
+5. From Actions, select **LotoGames Auth0 real browser E2E (Development only)**, choose branch `development`, and run the workflow.
+6. Approve the protected GitHub Actions environment deployment when prompted.
 
 If any binding is missing or the SHA differs, the workflow fails closed before checkout/build/login. No environment protection is weakened by this workflow.
