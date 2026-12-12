@@ -1,3 +1,4 @@
+import ast
 import unittest
 from pathlib import Path
 
@@ -5,6 +6,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Auth0RealE2EContractTests(unittest.TestCase):
+    def test_real_e2e_python_script_parses(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        ast.parse(script)
+
     def test_live_workflow_is_development_push_only(self):
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
         self.assertIn("branches: [development]", workflow)
