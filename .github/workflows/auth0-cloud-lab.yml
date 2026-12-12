@@ -43,7 +43,7 @@ jobs:
         run: |
           python - <<'PY'
           import base64, hashlib, json, os, secrets, urllib.error, urllib.request
-          from urllib.parse import urlencode, urlsplit, parse_qs
+          from urllib.parse import urlencode, urlsplit, parse_qs, urljoin
           from playwright.sync_api import sync_playwright
           issuer = "https://lotogames.us.auth0.com"
           verifier = secrets.token_urlsafe(48)
@@ -163,8 +163,9 @@ jobs:
                   login_input = page.locator('input[type="password"], input[autocomplete="username"], input[name="username"], input[type="email"]').first
                   login_input.wait_for(state="visible", timeout=15000)
                   # Record only the form action origin class; never persist its path or query.
-                  form_action = login_input.evaluate("(el) => el.form ? el.form.action : null")
-                  form_target = urlsplit(form_action) if form_action else None
+                  form_action = login_input.evaluate("(el) => el.form ? el.form.getAttribute('action') : null")
+                  # Empty action submits to the current document URL.
+                  form_target = urlsplit(urljoin(page.url, form_action or page.url))
                   form_host = form_target.hostname if form_target else None
                   result["form_action_scheme"] = form_target.scheme if form_target else "missing"
                   result["form_action_host_class"] = (
