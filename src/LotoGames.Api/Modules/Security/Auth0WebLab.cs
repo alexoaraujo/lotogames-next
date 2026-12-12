@@ -16,7 +16,6 @@ public static class Auth0WebLab
     const string Cookie = "LotoWebCookie", Oidc = "LotoWebOidc";
     const string Origin = "https://localhost:7043";
     const string Authority = "https://lotogames.us.auth0.com";
-    const string Audience = "https://api.lotogames.dev";
 
     public static bool Configure(IServiceCollection services, bool externalOidc)
     {
@@ -26,8 +25,7 @@ public static class Auth0WebLab
             ? value : throw new InvalidOperationException($"Missing {key}");
         if (enabled != "true" || !externalOidc ||
             Required("LOTO_OIDC_AUTHORITY") != Authority ||
-            Required("LOTO_OIDC_ISSUER") != Authority + "/" ||
-            Required("LOTO_OIDC_AUDIENCE") != Audience)
+            Required("LOTO_OIDC_ISSUER") != Authority + "/")
             throw new InvalidOperationException("Invalid web OIDC laboratory configuration");
         var client = Required("LOTO_OIDC_CLIENT_ID");
         var secret = Required("LOTO_OIDC_CLIENT_SECRET");
@@ -74,7 +72,8 @@ public static class Auth0WebLab
                     ClockSkew = TimeSpan.FromSeconds(30)
                 };
                 o.Events.OnRedirectToIdentityProvider = c => {
-                    c.ProtocolMessage.SetParameter("audience", Audience);
+                    // This BFF uses the validated ID token only to establish its cookie session.
+                    // It does not call the resource server, so do not request an API audience here.
                     if (c.Properties.Items.TryGetValue("recover", out var recover) && recover == "true")
                         c.ProtocolMessage.Prompt = "login";
                     return Task.CompletedTask;
