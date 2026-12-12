@@ -15,9 +15,9 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn("branches: [development]", workflow)
         self.assertIn("environment: Development", workflow)
         self.assertIn("workflow_dispatch:", workflow)
-        self.assertIn("github.event_name == 'push'", workflow)
         self.assertIn("github.event_name == 'workflow_dispatch'", workflow)
         self.assertIn("github.ref == 'refs/heads/development'", workflow)
+        self.assertNotIn("  push:", workflow)
         self.assertNotIn("pull_request:", workflow)
 
     def test_exact_sha_and_auditor_subject_are_gated(self):
