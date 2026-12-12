@@ -92,6 +92,7 @@ jobs:
           LOTO_E2E_ADMIN_PASSWORD: ${{ secrets.LOTO_E2E_ADMIN_PASSWORD }}
           LOTO_E2E_AUDITOR_USERNAME: ${{ secrets.LOTO_E2E_AUDITOR_USERNAME }}
           LOTO_E2E_AUDITOR_PASSWORD: ${{ secrets.LOTO_E2E_AUDITOR_PASSWORD }}
+          LOTO_E2E_RECOVERY_APPROVED_ROLE: ${{ vars.LOTO_E2E_RECOVERY_APPROVED_ROLE }}
         run: python tools/auth0_real_e2e.py
       - name: Seal sanitized evidence
         if: always()
