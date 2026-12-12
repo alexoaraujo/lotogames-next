@@ -45,7 +45,7 @@ jobs:
           test "$AUDIENCE" = "https://api.lotogames.dev"
           test "$CLIENT_ID" = "4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm"
           test "$AUDITOR_SUB" = "auth0|6b1c4609c946aee606ca0633"
-          test -n "$ADMIN_SUB"
+          test "$ADMIN_SUB" = "auth0|6b1cb1801528dde4dc8bc38f"
           test "$ADMIN_SUB" != "$AUDITOR_SUB"
           test -n "$CLIENT_SECRET"
           test -n "$ADMIN_USERNAME"
