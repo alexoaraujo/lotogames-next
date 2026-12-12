@@ -1,0 +1,57 @@
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Auth0RealE2EContractTests(unittest.TestCase):
+    def test_live_workflow_is_development_push_only(self):
+        workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
+        self.assertIn("branches: [development]", workflow)
+        self.assertIn("environment: Development", workflow)
+        self.assertIn("github.event_name == 'push'", workflow)
+        self.assertNotIn("pull_request:", workflow)
+        self.assertNotIn("workflow_dispatch:", workflow)
+
+    def test_exact_sha_and_auditor_subject_are_gated(self):
+        workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
+        self.assertIn("LOTO_AUTH0_E2E_APPROVED_SHA", workflow)
+        self.assertIn('test "$APPROVED_SHA" = "$GITHUB_SHA"', workflow)
+        self.assertIn("auth0|6b1c4609c946aee606ca0633", workflow)
+        self.assertIn("LOTO_OIDC_AUDITOR_SUB", workflow)
+        self.assertIn("LOTO_OIDC_ADMIN_SUB", workflow)
+
+    def test_credentials_are_environment_secrets_not_literals(self):
+        workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
+        for name in (
+            "LOTO_OIDC_CLIENT_SECRET",
+            "LOTO_E2E_AUDITOR_USERNAME",
+            "LOTO_E2E_AUDITOR_PASSWORD",
+            "LOTO_E2E_ADMIN_USERNAME",
+            "LOTO_E2E_ADMIN_PASSWORD",
+        ):
+            self.assertIn("secrets." + name, workflow)
+
+    def test_real_e2e_uses_https_loopback_and_no_neon(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        self.assertIn('BASE = "https://localhost:7043"', script)
+        self.assertIn('app_env.pop("LOTO_LAB_DB", None)', script)
+        self.assertIn('app_env.pop("LOTO_LAB_DB_EXPECTED_HOST", None)', script)
+        self.assertIn('LOTO_E2E_DIAGNOSTICS_ENABLED', script)
+        self.assertIn('playwright.chromium.launch', script)
+
+    def test_recovery_evidence_does_not_claim_mailbox_or_reset_completion(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        self.assertIn('"email_delivery": "NOT_VERIFIED_BY_RUNNER"', script)
+        self.assertIn('"password_reset_completion": "NOT_PERFORMED"', script)
+
+    def test_role_probes_are_opt_in_and_cookie_scheme_specific(self):
+        source = (ROOT / "src/LotoGames.Api/Modules/Security/Auth0WebLab.cs").read_text()
+        self.assertIn('LOTO_E2E_DIAGNOSTICS_ENABLED', source)
+        self.assertIn('new AuthorizationPolicyBuilder(Cookie).RequireRole("admin")', source)
+        self.assertIn('new AuthorizationPolicyBuilder(Cookie).RequireRole("auditor")', source)
+        self.assertIn('"/auth/e2e/role/reader"', source)
+
+
+if __name__ == "__main__":
+    unittest.main()
