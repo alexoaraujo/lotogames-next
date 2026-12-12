@@ -85,7 +85,14 @@ def guard_input(page, element):
     target = urlsplit(urljoin(page.url, action))
     if (target.scheme != "https" or target.hostname != AUTH0_HOST
             or target.port not in (None, 443) or target.username or target.password):
-        raise E2EFailure("UNEXPECTED_AUTH0_FORM_DESTINATION")
+        # Record origin only: never expose query strings, state, credentials or full URLs.
+        safe_host = target.hostname or "missing"
+        safe_port = f":{target.port}" if target.port else ""
+        safe_scheme = target.scheme or "missing"
+        raise E2EFailure(
+            "UNEXPECTED_AUTH0_FORM_DESTINATION:"
+            + safe_scheme + "://" + safe_host + safe_port
+        )
 
 
 def submit_auth0_form(page):
