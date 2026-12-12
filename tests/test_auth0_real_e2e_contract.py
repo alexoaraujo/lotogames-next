@@ -83,6 +83,12 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn("HOLD_RECOVERY_REQUEST", script)
         self.assertIn("LOTO_E2E_RECOVERY_APPROVED_ROLE", workflow)
 
+    def test_recovery_hold_does_not_fail_successful_core_authentication(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        self.assertIn("core_roles_pass = all(", script)
+        self.assertIn('result["status"] = "PASS_CORE_E2E_RECOVERY_HOLD"', script)
+        self.assertIn('result["status"] = "HOLD_AUTHENTICATION_OR_RECOVERY"', script)
+
     def test_recovery_evidence_does_not_claim_mailbox_or_reset_completion(self):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         self.assertIn('"email_delivery": "NOT_VERIFIED_BY_RUNNER"', script)
