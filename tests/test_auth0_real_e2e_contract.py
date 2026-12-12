@@ -25,6 +25,7 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn("LOTO_AUTH0_E2E_APPROVED_SHA", workflow)
         self.assertIn('test "$APPROVED_SHA" = "$GITHUB_SHA"', workflow)
         self.assertIn("auth0|6b1c4609c946aee606ca0633", workflow)
+        self.assertIn("auth0|6b1cb1801528dde4dc8bc38f", workflow)
         self.assertIn("LOTO_OIDC_AUDITOR_SUB", workflow)
         self.assertIn("LOTO_OIDC_ADMIN_SUB", workflow)
 
