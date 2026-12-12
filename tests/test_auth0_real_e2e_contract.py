@@ -48,6 +48,23 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn('LOTO_E2E_DIAGNOSTICS_ENABLED', script)
         self.assertIn('playwright.chromium.launch', script)
 
+    def test_real_e2e_preserves_tls_and_credential_origin(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
+        self.assertNotIn("ignore_https_errors=True", script)
+        self.assertIn("guard_input(page, password_input)", script)
+        self.assertIn('target.hostname != AUTH0_HOST', script)
+        self.assertIn("NODE_EXTRA_CA_CERTS", script)
+        self.assertIn("libnss3-tools", workflow)
+        self.assertIn("COPIED_SESSION_COOKIE_NOT_REVOKED", script)
+
+    def test_recovery_requires_explicit_mailbox_approval(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
+        self.assertIn("HOLD_MAILBOX_CONTROL_NOT_APPROVED", script)
+        self.assertIn("HOLD_RECOVERY_REQUEST", script)
+        self.assertIn("LOTO_E2E_RECOVERY_APPROVED_ROLE", workflow)
+
     def test_recovery_evidence_does_not_claim_mailbox_or_reset_completion(self):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         self.assertIn('"email_delivery": "NOT_VERIFIED_BY_RUNNER"', script)
