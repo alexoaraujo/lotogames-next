@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Antiforgery;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -197,5 +198,17 @@ public static class Auth0WebLab
             return Results.Redirect(Authority + "/v2/logout?client_id=" + Uri.EscapeDataString(client)
                 + "&returnTo=" + Uri.EscapeDataString(Origin + "/"));
         });
+
+        // Read-only role probes are available only in the disposable hosted E2E job.
+        // They use the cookie scheme explicitly; the API remains Bearer-only.
+        if (string.Equals(Environment.GetEnvironmentVariable("LOTO_E2E_DIAGNOSTICS_ENABLED"), "true", StringComparison.Ordinal))
+        {
+            var adminPolicy = new AuthorizationPolicyBuilder(Cookie).RequireRole("admin").Build();
+            var auditorPolicy = new AuthorizationPolicyBuilder(Cookie).RequireRole("auditor").Build();
+            var readerPolicy = new AuthorizationPolicyBuilder(Cookie).RequireRole("admin", "auditor").Build();
+            app.MapGet("/auth/e2e/role/admin", () => Results.NoContent()).RequireAuthorization(adminPolicy);
+            app.MapGet("/auth/e2e/role/auditor", () => Results.NoContent()).RequireAuthorization(auditorPolicy);
+            app.MapGet("/auth/e2e/role/reader", () => Results.NoContent()).RequireAuthorization(readerPolicy);
+        }
     }
 }
