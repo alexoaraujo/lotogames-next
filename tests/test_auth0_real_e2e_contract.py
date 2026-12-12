@@ -58,6 +58,13 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn("libnss3-tools", workflow)
         self.assertIn("COPIED_SESSION_COOKIE_NOT_REVOKED", script)
 
+    def test_form_origin_failure_evidence_is_origin_only(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        self.assertIn('"UNEXPECTED_AUTH0_FORM_DESTINATION:"', script)
+        self.assertIn('safe_host = target.hostname or "missing"', script)
+        self.assertIn('safe_scheme = target.scheme or "missing"', script)
+        self.assertNotIn('target.geturl()', script)
+
     def test_recovery_requires_explicit_mailbox_approval(self):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
