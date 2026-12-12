@@ -79,13 +79,23 @@ def require_auth0_origin(page):
 
 def guard_input(page, element):
     require_auth0_origin(page)
-    action = element.evaluate("(el) => el.form ? el.form.action : null")
-    if not action:
-        raise E2EFailure("AUTH0_INPUT_FORM_MISSING")
-    target = urlsplit(urljoin(page.url, action))
+    # Read the HTML attribute, not HTMLFormElement.action: named form controls
+    # can shadow that DOM property (DOM clobbering). A missing/empty action
+    # follows browser semantics and submits to the current document URL.
+    action = element.evaluate("(el) => el.form ? el.form.getAttribute('action') : null")
+    if action is not None and not isinstance(action, str):
+        raise E2EFailure("AUTH0_FORM_ACTION_ATTRIBUTE_INVALID")
+    target = urlsplit(urljoin(page.url, action or page.url))
     if (target.scheme != "https" or target.hostname != AUTH0_HOST
             or target.port not in (None, 443) or target.username or target.password):
-        raise E2EFailure("UNEXPECTED_AUTH0_FORM_DESTINATION")
+        # Record origin only: never expose query strings, state, credentials or full URLs.
+        safe_host = target.hostname or "missing"
+        safe_port = f":{target.port}" if target.port else ""
+        safe_scheme = target.scheme or "missing"
+        raise E2EFailure(
+            "UNEXPECTED_AUTH0_FORM_DESTINATION:"
+            + safe_scheme + "://" + safe_host + safe_port
+        )
 
 
 def submit_auth0_form(page):
@@ -400,11 +410,22 @@ def main():
                         result["password_recovery_request"] = "HOLD_MAILBOX_CONTROL_NOT_APPROVED"
                 finally:
                     browser.close()
-        if result["password_recovery_request"] == "PASS_RESET_REQUEST_ACCEPTED":
-            result["status"] = "PASS_BROWSER_FLOW_ONLY"
+        core_roles_pass = all(
+            isinstance(result.get(role), dict)
+            and all(value == "PASS" for value in result[role].values())
+            for role in ("auditor", "administrator")
+        )
+        if core_roles_pass:
+            if result["password_recovery_request"] == "PASS_RESET_REQUEST_ACCEPTED":
+                result["status"] = "PASS_CORE_E2E_RECOVERY_REQUEST_ACCEPTED"
+            else:
+                # Recovery is an independent, consent-gated operation. Do not
+                # fail successful login/session/logout evidence because no mailbox
+                # approval was supplied; keep recovery explicitly HOLD.
+                result["status"] = "PASS_CORE_E2E_RECOVERY_HOLD"
             exit_code = 0
         else:
-            result["status"] = "HOLD_RECOVERY_REQUEST"
+            result["status"] = "HOLD_AUTHENTICATION_OR_RECOVERY"
     except E2EFailure as exc:
         result["failure_code"] = str(exc)
     except Exception as exc:

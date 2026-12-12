@@ -58,12 +58,36 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn("libnss3-tools", workflow)
         self.assertIn("COPIED_SESSION_COOKIE_NOT_REVOKED", script)
 
+    def test_form_origin_failure_evidence_is_origin_only(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        self.assertIn('"UNEXPECTED_AUTH0_FORM_DESTINATION:"', script)
+        self.assertIn('safe_host = target.hostname or "missing"', script)
+        self.assertIn('safe_scheme = target.scheme or "missing"', script)
+        self.assertIn("el.form.getAttribute('action')", script)
+        self.assertNotIn("el.form.action", script)
+        self.assertNotIn('target.geturl()', script)
+
+    def test_public_login_probe_records_only_form_origin_class(self):
+        workflow = (ROOT / ".github/workflows/auth0-cloud-lab.yml").read_text()
+        self.assertIn('result["form_action_host_class"]', workflow)
+        self.assertIn('result["form_action_scheme"]', workflow)
+        self.assertIn("el.form.getAttribute('action')", workflow)
+        self.assertIn("urljoin(page.url, form_action or page.url)", workflow)
+        self.assertIn('result["form_action_port_class"]', workflow)
+        self.assertNotIn('result["form_action_url"]', workflow)
+
     def test_recovery_requires_explicit_mailbox_approval(self):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
         self.assertIn("HOLD_MAILBOX_CONTROL_NOT_APPROVED", script)
-        self.assertIn("HOLD_RECOVERY_REQUEST", script)
+        self.assertIn("HOLD_MAILBOX_CONTROL_NOT_APPROVED", script)
         self.assertIn("LOTO_E2E_RECOVERY_APPROVED_ROLE", workflow)
+
+    def test_recovery_hold_does_not_fail_successful_core_authentication(self):
+        script = (ROOT / "tools/auth0_real_e2e.py").read_text()
+        self.assertIn("core_roles_pass = all(", script)
+        self.assertIn('result["status"] = "PASS_CORE_E2E_RECOVERY_HOLD"', script)
+        self.assertIn('result["status"] = "HOLD_AUTHENTICATION_OR_RECOVERY"', script)
 
     def test_recovery_evidence_does_not_claim_mailbox_or_reset_completion(self):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
