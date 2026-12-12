@@ -31,6 +31,7 @@ jobs:
           AUDITOR_USERNAME: ${{ secrets.LOTO_E2E_AUDITOR_USERNAME }}
           AUDITOR_PASSWORD: ${{ secrets.LOTO_E2E_AUDITOR_PASSWORD }}
         run: |
+          set -euo pipefail
           set +x
           test "$APPROVED_SHA" = "$GITHUB_SHA"
           test "$AUTHORITY" = "https://lotogames.us.auth0.com"
@@ -77,6 +78,7 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check playwright==1.52.0
           python -m playwright install --with-deps chromium
+          sudo apt-get install -y libnss3-tools
       - name: Run real Auth0 login, callback, role, logout and recovery E2E
         env:
           LOTO_OIDC_AUTHORITY: ${{ vars.LOTO_OIDC_AUTHORITY }}
@@ -90,7 +92,6 @@ jobs:
           LOTO_E2E_ADMIN_PASSWORD: ${{ secrets.LOTO_E2E_ADMIN_PASSWORD }}
           LOTO_E2E_AUDITOR_USERNAME: ${{ secrets.LOTO_E2E_AUDITOR_USERNAME }}
           LOTO_E2E_AUDITOR_PASSWORD: ${{ secrets.LOTO_E2E_AUDITOR_PASSWORD }}
-          GITHUB_SHA: ${{ github.sha }}
         run: python tools/auth0_real_e2e.py
       - name: Seal sanitized evidence
         if: always()
