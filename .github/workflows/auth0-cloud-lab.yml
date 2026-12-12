@@ -40,7 +40,7 @@ jobs:
           PUBLIC_CLIENT_ID: 4kmiZJKgkc694tDmdyAJxfxNPKSPhTDm
         run: |
           python - <<'PY'
-          import base64, hashlib, json, os, secrets
+          import base64, hashlib, json, os, secrets, urllib.error, urllib.request
           from urllib.parse import urlencode, urlsplit
           from playwright.sync_api import sync_playwright
           issuer = "https://lotogames.us.auth0.com"
@@ -48,11 +48,42 @@ jobs:
           challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
           params = dict(client_id=os.environ["PUBLIC_CLIENT_ID"], redirect_uri="https://localhost:7043/callback", response_type="code", scope="openid profile email", audience="https://api.lotogames.dev", state=secrets.token_urlsafe(32), nonce=secrets.token_urlsafe(32), code_challenge=challenge, code_challenge_method="S256")
           result = {"universal_login": "HOLD", "real_login": "HOLD", "callback": "HOLD", "logout": "HOLD", "recovery": "HOLD"}
+          # Independent HTTP probe: do not follow redirects or record OAuth query values.
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          probe_url = issuer + "/authorize?" + urlencode(params)
+          try:
+              req = urllib.request.Request(probe_url, headers={"User-Agent": "LotoGames-Auth0-Lab/1.0"})
+              try:
+                  probe = urllib.request.build_opener(NoRedirect()).open(req, timeout=20)
+              except urllib.error.HTTPError as exc:
+                  probe = exc
+              location = probe.headers.get("Location", "")
+              target = urlsplit(location) if location else None
+              result["http_probe_status"] = getattr(probe, "status", getattr(probe, "code", None))
+              result["http_probe_redirect_host"] = "tenant" if target and target.hostname == "lotogames.us.auth0.com" else ("other" if target else "none")
+              result["http_probe_redirect_path"] = "login" if target and target.path.startswith("/u/login") else ("other" if target else "none")
+          except Exception as exc:
+              result["http_probe_error"] = type(exc).__name__
           try:
               result['stage'] = 'playwright_start'
               with sync_playwright() as p:
                   result['stage'] = 'browser_launch'
-                  browser = p.chromium.launch(headless=True)
+                  proxy_value = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or os.environ.get("HTTP_PROXY") or os.environ.get("http_proxy")
+                  proxy = None
+                  if proxy_value:
+                      parsed_proxy = urlsplit(proxy_value if "://" in proxy_value else "http://" + proxy_value)
+                      if parsed_proxy.hostname:
+                          proxy = {"server": f"{parsed_proxy.scheme or 'http'}://{parsed_proxy.hostname}:{parsed_proxy.port or (443 if parsed_proxy.scheme == 'https' else 80)}"}
+                          if parsed_proxy.username: proxy["username"] = parsed_proxy.username
+                          if parsed_proxy.password: proxy["password"] = parsed_proxy.password
+                          bypass = os.environ.get("NO_PROXY") or os.environ.get("no_proxy")
+                          if bypass: proxy["bypass"] = bypass
+                  result["browser_proxy_configured"] = bool(proxy)
+                  launch_options = {"headless": True}
+                  if proxy: launch_options["proxy"] = proxy
+                  browser = p.chromium.launch(**launch_options)
                   result['stage'] = 'context_creation'
                   context = browser.new_context()
                   result['stage'] = 'page_creation'
@@ -61,8 +92,13 @@ jobs:
                   page.goto('data:text/html,<title>loto-lab</title>')
                   if page.title() != 'loto-lab': raise RuntimeError('Local browser smoke failed')
                   result['local_browser'] = 'PASS'
-                  result['stage'] = 'provider_navigation'
-                  response = page.goto(issuer + "/authorize?" + urlencode(params), wait_until="domcontentloaded", timeout=30000)
+                  result['stage'] = 'browser_metadata_navigation'
+                  metadata_response = page.goto(issuer + "/.well-known/openid-configuration", wait_until="domcontentloaded", timeout=20000)
+                  result["browser_metadata_status"] = metadata_response.status if metadata_response else None
+                  if metadata_response is None or metadata_response.status != 200:
+                      raise RuntimeError("Browser could not read public Auth0 metadata")
+                  result['stage'] = 'provider_authorize_navigation'
+                  response = page.goto(probe_url, wait_until="domcontentloaded", timeout=30000)
                   u = urlsplit(page.url)
                   result["http_status"] = response.status if response else None
                   result["destination"] = "expected_tenant" if u.scheme == "https" and u.netloc == "lotogames.us.auth0.com" else "other"
