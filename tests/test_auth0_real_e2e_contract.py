@@ -10,13 +10,15 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         script = (ROOT / "tools/auth0_real_e2e.py").read_text()
         ast.parse(script)
 
-    def test_live_workflow_is_development_push_only(self):
+    def test_live_workflow_is_development_only_and_never_runs_on_pull_requests(self):
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
         self.assertIn("branches: [development]", workflow)
         self.assertIn("environment: Development", workflow)
+        self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("github.event_name == 'push'", workflow)
+        self.assertIn("github.event_name == 'workflow_dispatch'", workflow)
+        self.assertIn("github.ref == 'refs/heads/development'", workflow)
         self.assertNotIn("pull_request:", workflow)
-        self.assertNotIn("workflow_dispatch:", workflow)
 
     def test_exact_sha_and_auditor_subject_are_gated(self):
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
