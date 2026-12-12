@@ -12,7 +12,7 @@ class Auth0RealE2EContractTests(unittest.TestCase):
 
     def test_live_workflow_is_development_only_and_never_runs_on_pull_requests(self):
         workflow = (ROOT / ".github/workflows/auth0-real-e2e.yml").read_text()
-        self.assertIn("branches: [development]", workflow)
+        self.assertIn("on:\n  workflow_dispatch:\n", workflow)
         self.assertIn("environment: Development", workflow)
         self.assertIn("workflow_dispatch:", workflow)
         self.assertIn("github.event_name == 'workflow_dispatch'", workflow)
