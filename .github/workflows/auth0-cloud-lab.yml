@@ -55,17 +55,38 @@ jobs:
               def redirect_request(self, req, fp, code, msg, headers, newurl):
                   return None
           probe_url = issuer + "/authorize?" + urlencode(params)
-          try:
-              req = urllib.request.Request(probe_url, headers={"User-Agent": "LotoGames-Auth0-Lab/1.0"})
+          def classify_response(status, headers, body):
+              lowered = body[:32768].decode("utf-8", "ignore").lower()
+              if "unauthorized_client" in lowered: return "unauthorized_client"
+              if "invalid_redirect_uri" in lowered or "callback url" in lowered: return "redirect_uri_rejected"
+              if "invalid_request" in lowered: return "invalid_request"
+              if "too_many_attempts" in lowered or "rate limit" in lowered: return "rate_limited"
+              if "access_denied" in lowered: return "access_denied"
+              if "cf-ray" in {k.lower() for k in headers.keys()}: return "edge_forbidden"
+              if status == 403: return "provider_forbidden"
+              if status >= 400: return "provider_http_error"
+              return "no_provider_error"
+          def probe_authorize(label, test_params):
+              url = issuer + "/authorize?" + urlencode(test_params)
+              req = urllib.request.Request(url, headers={"User-Agent": "LotoGames-Auth0-Lab/1.0"})
               try:
-                  probe = urllib.request.build_opener(NoRedirect()).open(req, timeout=20)
+                  response = urllib.request.build_opener(NoRedirect()).open(req, timeout=20)
               except urllib.error.HTTPError as exc:
-                  probe = exc
-              location = probe.headers.get("Location", "")
+                  response = exc
+              body = response.read(32768)
+              status = getattr(response, "status", getattr(response, "code", None))
+              headers = response.headers
+              location = headers.get("Location", "")
               target = urlsplit(location) if location else None
-              result["http_probe_status"] = getattr(probe, "status", getattr(probe, "code", None))
-              result["http_probe_redirect_host"] = "tenant" if target and target.hostname == "lotogames.us.auth0.com" else ("other" if target else "none")
-              result["http_probe_redirect_path"] = "login" if target and target.path.startswith("/u/login") else ("other" if target else "none")
+              result["http_probe_" + label + "_status"] = status
+              result["http_probe_" + label + "_class"] = classify_response(status or 0, headers, body)
+              result["http_probe_" + label + "_auth0_request_id_present"] = bool(headers.get("x-auth0-requestid"))
+              result["http_probe_" + label + "_edge_trace_present"] = bool(headers.get("cf-ray"))
+              result["http_probe_" + label + "_redirect_host"] = "tenant" if target and target.hostname == "lotogames.us.auth0.com" else ("other" if target else "none")
+              result["http_probe_" + label + "_redirect_path"] = "login" if target and target.path.startswith("/u/login") else ("other" if target else "none")
+          try:
+              probe_authorize("with_audience", params)
+              probe_authorize("without_audience", {k:v for k,v in params.items() if k != "audience"})
           except Exception as exc:
               result["http_probe_error"] = type(exc).__name__
           try:
