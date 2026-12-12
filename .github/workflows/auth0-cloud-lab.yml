@@ -85,7 +85,10 @@ jobs:
               error_code = query.get("error", [""])[0]
               error_description = query.get("error_description", [""])[0].lower()
               safe_errors = {"invalid_request", "unauthorized_client", "access_denied", "login_required", "interaction_required", "consent_required", "invalid_scope", "server_error", "temporarily_unavailable", "invalid_grant"}
-              if "audience" in error_description or "resource server" in error_description: error_detail_class = "audience"
+              if "service not found" in error_description: error_detail_class = "api_identifier_not_found"
+              elif "unknown or invalid audience" in error_description or "invalid audience" in error_description: error_detail_class = "unknown_audience"
+              elif "not authorized" in error_description and ("audience" in error_description or "resource server" in error_description): error_detail_class = "client_not_authorized_for_api"
+              elif "audience" in error_description or "resource server" in error_description: error_detail_class = "audience_other"
               elif "callback" in error_description or "redirect uri" in error_description: error_detail_class = "callback"
               elif "scope" in error_description: error_detail_class = "scope"
               elif "response type" in error_description or "response_type" in error_description: error_detail_class = "response_type"
