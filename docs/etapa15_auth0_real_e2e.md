@@ -16,12 +16,14 @@ Existing variables/secrets are reused:
 
 Add these variables to the `Development` environment:
 - `LOTO_OIDC_AUDITOR_SUB` = `auth0|6b1c4609c946aee606ca0633` (the supplied `teste@teste.com` account).
-- `LOTO_OIDC_ADMIN_SUB` = the distinct Auth0 `sub` of a dedicated administrator test account.
+- `LOTO_OIDC_ADMIN_SUB` = `auth0|6b1cb1801528dde4dc8bc38f` (the supplied `alexoaraujo@gmail.com` account).
 - `LOTO_AUTH0_E2E_APPROVED_SHA` = exact SHA of the commit on `development` that is explicitly approved for this real E2E run. Set this after the PR merge, not to the feature-branch SHA.
 
 Add these secrets to the `Development` environment:
 - `LOTO_E2E_AUDITOR_USERNAME` and `LOTO_E2E_AUDITOR_PASSWORD` for `teste@teste.com`.
 - `LOTO_E2E_ADMIN_USERNAME` and `LOTO_E2E_ADMIN_PASSWORD` for the separate administrator test account.
+
+The supplied administrator profile currently reports `email_verified=false`. Confirm that the mailbox is controlled and complete Auth0 email verification before treating password-recovery email delivery as validated. The browser runner can confirm only that Auth0 accepted the reset request; it cannot prove inbox delivery.
 
 Do not paste passwords into chat, source files, PR comments or command-line arguments. Use GitHub Environment secrets or the GitHub CLI secret prompt.
 
