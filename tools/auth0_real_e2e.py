@@ -14,7 +14,7 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlsplit, urljoin
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
@@ -70,7 +70,26 @@ def run_openssl(args):
         raise E2EFailure("EPHEMERAL_TLS_CERTIFICATE_SETUP_FAILED") from exc
 
 
+def require_auth0_origin(page):
+    target = urlsplit(page.url)
+    if (target.scheme != "https" or target.hostname != AUTH0_HOST
+            or target.port not in (None, 443) or target.username or target.password):
+        raise E2EFailure("UNEXPECTED_AUTH0_ORIGIN")
+
+
+def guard_input(page, element):
+    require_auth0_origin(page)
+    action = element.evaluate("(el) => el.form ? el.form.action : null")
+    if not action:
+        raise E2EFailure("AUTH0_INPUT_FORM_MISSING")
+    target = urlsplit(urljoin(page.url, action))
+    if (target.scheme != "https" or target.hostname != AUTH0_HOST
+            or target.port not in (None, 443) or target.username or target.password):
+        raise E2EFailure("UNEXPECTED_AUTH0_FORM_DESTINATION")
+
+
 def submit_auth0_form(page):
+    require_auth0_origin(page)
     submit = page.locator('button[type="submit"], input[type="submit"]').first
     if submit.count():
         submit.click(timeout=15000)
@@ -97,11 +116,13 @@ def auth0_login(page, username, password):
         'input[type="email"]',
         'input[autocomplete="username"]',
     ))
+    guard_input(page, user)
     user.fill(username)
     password_input = page.locator('input[type="password"]').first
     if not password_input.count() or not password_input.is_visible():
         submit_auth0_form(page)
         password_input.wait_for(state="visible", timeout=20000)
+    guard_input(page, password_input)
     password_input.fill(password)
     submit_auth0_form(page)
     try:
@@ -124,7 +145,9 @@ def check_cookie(context, name, same_site):
         raise E2EFailure("SESSION_COOKIE_SECURITY_ATTRIBUTES_INVALID")
     if cookie.get("path") != "/" or cookie.get("sameSite") != same_site:
         raise E2EFailure("SESSION_COOKIE_SCOPE_ATTRIBUTES_INVALID")
-    if cookie.get("expires", -1) <= time.time():
+    # Session cookies use expires=-1; their lifetime is enforced server-side.
+    expires = cookie.get("expires", -1)
+    if expires != -1 and expires <= time.time():
         raise E2EFailure("SESSION_COOKIE_EXPIRY_INVALID")
 
 
@@ -140,7 +163,7 @@ def verify_identity(browser, username, password, expected_role):
         "logout_redirect": "HOLD",
         "session_revoked": "HOLD",
     }
-    context = browser.new_context(ignore_https_errors=True)
+    context = browser.new_context(ignore_https_errors=False)
     page = context.new_page()
     try:
         auth0_login(page, username, password)
@@ -155,6 +178,7 @@ def verify_identity(browser, username, password, expected_role):
         record["session_role"] = "PASS"
         check_cookie(context, "__Host-LotoWeb", "Lax")
         record["session_cookie"] = "PASS"
+        old_cookie = next(item["value"] for item in context.cookies(BASE) if item["name"] == "__Host-LotoWeb")
         check_cookie(context, "__Host-LotoCSRF", "Strict")
         record["csrf_cookie"] = "PASS"
 
@@ -200,6 +224,9 @@ def verify_identity(browser, username, password, expected_role):
         remaining = [item for item in context.cookies(BASE) if item.get("name") == "__Host-LotoWeb"]
         if remaining:
             raise E2EFailure("SESSION_COOKIE_REMAINS_AFTER_LOGOUT")
+        replay = page.request.get(BASE + "/auth/session", headers={"Cookie": "__Host-LotoWeb=" + old_cookie}, max_redirects=0, timeout=20000)
+        if replay.status != 401:
+            raise E2EFailure("COPIED_SESSION_COOKIE_NOT_REVOKED")
         record["session_revoked"] = "PASS"
         return record
     finally:
@@ -207,7 +234,7 @@ def verify_identity(browser, username, password, expected_role):
 
 
 def request_password_recovery(browser, username):
-    context = browser.new_context(ignore_https_errors=True)
+    context = browser.new_context(ignore_https_errors=False)
     page = context.new_page()
     try:
         page.goto(BASE + "/auth/recover", wait_until="domcontentloaded", timeout=45000)
@@ -217,6 +244,7 @@ def request_password_recovery(browser, username):
             'input[type="email"]',
             'input[autocomplete="username"]',
         ))
+        guard_input(page, user)
         user.fill(username)
         password_input = page.locator('input[type="password"]').first
         if not password_input.count() or not password_input.is_visible():
@@ -236,6 +264,7 @@ def request_password_recovery(browser, username):
             'input[type="email"]',
             'input[autocomplete="email"]',
         ))
+        guard_input(page, email)
         email.fill(username)
         submit_auth0_form(page)
         confirmation = re.compile(
@@ -289,6 +318,17 @@ def main():
                 "-in", cert, "-passout", "pass:" + pfx_password,
             ))
 
+            # Trust only this short-lived localhost certificate in the disposable VM.
+            # Keep normal TLS validation for the external identity provider.
+            nss = Path.home() / ".pki" / "nssdb"
+            nss.mkdir(parents=True, exist_ok=True)
+            if not (nss / "cert9.db").exists():
+                subprocess.run(["certutil", "-N", "-d", "sql:" + str(nss), "--empty-password"],
+                               check=True, capture_output=True, timeout=30)
+            subprocess.run(["certutil", "-A", "-d", "sql:" + str(nss), "-n",
+                            "LotoGames ephemeral localhost", "-t", "C,,", "-i", str(cert)],
+                           check=True, capture_output=True, timeout=30)
+            os.environ["NODE_EXTRA_CA_CERTS"] = str(cert)
             app_env = os.environ.copy()
             # The API process needs only the OIDC client secret; never pass end-user
             # test credentials to the server process.
