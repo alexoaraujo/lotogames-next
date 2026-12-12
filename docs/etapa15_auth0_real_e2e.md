@@ -54,7 +54,7 @@ The browser opens `/auth/recover`, follows Auth0's native forgot-password flow a
 
 ## Execution gate
 
-The workflow accepts a push or a manual `workflow_dispatch`, but the job condition requires `refs/heads/development` in both cases. A pull-request run never receives these credentials. Use manual dispatch after the protected merge so the exact approved SHA can be set first:
+The workflow is manual-only (`workflow_dispatch`) and the job condition requires `refs/heads/development`. It cannot run from a pull-request event or from an automatic push. This avoids a premature run before the exact merge SHA is approved. Use manual dispatch after the protected merge:
 1. Confirm the Development environment still permits only the intended `development` branch and retains its required protection.
 2. After the PR is merged, read the exact resulting `development` SHA and set `LOTO_AUTH0_E2E_APPROVED_SHA` to that SHA.
 3. Ensure the variables and secrets above are present in the Development environment.
