@@ -50,6 +50,12 @@ class Auth0RealE2EContractTests(unittest.TestCase):
         self.assertIn('"email_delivery": "NOT_VERIFIED_BY_RUNNER"', script)
         self.assertIn('"password_reset_completion": "NOT_PERFORMED"', script)
 
+    def test_synthetic_web_harness_exercises_both_role_policies(self):
+        harness = (ROOT / "tests/WebSessionHarness/Program.cs").read_text()
+        self.assertIn('LOTO_E2E_DIAGNOSTICS_ENABLED', harness)
+        self.assertIn('"/auth/e2e/role/"', harness)
+        self.assertIn('oppositeRole', harness)
+
     def test_role_probes_are_opt_in_and_cookie_scheme_specific(self):
         source = (ROOT / "src/LotoGames.Api/Modules/Security/Auth0WebLab.cs").read_text()
         self.assertIn('LOTO_E2E_DIAGNOSTICS_ENABLED', source)
