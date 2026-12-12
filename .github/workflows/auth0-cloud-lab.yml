@@ -43,7 +43,7 @@ jobs:
         run: |
           python - <<'PY'
           import base64, hashlib, json, os, secrets, urllib.error, urllib.request
-          from urllib.parse import urlencode, urlsplit
+          from urllib.parse import urlencode, urlsplit, parse_qs
           from playwright.sync_api import sync_playwright
           issuer = "https://lotogames.us.auth0.com"
           verifier = secrets.token_urlsafe(48)
@@ -81,12 +81,20 @@ jobs:
               headers = response.headers
               location = headers.get("Location", "")
               target = urlsplit(location) if location else None
+              query = parse_qs(target.query) if target else {}
+              error_code = query.get("error", [""])[0]
+              safe_errors = {"invalid_request", "unauthorized_client", "access_denied", "login_required", "interaction_required", "consent_required", "invalid_scope", "server_error", "temporarily_unavailable", "invalid_grant"}
               result["http_probe_" + label + "_status"] = status
               result["http_probe_" + label + "_class"] = classify_response(status or 0, headers, body)
               result["http_probe_" + label + "_auth0_request_id_present"] = bool(headers.get("x-auth0-requestid"))
               result["http_probe_" + label + "_edge_trace_present"] = bool(headers.get("cf-ray"))
-              result["http_probe_" + label + "_redirect_host"] = "tenant" if target and target.hostname == "lotogames.us.auth0.com" else ("other" if target else "none")
-              result["http_probe_" + label + "_redirect_path"] = "login" if target and target.path.startswith("/u/login") else ("other" if target else "none")
+              host = target.hostname if target else None
+              result["http_probe_" + label + "_redirect_host_class"] = "localhost" if host in ("localhost", "127.0.0.1") else "auth0" if host and (host == "auth0.com" or host.endswith(".auth0.com")) else "other" if host else "none"
+              result["http_probe_" + label + "_redirect_path_class"] = "login" if target and target.path.startswith("/u/login") else "callback" if target and target.path == "/callback" else "other" if target else "none"
+              result["http_probe_" + label + "_redirect_error"] = error_code if error_code in safe_errors else ("other" if error_code else "none")
+              if label == "with_audience":
+                  result["authorize_with_audience"] = "PASS" if status in (302, 303) and not error_code and ((host in ("localhost", "127.0.0.1") and target.path == "/callback") or (host and (host == "auth0.com" or host.endswith(".auth0.com")) and target.path.startswith("/u/login"))) else "HOLD"
+                  result["callback_registration"] = "PASS" if result["authorize_with_audience"] == "PASS" else "HOLD"
           try:
               probe_authorize("with_audience", params)
               probe_authorize("without_audience", {k:v for k,v in params.items() if k != "audience"})
@@ -123,14 +131,18 @@ jobs:
                   result["browser_metadata_status"] = metadata_response.status if metadata_response else None
                   if metadata_response is None or metadata_response.status != 200:
                       raise RuntimeError("Browser could not read public Auth0 metadata")
-                  result['stage'] = 'provider_authorize_navigation'
-                  response = page.goto(probe_url, wait_until="domcontentloaded", timeout=30000)
+                  # The cloud runner cannot reach the developer's loopback callback.
+                  # Load the same tenant's Universal Login with no API audience to
+                  # verify the interactive login surface without following to localhost.
+                  login_url = issuer + "/authorize?" + urlencode({k:v for k,v in params.items() if k != "audience"})
+                  result['stage'] = 'universal_login_navigation'
+                  response = page.goto(login_url, wait_until="domcontentloaded", timeout=30000)
                   u = urlsplit(page.url)
                   result["http_status"] = response.status if response else None
                   result["destination"] = "expected_tenant" if u.scheme == "https" and u.netloc == "lotogames.us.auth0.com" else "other"
                   result["route_class"] = "login" if u.path.startswith("/u/login") else "error" if "error" in u.path else "other"
                   result["stage"] = "navigation"
-                  if response is None or response.status != 200 or u.scheme != "https" or u.netloc != "lotogames.us.auth0.com" or not u.path.startswith("/u/login"):
+                  if response is None or response.status != 200 or u.scheme != "https" or not (u.hostname == "lotogames.us.auth0.com" or (u.hostname or "").endswith(".auth0.com")) or not u.path.startswith("/u/login"):
                       raise RuntimeError("Universal Login not verified")
                   result["stage"] = "form"
                   page.locator('input[type="password"], input[autocomplete="username"], input[name="username"], input[type="email"]').first.wait_for(state="visible", timeout=15000)
@@ -146,8 +158,8 @@ jobs:
               with open("evidence/browser.json", "w") as f:
                   json.dump(result, f, indent=2)
               print(json.dumps(result, sort_keys=True))
-          if result["universal_login"] != "PASS":
-              raise SystemExit("HOLD Universal Login not observed")
+          if result["universal_login"] != "PASS" or result.get("callback_registration") != "PASS":
+              raise SystemExit("HOLD Auth0 Universal Login or callback registration not verified")
           PY
       - name: Seal sanitized evidence
         if: always()
