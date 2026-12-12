@@ -44,10 +44,11 @@ The browser opens `/auth/recover`, follows Auth0's native forgot-password flow a
 
 ## Execution gate
 
-The workflow is intentionally triggered only by a push to `development`. A pull-request run never receives these credentials. After the PR is reviewed and merged by an authorized maintainer:
+The workflow accepts a push or a manual `workflow_dispatch`, but the job condition requires `refs/heads/development` in both cases. A pull-request run never receives these credentials. Use manual dispatch after the protected merge so the exact approved SHA can be set first:
 1. Confirm the Development environment still permits only the intended `development` branch and retains its required protection.
-2. Set `LOTO_AUTH0_E2E_APPROVED_SHA` to the exact resulting `development` SHA.
+2. After the PR is merged, read the exact resulting `development` SHA and set `LOTO_AUTH0_E2E_APPROVED_SHA` to that SHA.
 3. Ensure the variables and secrets above are present in the Development environment.
-4. Approve the protected GitHub Actions environment deployment when prompted.
+4. From Actions, select **LotoGames Auth0 real browser E2E (Development only)**, choose branch `development`, and run the workflow.
+5. Approve the protected GitHub Actions environment deployment when prompted.
 
 If any binding is missing or the SHA differs, the workflow fails closed before checkout/build/login. No environment protection is weakened by this workflow.
