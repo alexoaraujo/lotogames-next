@@ -83,7 +83,16 @@ jobs:
               target = urlsplit(location) if location else None
               query = parse_qs(target.query) if target else {}
               error_code = query.get("error", [""])[0]
+              error_description = query.get("error_description", [""])[0].lower()
               safe_errors = {"invalid_request", "unauthorized_client", "access_denied", "login_required", "interaction_required", "consent_required", "invalid_scope", "server_error", "temporarily_unavailable", "invalid_grant"}
+              if "audience" in error_description or "resource server" in error_description: error_detail_class = "audience"
+              elif "callback" in error_description or "redirect uri" in error_description: error_detail_class = "callback"
+              elif "scope" in error_description: error_detail_class = "scope"
+              elif "response type" in error_description or "response_type" in error_description: error_detail_class = "response_type"
+              elif "client" in error_description: error_detail_class = "client"
+              elif "grant" in error_description: error_detail_class = "grant"
+              elif error_description: error_detail_class = "other"
+              else: error_detail_class = "none"
               result["http_probe_" + label + "_status"] = status
               result["http_probe_" + label + "_class"] = classify_response(status or 0, headers, body)
               result["http_probe_" + label + "_auth0_request_id_present"] = bool(headers.get("x-auth0-requestid"))
@@ -92,9 +101,12 @@ jobs:
               result["http_probe_" + label + "_redirect_host_class"] = "localhost" if host in ("localhost", "127.0.0.1") else "auth0" if host and (host == "auth0.com" or host.endswith(".auth0.com")) else "other" if host else "none"
               result["http_probe_" + label + "_redirect_path_class"] = "login" if target and target.path.startswith("/u/login") else "callback" if target and target.path == "/callback" else "other" if target else "none"
               result["http_probe_" + label + "_redirect_error"] = error_code if error_code in safe_errors else ("other" if error_code else "none")
+              result["http_probe_" + label + "_error_detail_class"] = error_detail_class
               if label == "with_audience":
-                  result["authorize_with_audience"] = "PASS" if status in (302, 303) and not error_code and ((host in ("localhost", "127.0.0.1") and target.path == "/callback") or (host and (host == "auth0.com" or host.endswith(".auth0.com")) and target.path.startswith("/u/login"))) else "HOLD"
-                  result["callback_registration"] = "PASS" if result["authorize_with_audience"] == "PASS" else "HOLD"
+                  local_callback = host in ("localhost", "127.0.0.1") and target is not None and target.path == "/callback"
+                  auth0_login = host is not None and (host == "auth0.com" or host.endswith(".auth0.com")) and target.path.startswith("/u/login")
+                  result["callback_registration"] = "PASS" if status in (302, 303) and local_callback else "HOLD"
+                  result["authorize_with_audience"] = "PASS" if status in (302, 303) and not error_code and (local_callback or auth0_login) else "HOLD"
           try:
               probe_authorize("with_audience", params)
               probe_authorize("without_audience", {k:v for k,v in params.items() if k != "audience"})
