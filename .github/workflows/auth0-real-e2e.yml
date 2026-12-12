@@ -1,0 +1,13 @@
+name: LotoGames Auth0 real browser E2E (Development only)
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  registration_only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Deny execution on registration branch
+        run: |
+          echo "HOLD: this is only the default-branch registration. Select reviewed development ref."
+          exit 1
