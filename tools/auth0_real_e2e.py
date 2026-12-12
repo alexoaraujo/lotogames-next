@@ -290,6 +290,15 @@ def main():
             ))
 
             app_env = os.environ.copy()
+            # The API process needs only the OIDC client secret; never pass end-user
+            # test credentials to the server process.
+            for name in (
+                "LOTO_E2E_ADMIN_USERNAME",
+                "LOTO_E2E_ADMIN_PASSWORD",
+                "LOTO_E2E_AUDITOR_USERNAME",
+                "LOTO_E2E_AUDITOR_PASSWORD",
+            ):
+                app_env.pop(name, None)
             app_env.update({
                 "ASPNETCORE_ENVIRONMENT": "Development",
                 "ASPNETCORE_URLS": BASE,
