@@ -1,5 +1,7 @@
 name: Auth0 cloud browser laboratory (no secrets)
 on:
+  push:
+    branches: [feature/etapa15-auth0-oidc]
   pull_request:
     branches: [development]
     types: [opened, synchronize, reopened]
@@ -10,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   browser:
-    if: github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'alexoaraujo/lotogames-next' && github.event.repository.private == false && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
