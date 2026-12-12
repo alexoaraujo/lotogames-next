@@ -391,13 +391,20 @@ def main():
                         os.environ["LOTO_E2E_ADMIN_PASSWORD"],
                         "admin",
                     )
-                    result["password_recovery_request"] = request_password_recovery(
-                        browser, os.environ["LOTO_E2E_AUDITOR_USERNAME"]
-                    )
+                    # Do not send reset email to a placeholder or unconfirmed mailbox.
+                    recovery_role = os.environ.get("LOTO_E2E_RECOVERY_APPROVED_ROLE", "")
+                    if recovery_role in ("admin", "auditor"):
+                        binding = "LOTO_E2E_ADMIN_USERNAME" if recovery_role == "admin" else "LOTO_E2E_AUDITOR_USERNAME"
+                        result["password_recovery_request"] = request_password_recovery(browser, os.environ[binding])
+                    else:
+                        result["password_recovery_request"] = "HOLD_MAILBOX_CONTROL_NOT_APPROVED"
                 finally:
                     browser.close()
-        result["status"] = "PASS"
-        exit_code = 0
+        if result["password_recovery_request"] == "PASS_RESET_REQUEST_ACCEPTED":
+            result["status"] = "PASS_BROWSER_FLOW_ONLY"
+            exit_code = 0
+        else:
+            result["status"] = "HOLD_RECOVERY_REQUEST"
     except E2EFailure as exc:
         result["failure_code"] = str(exc)
     except Exception as exc:
